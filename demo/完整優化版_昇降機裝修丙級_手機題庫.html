@@ -770,25 +770,26 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 #vStart{background:#1c4552;border:1px solid #4c909a;color:#9df2df;font-weight:650;margin-top:12px}
 #vStart:disabled{display:none}
 #vPane .vHint{margin:8px 0 0}
-#vPlayer{background:#102a39;border:1px solid #295467;border-radius:14px;padding:9px 11px;margin:12px 0;line-height:1.25}
-#vPlayer button,#vPlayer select{border-radius:9px;min-height:41px;height:41px;font-size:15px;font-weight:600;padding:0 7px;margin:0;width:auto;min-width:0;color:#d9f3fa;background:#19384d;border:1px solid #34566c}
-#vPlayer #vNeed{width:100%;color:#91ebd6}
-.vControls{display:flex;gap:6px;align-items:center}
-#vPlayer #vPlay{background:#7ae1ce;color:#062334;flex:1 0 75px;max-width:176px;border:0}
-#vPlayer #vRewind{font-size:23px;min-width:39px}
-#vPlayer select{font-size:14px;padding:0 2px}
-#vTime{margin-left:auto;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:#c7dfea}
-#vPlayer #vSeek{display:block;width:100%;height:24px;min-height:0;margin:1px 0;accent-color:#72e0cb;padding:0;border:0;background:none;cursor:pointer}
-#vCue{font-size:15px;color:#b8d7e4;line-height:1.45;min-height:22px}
-#vCue.isReading{color:#ffdc85}
-#card .choice.vSpeaking{box-shadow:inset 0 0 0 2px #ffcd73}
-#card .stem.vSpeaking{box-shadow:-3px 0 #ffcd73}
-@media(max-width:420px){#card.answered .vControls{flex-wrap:wrap}#card.answered #vTime{display:none}#vPlayer #vPlay{max-width:none}}
-@media(max-width:360px){#vTime{display:none}#vPlayer{padding:7px}#vPlayer #vPlay{font-size:14px;flex-basis:64px}.vControls{gap:4px}#vPlayer select{font-size:13px}#panel.prefPanel #inside{padding-inline:10px}}
-
-
-#vCue{overflow-wrap:anywhere}
-#card:not(.answered) #vTime{font-size:12px}
+#vPlayer{margin:8px 0 10px;line-height:1.2}
+#vPlayer .vControls{display:flex;align-items:center;gap:3px;padding:0 5px 0 2px;border:1px solid #284b5d;background:#102936;border-radius:13px}
+#vPlayer button,#vPlayer select{display:flex;align-items:center;justify-content:center;flex:none;width:auto;height:42px;min-height:42px;min-width:0;padding:0;margin:0;color:#cce4ee;background:transparent;border:0;border-radius:8px;cursor:pointer}
+#vPlayer button{width:40px}
+#vPlayer #vPlay{color:#092938}
+#vPlay svg{width:32px;height:32px;padding:5px;background:#78e1cd;border-radius:50%}
+#vPlayer #vRewind{width:34px;color:#b3cddd}
+#vRewind svg{width:18px;height:18px}
+#vPlayer select{font-size:14px;font-weight:600;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;min-width:46px;padding:0 3px;color:#b5f7eb}
+#vPlayer #vSpeed{width:51px}
+#vPlayer #vMode{width:54px;color:#d8e8f4;background:linear-gradient(45deg,transparent 50%,#accbd7 50%) right 7px center/4px 4px no-repeat,linear-gradient(135deg,#accbd7 50%,transparent 50%) right 3px center/4px 4px no-repeat;padding-right:12px}
+#vPlayer option{background:#142c42;color:#e7f6ff}
+#vPlayer #vNeed{width:100%;color:#91ebd6;background:#102936;font-size:14px}
+#vPlayer #vSeek{flex:1 1 0;display:block;min-width:36px;width:0;height:40px;min-height:0;margin:0 6px;accent-color:#72e0cb;padding:0;border:0;background:none;cursor:pointer}
+#vTime{font-size:12px;font-variant-numeric:tabular-nums;color:#bbd3df;white-space:nowrap}
+#card .choice.vSpeaking{border-color:#f2c768}
+#card.vReviewAsk .stem{display:block}
+#card.vReviewAsk .options{display:grid}
+@media(max-width:440px){#card.answered #vTime{display:none}}
+@media(max-width:360px){#vTime{display:none}#panel.prefPanel #inside{padding-inline:10px}#vPlayer .vControls{gap:0}}
 #vPlayer #vSeek{-webkit-appearance:none;appearance:none;border:0;outline-offset:0}
 #vPlayer #vSeek::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,#6cdfcd var(--at,0%),#385265 var(--at,0%))}
 #vPlayer #vSeek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border-radius:50%;margin-top:-4.5px;background:#75e2d3}
@@ -796,6 +797,16 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 #vPlayer #vSeek::-moz-range-progress{background:#6cdfcd;height:5px}
 #panel.prefPanel:has(#vPane:not([hidden]) #vBody[hidden]) .frame{height:auto}
 #panel.prefPanel:has(#vPane:not([hidden]) #vBody[hidden]) #inside{flex:auto}
+#card .answer [data-voice-line]{color:#e4f1fa;margin:7px 0 0;line-height:1.65;font-size:calc(16px * var(--text,1))}
+#card .answer [data-voice-line] span{display:inline-block;vertical-align:baseline;border-radius:4px;line-height:1.45}
+#card .answer [data-voice-line] .spokenNow{color:#102033;background:#ffda70;box-shadow:0 0 0 1px #ffda70}
+#card .stem .vLit,#card .choice .vLit,#card .options.numeric:not(.duo) .choice .num.vLit{
+ background:#ffda70;color:#102033;border-color:#ffda70;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+#card .stem .vLit,#card .choice .vLit:not(.num){border-radius:3px;box-shadow:0 0 0 1px #ffda70}
+#card .choice .num.vLit::before{color:inherit}
+
 
 </style></head>
 <body>
@@ -3305,7 +3316,7 @@ function autoPic(q){
  }
 }
 const narrator=(()=>{
- const index={"file":"voice-001-010.zip","length":2171255,"items":{"06400-1-001":{"ask":{"start":49,"size":115628,"crc":3993214410,"cues":[{"key":"q","at":0.146,"end":5.626,"text":"依建築技術規則規定，下列何者無二小時以上防火時效之規定？","marks":[[0.146,"依建築技術規則規定，"],[2.316,"下列何者"],[3.056,"無二小時以上"],[4.116,"防火時效之規定﹖"]]},{"key":"o0","at":6.146,"end":7.846,"text":"選項一，樑。","marks":[]},{"key":"o1","at":8.176,"end":9.746,"text":"選項二，柱。","marks":[]},{"key":"o2","at":10.076,"end":12.146,"text":"選項三，樓地板。","marks":[]},{"key":"o3","at":12.476,"end":14.256,"text":"選項四，屋頂。","marks":[]}],"duration":14.446},"solve":{"start":115728,"size":78764,"crc":2828628073,"cues":[{"key":"e","at":0.146,"end":5.266,"text":"這題問的是，哪一項沒有兩小時以上的規定。題庫選屋頂。","marks":[]},{"key":"m","at":5.786,"end":9.636,"text":"注意「無」這個字。往上看，選屋頂。","marks":[]}],"duration":9.826}},"06400-1-002":{"ask":{"start":194541,"size":126764,"crc":715545588,"cues":[{"key":"q","at":0.146,"end":5.826,"text":"依建築技術規則規定，建築物以防火牆區劃應突出建築物外牆多少公分？","marks":[[0.146,"依建築技術規則規定，"],[1.976,"建築物以防火牆區劃"],[3.546,"應突出建築物外牆"],[5.026,"多少公分？"]]},{"key":"o0","at":6.346,"end":8.256,"text":"選項一，三十公分。","marks":[]},{"key":"o1","at":8.586,"end":10.856,"text":"選項二，四十公分。","marks":[]},{"key":"o2","at":11.186,"end":13.166,"text":"選項三，五十公分。","marks":[]},{"key":"o3","at":13.496,"end":15.626,"text":"選項四，六十公分。","marks":[]}],"duration":15.816},"solve":{"start":321356,"size":74348,"crc":712697771,"cues":[{"key":"e","at":0.146,"end":4.676,"text":"答案是五十公分。這題問防火牆要向外突出多少。","marks":[]},{"key":"m","at":5.196,"end":9.086,"text":"防火牆往外伸，半公尺，就是五十公分。","marks":[]}],"duration":9.276}},"06400-1-003":{"ask":{"start":395753,"size":121772,"crc":2699841486,"cues":[{"key":"q","at":0.146,"end":6.176,"text":"依建築技術規則規定，緊急用升降機戶外出入口應鄰接寬度多少公尺以上道路？","marks":[[0.146,"依建築技術規則規定，"],[2.026,"緊急用升降機"],[2.946,"戶外出入口"],[3.866,"應鄰接寬度"],[4.716,"多少公尺以上道路？"]]},{"key":"o0","at":6.696,"end":8.626,"text":"選項一，四公尺。","marks":[]},{"key":"o1","at":8.956,"end":10.676,"text":"選項二，五公尺。","marks":[]},{"key":"o2","at":11.006,"end":12.726,"text":"選項三，六公尺。","marks":[]},{"key":"o3","at":13.056,"end":15.016,"text":"選項四，七公尺。","marks":[]}],"duration":15.206},"solve":{"start":517576,"size":68588,"crc":2335076720,"cues":[{"key":"e","at":0.146,"end":4.806,"text":"答案是四公尺。題目問的是出入口旁邊的道路寬度。","marks":[]},{"key":"m","at":5.326,"end":8.356,"text":"想像一條路，路寬至少四公尺。","marks":[]}],"duration":8.546}},"06400-1-004":{"ask":{"start":586213,"size":148844,"crc":3943260692,"cues":[{"key":"q","at":0.146,"end":8.966,"text":"依建築技術規則規定，供避難使用之屋頂平臺，其面積不得小於該棟建築物 五層以上最大樓地板面積多少？","marks":[[0.146,"依建築技術規則規定，"],[2.156,"供避難使用之屋頂平臺，"],[3.956,"其面積不得小於"],[5.516,"該棟建築物 5 層以上"],[7.186,"最大樓地板面積多少？"]]},{"key":"o0","at":9.486,"end":11.636,"text":"選項一，八分之一。","marks":[]},{"key":"o1","at":11.966,"end":13.826,"text":"選項二，四分之一。","marks":[]},{"key":"o2","at":14.156,"end":16.186,"text":"選項三，三分之一。","marks":[]},{"key":"o3","at":16.516,"end":18.396,"text":"選項四，二分之一。","marks":[]}],"duration":18.586},"solve":{"start":735108,"size":69548,"crc":1081477688,"cues":[{"key":"e","at":0.146,"end":4.966,"text":"答案是二分之一。取題目所說的最大樓地板面積，再除以二。","marks":[]},{"key":"m","at":5.486,"end":8.486,"text":"把整塊樓板對折一次，就是一半。","marks":[]}],"duration":8.676}},"06400-1-005":{"ask":{"start":804705,"size":159788,"crc":483605120,"cues":[{"key":"q","at":0.146,"end":9.296,"text":"依 C N S 一零五九四 規定，升降機之設計速度在 每分鐘四十五公尺以下，其頂部安全距離最少應為多少公尺？","marks":[[0.146,"依 CNS 10594 規定，"],[2.356,"升降機之設計速度"],[4.146,"在 45 公尺／分以下，"],[6.076,"其頂部安全距離"],[7.706,"最少應為多少公尺？"]]},{"key":"o0","at":9.816,"end":12.116,"text":"選項一，一點零公尺。","marks":[]},{"key":"o1","at":12.446,"end":14.416,"text":"選項二，一點一公尺。","marks":[]},{"key":"o2","at":14.746,"end":17.126,"text":"選項三，一點二公尺。","marks":[]},{"key":"o3","at":17.456,"end":19.766,"text":"選項四，一點三公尺。","marks":[]}],"duration":19.956},"solve":{"start":964544,"size":67052,"crc":3122245369,"cues":[{"key":"e","at":0.146,"end":4.216,"text":"答案是一點二公尺。題目問的是頂部安全距離。","marks":[]},{"key":"m","at":4.736,"end":8.166,"text":"速度四十五，看上面，記一點二。","marks":[]}],"duration":8.356}},"06400-1-006":{"ask":{"start":1031645,"size":171692,"crc":2799353905,"cues":[{"key":"q","at":0.146,"end":11.366,"text":"依建築技術規則規定，緊急用升降機在避難層之位置的，升降機出口，至通往戶外出入口之步行距離，不得大於多少公尺？","marks":[[0.146,"依建築技術規則規定，"],[1.996,"緊急用升降機"],[3.346,"在避難層之位置的"],[4.896,"升降機出口"],[6.466,"至通往戶外出入口"],[8.376,"之步行距離，"],[9.286,"不得大於多少公尺﹖"]]},{"key":"o0","at":11.886,"end":13.926,"text":"選項一，三十公尺。","marks":[]},{"key":"o1","at":14.256,"end":16.536,"text":"選項二，四十公尺。","marks":[]},{"key":"o2","at":16.866,"end":18.886,"text":"選項三，五十公尺。","marks":[]},{"key":"o3","at":19.216,"end":21.246,"text":"選項四，六十公尺。","marks":[]}],"duration":21.436},"solve":{"start":1203388,"size":76652,"crc":3666508359,"cues":[{"key":"e","at":0.146,"end":6.436,"text":"答案是三十公尺。從升降機出口走到戶外出入口，題目問最遠能走多遠。","marks":[]},{"key":"m","at":6.956,"end":9.376,"text":"走到戶外，最多三十公尺。","marks":[]}],"duration":9.566}},"06400-1-007":{"ask":{"start":1280089,"size":146924,"crc":185778676,"cues":[{"key":"q","at":0.146,"end":7.316,"text":"依建築技術規則規定，緊急用升降機間樓地板面積應按每座升降機至少多少平方公尺？","marks":[[0.146,"依建築技術規則規定，"],[2.256,"緊急用升降機間"],[3.476,"樓地板面積"],[4.336,"應按每座升降機"],[5.656,"至少多少平方公尺﹖"]]},{"key":"o0","at":7.836,"end":10.226,"text":"選項一，五平方公尺。","marks":[]},{"key":"o1","at":10.556,"end":12.896,"text":"選項二，十平方公尺。","marks":[]},{"key":"o2","at":13.226,"end":15.556,"text":"選項三，十五平方公尺。","marks":[]},{"key":"o3","at":15.886,"end":18.156,"text":"選項四，二十平方公尺。","marks":[]}],"duration":18.346},"solve":{"start":1427064,"size":77036,"crc":1328821545,"cues":[{"key":"e","at":0.146,"end":5.176,"text":"答案是十平方公尺。注意，題目是按每一座升降機來算。","marks":[]},{"key":"m","at":5.696,"end":9.416,"text":"一座記十，兩座就算二十平方公尺。","marks":[]}],"duration":9.606}},"06400-1-008":{"ask":{"start":1504149,"size":133868,"crc":3785202573,"cues":[{"key":"q","at":0.146,"end":6.156,"text":"依建築技術規則規定，緊急用升降機之升降速度不得小於每分鐘多少公尺？","marks":[[0.146,"依建築技術規則規定，"],[2.216,"緊急用升降機"],[3.166,"之升降速度"],[4.066,"不得小於"],[4.796,"每分鐘多少公尺？"]]},{"key":"o0","at":6.676,"end":9.076,"text":"選項一，四十五公尺。","marks":[]},{"key":"o1","at":9.406,"end":11.636,"text":"選項二，六十公尺。","marks":[]},{"key":"o2","at":11.966,"end":13.886,"text":"選項三，九十公尺。","marks":[]},{"key":"o3","at":14.216,"end":16.536,"text":"選項四，一百二十公尺。","marks":[]}],"duration":16.726},"solve":{"start":1638068,"size":71852,"crc":4111803012,"cues":[{"key":"e","at":0.146,"end":4.956,"text":"答案是每分鐘六十公尺。換算起來，就是每秒一公尺。","marks":[]},{"key":"m","at":5.476,"end":8.766,"text":"一分鐘六十秒，一秒走一公尺。","marks":[]}],"duration":8.956}},"06400-1-009":{"ask":{"start":1709969,"size":137132,"crc":2584672648,"cues":[{"key":"q","at":0.146,"end":6.476,"text":"依建築技術規則規定，所稱服務升降機其車廂內淨高度應小於多少公尺？","marks":[[0.146,"依建築技術規則規定，"],[2.156,"所稱服務升降機"],[3.446,"其車廂內淨高度"],[4.966,"應小於多少公尺﹖"]]},{"key":"o0","at":6.996,"end":9.186,"text":"選項一，一點二公尺。","marks":[]},{"key":"o1","at":9.516,"end":11.816,"text":"選項二，一點三公尺。","marks":[]},{"key":"o2","at":12.146,"end":14.446,"text":"選項三，一點四公尺。","marks":[]},{"key":"o3","at":14.776,"end":16.926,"text":"選項四，一點五公尺。","marks":[]}],"duration":17.116},"solve":{"start":1847152,"size":81068,"crc":354830370,"cues":[{"key":"e","at":0.146,"end":5.906,"text":"答案是一點二公尺。注意題目問的是車廂內的淨高度，而且要小於這個數值。","marks":[]},{"key":"m","at":6.426,"end":9.916,"text":"服務梯，記淨高，小於一點二。","marks":[]}],"duration":10.106}},"06400-1-010":{"ask":{"start":1928269,"size":154412,"crc":1238915391,"cues":[{"key":"q","at":0.146,"end":8.516,"text":"依 C N S 一零五九四 規定，升降機之設計速度每分鐘 六十公尺時，其機坑之深度應不小於多少公尺？","marks":[[0.146,"依 CNS 10594 規定，"],[2.156,"升降機之設計速度"],[4.046,"每分鐘 60 公尺時，"],[5.486,"其機坑之深度"],[6.906,"應不小於多少公尺？"]]},{"key":"o0","at":9.036,"end":11.236,"text":"選項一，一點二公尺。","marks":[]},{"key":"o1","at":11.566,"end":13.716,"text":"選項二，一點五公尺。","marks":[]},{"key":"o2","at":14.046,"end":16.286,"text":"選項三，一點八公尺。","marks":[]},{"key":"o3","at":16.616,"end":19.086,"text":"選項四，二點一公尺。","marks":[]}],"duration":19.276},"solve":{"start":2082732,"size":69740,"crc":1613917142,"cues":[{"key":"e","at":0.146,"end":4.146,"text":"答案是一點五公尺。這題問的是底下的機坑深度。","marks":[]},{"key":"m","at":4.666,"end":8.516,"text":"速度六十，往下看，機坑至少一點五。","marks":[]}],"duration":8.706}}},"sha":"4bc76ebf648dccbed1700f389f8acb0de7c7f814e9713b369bbd8e45bc00cc04"},file=index.file,key=UIKey+'-voice10',hosted=/^https?:$/.test(location.protocol);
+ const index={"file":"voice-001-010.zip","length":2171255,"items":{"06400-1-001":{"ask":{"start":49,"size":115628,"crc":3993214410,"cues":[{"key":"q","at":0.146,"end":5.626,"text":"依建築技術規則規定，下列何者無二小時以上防火時效之規定？","marks":[[0.146,"依"],[0.346,"建築技術規則"],[1.396,"規定，"],[2.296,"下列何者"],[2.976,"無"],[3.176,"二小時以上"],[3.996,"防火時效"],[4.786,"之規定﹖"]]},{"key":"o0","at":6.146,"end":7.846,"text":"選項一，樑。","marks":[[6.146,"選項一，"],[7.336,"樑。"]]},{"key":"o1","at":8.176,"end":9.746,"text":"選項二，柱。","marks":[[8.176,"選項二，"],[9.316,"柱。"]]},{"key":"o2","at":10.076,"end":12.146,"text":"選項三，樓地板。","marks":[[10.076,"選項三，"],[11.266,"樓地板。"]]},{"key":"o3","at":12.476,"end":14.256,"text":"選項四，屋頂。","marks":[[12.476,"選項四，"],[13.676,"屋頂。"]]}],"duration":14.446},"solve":{"start":115728,"size":78764,"crc":2828628073,"cues":[{"key":"e","at":0.146,"end":5.266,"text":"這題問的是，哪一項沒有兩小時以上的規定。題庫選屋頂。","marks":[[0.146,"這題問的是，"],[1.876,"哪一項"],[2.296,"沒有"],[2.586,"兩小時以上"],[3.296,"的規定。"],[4.066,"題庫選"],[4.666,"屋頂。"]]},{"key":"m","at":5.786,"end":9.636,"text":"注意「無」這個字。往上看，選屋頂。","marks":[[5.786,"注意"],[6.206,"「無」"],[6.436,"這個字。"],[7.856,"往上看，"],[8.866,"選屋頂。"]]}],"duration":9.826}},"06400-1-002":{"ask":{"start":194541,"size":126764,"crc":715545588,"cues":[{"key":"q","at":0.146,"end":5.826,"text":"依建築技術規則規定，建築物以防火牆區劃應突出建築物外牆多少公分？","marks":[[0.146,"依"],[0.326,"建築技術規則"],[1.376,"規定，"],[1.926,"建築物"],[2.466,"以防火牆"],[3.186,"區劃"],[3.546,"應突出"],[4.096,"建築物外牆"],[4.986,"多少公分？"]]},{"key":"o0","at":6.346,"end":8.256,"text":"選項一，三十公分。","marks":[[6.346,"選項一，"],[7.386,"三十公分。"]]},{"key":"o1","at":8.586,"end":10.856,"text":"選項二，四十公分。","marks":[[8.586,"選項二，"],[9.866,"四十公分。"]]},{"key":"o2","at":11.186,"end":13.166,"text":"選項三，五十公分。","marks":[[11.186,"選項三，"],[12.336,"五十公分。"]]},{"key":"o3","at":13.496,"end":15.626,"text":"選項四，六十公分。","marks":[[13.496,"選項四，"],[14.666,"六十公分。"]]}],"duration":15.816},"solve":{"start":321356,"size":74348,"crc":712697771,"cues":[{"key":"e","at":0.146,"end":4.676,"text":"答案是五十公分。這題問防火牆要向外突出多少。","marks":[[0.146,"答案是"],[0.956,"五十公分。"],[2.496,"這題問"],[2.896,"防火牆"],[3.376,"要向外突出"],[4.086,"多少。"]]},{"key":"m","at":5.196,"end":9.086,"text":"防火牆往外伸，半公尺，就是五十公分。","marks":[[5.196,"防火牆"],[5.826,"往外伸，"],[6.966,"半公尺，"],[7.956,"就是"],[8.356,"五十公分。"]]}],"duration":9.276}},"06400-1-003":{"ask":{"start":395753,"size":121772,"crc":2699841486,"cues":[{"key":"q","at":0.146,"end":6.176,"text":"依建築技術規則規定，緊急用升降機戶外出入口應鄰接寬度多少公尺以上道路？","marks":[[0.146,"依"],[0.306,"建築技術規則"],[1.266,"規定，"],[1.886,"緊急用升降機"],[2.846,"戶外出入口"],[3.656,"應鄰接"],[4.166,"寬度"],[4.496,"多少公尺"],[5.216,"以上道路？"]]},{"key":"o0","at":6.696,"end":8.626,"text":"選項一，四公尺。","marks":[[6.696,"選項一，"],[7.736,"四公尺。"]]},{"key":"o1","at":8.956,"end":10.676,"text":"選項二，五公尺。","marks":[[8.956,"選項二，"],[9.976,"五公尺。"]]},{"key":"o2","at":11.006,"end":12.726,"text":"選項三，六公尺。","marks":[[11.006,"選項三，"],[11.916,"六公尺。"]]},{"key":"o3","at":13.056,"end":15.016,"text":"選項四，七公尺。","marks":[[13.056,"選項四，"],[14.256,"七公尺。"]]}],"duration":15.206},"solve":{"start":517576,"size":68588,"crc":2335076720,"cues":[{"key":"e","at":0.146,"end":4.806,"text":"答案是四公尺。題目問的是出入口旁邊的道路寬度。","marks":[[0.146,"答案是"],[0.906,"四公尺。"],[2.476,"題目問的是"],[3.156,"出入口旁邊"],[3.946,"的道路寬度。"]]},{"key":"m","at":5.326,"end":8.356,"text":"想像一條路，路寬至少四公尺。","marks":[[5.326,"想像一條路，"],[6.826,"路寬至少"],[7.556,"四公尺。"]]}],"duration":8.546}},"06400-1-004":{"ask":{"start":586213,"size":148844,"crc":3943260692,"cues":[{"key":"q","at":0.146,"end":8.966,"text":"依建築技術規則規定，供避難使用之屋頂平臺，其面積不得小於該棟建築物 五層以上最大樓地板面積多少？","marks":[[0.146,"依"],[0.336,"建築技術規則"],[1.406,"規定，"],[2.106,"供避難使用"],[3.006,"之屋頂平臺，"],[4.396,"其面積"],[4.916,"不得小於"],[5.616,"該棟建築物"],[6.476," 5 層以上"],[7.206,"最大樓地板面積"],[8.366,"多少？"]]},{"key":"o0","at":9.486,"end":11.636,"text":"選項一，八分之一。","marks":[[9.486,"選項一，"],[10.646,"八分之一。"]]},{"key":"o1","at":11.966,"end":13.826,"text":"選項二，四分之一。","marks":[[11.966,"選項二，"],[12.946,"四分之一。"]]},{"key":"o2","at":14.156,"end":16.186,"text":"選項三，三分之一。","marks":[[14.156,"選項三，"],[15.326,"三分之一。"]]},{"key":"o3","at":16.516,"end":18.396,"text":"選項四，二分之一。","marks":[[16.516,"選項四，"],[17.626,"二分之一。"]]}],"duration":18.586},"solve":{"start":735108,"size":69548,"crc":1081477688,"cues":[{"key":"e","at":0.146,"end":4.966,"text":"答案是二分之一。取題目所說的最大樓地板面積，再除以二。","marks":[[0.146,"答案是"],[0.636,"二分之一。"],[1.796,"取題目所說的"],[2.636,"最大樓地板面積，"],[4.256,"再除以二。"]]},{"key":"m","at":5.486,"end":8.486,"text":"把整塊樓板對折一次，就是一半。","marks":[[5.486,"把整塊樓板"],[6.456,"對折一次，"],[7.686,"就是一半。"]]}],"duration":8.676}},"06400-1-005":{"ask":{"start":804705,"size":159788,"crc":483605120,"cues":[{"key":"q","at":0.146,"end":9.296,"text":"依 C N S 一零五九四 規定，升降機之設計速度在 每分鐘四十五公尺以下，其頂部安全距離最少應為多少公尺？","marks":[[0.146,"依 CNS "],[0.946,"10594 "],[2.186,"規定，"],[3.006,"升降機之"],[3.756,"設計速度"],[4.486,"在 45 公尺／分"],[5.876,"以下，"],[6.736,"其頂部"],[7.176,"安全距離"],[7.756,"最少應為"],[8.396,"多少公尺？"]]},{"key":"o0","at":9.816,"end":12.116,"text":"選項一，一點零公尺。","marks":[[9.816,"選項一，"],[11.036,"一點零公尺。"]]},{"key":"o1","at":12.446,"end":14.416,"text":"選項二，一點一公尺。","marks":[[12.446,"選項二，"],[13.346,"一點一公尺。"]]},{"key":"o2","at":14.746,"end":17.126,"text":"選項三，一點二公尺。","marks":[[14.746,"選項三，"],[16.016,"一點二公尺。"]]},{"key":"o3","at":17.456,"end":19.766,"text":"選項四，一點三公尺。","marks":[[17.456,"選項四，"],[18.616,"一點三公尺。"]]}],"duration":19.956},"solve":{"start":964544,"size":67052,"crc":3122245369,"cues":[{"key":"e","at":0.146,"end":4.216,"text":"答案是一點二公尺。題目問的是頂部安全距離。","marks":[[0.146,"答案是"],[0.976,"一點二公尺。"],[2.376,"題目問的是"],[3.086,"頂部安全距離。"]]},{"key":"m","at":4.736,"end":8.166,"text":"速度四十五，看上面，記一點二。","marks":[[4.736,"速度四十五，"],[6.356,"看上面，"],[7.276,"記一點二。"]]}],"duration":8.356}},"06400-1-006":{"ask":{"start":1031645,"size":171692,"crc":2799353905,"cues":[{"key":"q","at":0.146,"end":11.366,"text":"依建築技術規則規定，緊急用升降機在避難層之位置的，升降機出口，至通往戶外出入口之步行距離，不得大於多少公尺？","marks":[[0.146,"依"],[0.316,"建築技術規則"],[1.456,"規定，"],[2.386,"緊急用升降機"],[3.486,"在避難層"],[4.226,"之位置的"],[5.586,"升降機出口"],[6.986,"至通往"],[7.576,"戶外出入口"],[8.446,"之步行距離，"],[9.806,"不得大於"],[10.476,"多少公尺﹖"]]},{"key":"o0","at":11.886,"end":13.926,"text":"選項一，三十公尺。","marks":[[11.886,"選項一，"],[12.896,"三十公尺。"]]},{"key":"o1","at":14.256,"end":16.536,"text":"選項二，四十公尺。","marks":[[14.256,"選項二，"],[15.546,"四十公尺。"]]},{"key":"o2","at":16.866,"end":18.886,"text":"選項三，五十公尺。","marks":[[16.866,"選項三，"],[17.946,"五十公尺。"]]},{"key":"o3","at":19.216,"end":21.246,"text":"選項四，六十公尺。","marks":[[19.216,"選項四，"],[20.286,"六十公尺。"]]}],"duration":21.436},"solve":{"start":1203388,"size":76652,"crc":3666508359,"cues":[{"key":"e","at":0.146,"end":6.436,"text":"答案是三十公尺。從升降機出口走到戶外出入口，題目問最遠能走多遠。","marks":[[0.146,"答案是"],[0.686,"三十公尺。"],[2.006,"從升降機出口"],[3.036,"走到戶外出入口，"],[4.726,"題目問"],[5.216,"最遠能走多遠。"]]},{"key":"m","at":6.956,"end":9.376,"text":"走到戶外，最多三十公尺。","marks":[[6.956,"走到戶外，"],[8.076,"最多"],[8.486,"三十公尺。"]]}],"duration":9.566}},"06400-1-007":{"ask":{"start":1280089,"size":146924,"crc":185778676,"cues":[{"key":"q","at":0.146,"end":7.316,"text":"依建築技術規則規定，緊急用升降機間樓地板面積應按每座升降機至少多少平方公尺？","marks":[[0.146,"依"],[0.326,"建築技術規則"],[1.336,"規定，"],[2.136,"緊急用升降機間"],[3.446,"樓地板面積"],[4.326,"應按"],[4.686,"每座升降機"],[5.596,"至少"],[5.996,"多少平方公尺﹖"]]},{"key":"o0","at":7.836,"end":10.226,"text":"選項一，五平方公尺。","marks":[[7.836,"選項一，"],[9.006,"五平方公尺。"]]},{"key":"o1","at":10.556,"end":12.896,"text":"選項二，十平方公尺。","marks":[[10.556,"選項二，"],[11.706,"十平方公尺。"]]},{"key":"o2","at":13.226,"end":15.556,"text":"選項三，十五平方公尺。","marks":[[13.226,"選項三，"],[14.296,"十五平方公尺。"]]},{"key":"o3","at":15.886,"end":18.156,"text":"選項四，二十平方公尺。","marks":[[15.886,"選項四，"],[16.996,"二十平方公尺。"]]}],"duration":18.346},"solve":{"start":1427064,"size":77036,"crc":1328821545,"cues":[{"key":"e","at":0.146,"end":5.176,"text":"答案是十平方公尺。注意，題目是按每一座升降機來算。","marks":[[0.146,"答案是"],[0.666,"十平方公尺。"],[2.316,"注意，"],[3.066,"題目是按"],[3.646,"每一座升降機"],[4.626,"來算。"]]},{"key":"m","at":5.696,"end":9.416,"text":"一座記十，兩座就算二十平方公尺。","marks":[[5.696,"一座記十，"],[7.266,"兩座就算"],[8.056,"二十平方公尺。"]]}],"duration":9.606}},"06400-1-008":{"ask":{"start":1504149,"size":133868,"crc":3785202573,"cues":[{"key":"q","at":0.146,"end":6.156,"text":"依建築技術規則規定，緊急用升降機之升降速度不得小於每分鐘多少公尺？","marks":[[0.146,"依"],[0.316,"建築技術規則"],[1.376,"規定，"],[2.186,"緊急用升降機"],[3.306,"之升降速度"],[4.286,"不得小於"],[4.886,"每分鐘"],[5.346,"多少公尺？"]]},{"key":"o0","at":6.676,"end":9.076,"text":"選項一，四十五公尺。","marks":[[6.676,"選項一，"],[7.906,"四十五公尺。"]]},{"key":"o1","at":9.406,"end":11.636,"text":"選項二，六十公尺。","marks":[[9.406,"選項二，"],[10.576,"六十公尺。"]]},{"key":"o2","at":11.966,"end":13.886,"text":"選項三，九十公尺。","marks":[[11.966,"選項三，"],[12.956,"九十公尺。"]]},{"key":"o3","at":14.216,"end":16.536,"text":"選項四，一百二十公尺。","marks":[[14.216,"選項四，"],[15.436,"一百二十公尺。"]]}],"duration":16.726},"solve":{"start":1638068,"size":71852,"crc":4111803012,"cues":[{"key":"e","at":0.146,"end":4.956,"text":"答案是每分鐘六十公尺。換算起來，就是每秒一公尺。","marks":[[0.146,"答案是"],[0.676,"每分鐘"],[1.226,"六十公尺。"],[2.796,"換算起來，"],[3.736,"就是每秒"],[4.286,"一公尺。"]]},{"key":"m","at":5.476,"end":8.766,"text":"一分鐘六十秒，一秒走一公尺。","marks":[[5.476,"一分鐘"],[5.936,"六十秒，"],[7.436,"一秒走"],[8.006,"一公尺。"]]}],"duration":8.956}},"06400-1-009":{"ask":{"start":1709969,"size":137132,"crc":2584672648,"cues":[{"key":"q","at":0.146,"end":6.476,"text":"依建築技術規則規定，所稱服務升降機其車廂內淨高度應小於多少公尺？","marks":[[0.146,"依"],[0.336,"建築技術規則"],[1.406,"規定，"],[2.136,"所稱"],[2.526,"服務升降機"],[3.686,"其車廂內"],[4.406,"淨高度"],[5.186,"應小於"],[5.626,"多少公尺﹖"]]},{"key":"o0","at":6.996,"end":9.186,"text":"選項一，一點二公尺。","marks":[[6.996,"選項一，"],[8.066,"一點二公尺。"]]},{"key":"o1","at":9.516,"end":11.816,"text":"選項二，一點三公尺。","marks":[[9.516,"選項二，"],[10.646,"一點三公尺。"]]},{"key":"o2","at":12.146,"end":14.446,"text":"選項三，一點四公尺。","marks":[[12.146,"選項三，"],[13.256,"一點四公尺。"]]},{"key":"o3","at":14.776,"end":16.926,"text":"選項四，一點五公尺。","marks":[[14.776,"選項四，"],[15.876,"一點五公尺。"]]}],"duration":17.116},"solve":{"start":1847152,"size":81068,"crc":354830370,"cues":[{"key":"e","at":0.146,"end":5.906,"text":"答案是一點二公尺。注意題目問的是車廂內的淨高度，而且要小於這個數值。","marks":[[0.146,"答案是"],[0.666,"一點二公尺。"],[2.186,"注意題目問的是"],[3.126,"車廂內的淨高度，"],[4.286,"而且要"],[4.726,"小於"],[5.096,"這個數值。"]]},{"key":"m","at":6.426,"end":9.916,"text":"服務梯，記淨高，小於一點二。","marks":[[6.426,"服務梯，"],[7.366,"記淨高，"],[8.606,"小於一點二。"]]}],"duration":10.106}},"06400-1-010":{"ask":{"start":1928269,"size":154412,"crc":1238915391,"cues":[{"key":"q","at":0.146,"end":8.516,"text":"依 C N S 一零五九四 規定，升降機之設計速度每分鐘 六十公尺時，其機坑之深度應不小於多少公尺？","marks":[[0.146,"依 CNS "],[0.876,"10594 "],[1.856,"規定，"],[2.826,"升降機之"],[3.436,"設計速度"],[4.156,"每分鐘"],[4.686," 60 公尺時，"],[5.956,"其機坑"],[6.426,"之深度"],[6.986,"應不小於"],[7.616,"多少公尺？"]]},{"key":"o0","at":9.036,"end":11.236,"text":"選項一，一點二公尺。","marks":[[9.036,"選項一，"],[10.136,"一點二公尺。"]]},{"key":"o1","at":11.566,"end":13.716,"text":"選項二，一點五公尺。","marks":[[11.566,"選項二，"],[12.706,"一點五公尺。"]]},{"key":"o2","at":14.046,"end":16.286,"text":"選項三，一點八公尺。","marks":[[14.046,"選項三，"],[15.276,"一點八公尺。"]]},{"key":"o3","at":16.616,"end":19.086,"text":"選項四，二點一公尺。","marks":[[16.616,"選項四，"],[18.016,"二點一公尺。"]]}],"duration":19.276},"solve":{"start":2082732,"size":69740,"crc":1613917142,"cues":[{"key":"e","at":0.146,"end":4.146,"text":"答案是一點五公尺。這題問的是底下的機坑深度。","marks":[[0.146,"答案是"],[0.636,"一點五公尺。"],[2.296,"這題問的是"],[2.986,"底下的"],[3.416,"機坑深度。"]]},{"key":"m","at":4.666,"end":8.516,"text":"速度六十，往下看，機坑至少一點五。","marks":[[4.666,"速度六十，"],[6.096,"往下看，"],[6.946,"機坑至少"],[7.686,"一點五。"]]}],"duration":8.706}}},"sha":"4bc76ebf648dccbed1700f389f8acb0de7c7f814e9713b369bbd8e45bc00cc04"},file=index.file,key=UIKey+'-voice10',hosted=/^https?:$/.test(location.protocol);
  const rates=[.8,1,1.15,1.25,1.5],saved=readJson(key,{})||{};
  let pref={on:saved.on===true,auto:saved.auto!==false,opts:saved.opts!==false,after:saved.after===true,tip:saved.tip!==false,rate:rates.includes(saved.rate)?saved.rate:1};
  let local=null,sessionOnly=false,busy=false,error='',playing=null,wait=null,preloader=null,preKey='',cache=new Map(),loadToken=0;
@@ -3400,9 +3411,14 @@ const narrator=(()=>{
  function flush(){
   cancel()
  }
+ function restoreText(){
+  const el=card.querySelector('[data-voice-line]');
+  if(el&&el.savedLine)el.replaceWith(el.savedLine);
+  card.classList.remove('vReviewAsk')
+ }
  function stop(){
   clearTimeout(wait);wait=null;playing=null;if(audio.src)release(audio);
-  clearGlow()
+  clearGlow();restoreText()
  }
  function active(){return pref.on&&!shell.hidden&&!finish&&!exam&&!review&&!testing()&&current()&&!!index.items[current().id]}
  function stage(q,solved){return q.id+(solved?'/s':'/q')}
@@ -3437,27 +3453,101 @@ const narrator=(()=>{
   loadToken++;stop();unprime();cache.clear()
  }
  function pause(){
-  clearTimeout(wait);wait=null;audio.pause();update()
+  clearTimeout(wait);wait=null;if(playing)playing.request=null;audio.pause();update()
  }
  function clearGlow(){
-  for(const el of card.querySelectorAll('.vSpeaking'))el.classList.remove('vSpeaking')
+  for(const el of card.querySelectorAll('.vSpeaking,.vLit'))el.classList.remove('vSpeaking','vLit')
  }
+ function prepareStem(stem,cue){
+  if(stem._spoken===cue)return;
+  const text=cue.marks.map(m=>m[1]).join('');
+  if(stem.textContent!==text)return;
+  // Preserve the original reading groups, keyword emphasis and word breaks.
+  const nodes=[],walk=document.createTreeWalker(stem,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode())nodes.push(walk.currentNode);
+  let part=0,offset=0;
+  for(const node of nodes){
+   let rest=node.data;
+   const fragment=document.createDocumentFragment();
+   while(rest){
+    const remaining=cue.marks[part][1].length-offset;
+    const n=Math.min(remaining,rest.length);
+    const span=document.createElement('span');span.dataset.said=String(part);
+    span.textContent=rest.slice(0,n);fragment.append(span);rest=rest.slice(n);
+    if(n===remaining){part++;offset=0}else offset+=n
+   }
+   node.replaceWith(fragment)
+  }
+  stem._spoken=cue
+ }
+ function lightAsk(p,cue,sub,showing){
+  const target=showing&&p.mode==='ask'&&sub?sub:null;
+  if(p.lit===target)return;
+  p.lit=target;clearGlow();if(!target)return;
+  const n=cue.marks.indexOf(target);
+  const node=cue.key==='q'?card.querySelector('.stem'):card.querySelector('.choice[data-n="'+cue.key[1]+'"]');
+  if(!node||!node.offsetHeight)return;
+  node.classList.add('vSpeaking');
+  if(cue.key==='q'){
+   prepareStem(node,cue);
+   node.querySelectorAll('[data-said="'+n+'"]').forEach(el=>el.classList.add('vLit'))
+  }else{
+   const el=node.children[n];if(el)el.classList.add('vLit')
+  }
+ }
+
+
+ function followAnswer(p,cue,sub){
+  const area=card.querySelector('.answer');
+  if(!area)return;
+  let line=area.querySelector('[data-voice-line]');
+  if(!line){
+   const original=area.querySelector('.solution,.whyKey');
+   if(!original)return;
+   line=document.createElement('p');line.dataset.voiceLine='';line.savedLine=original;original.replaceWith(line)
+  }
+  if(line.cue!==cue){
+   line.cue=cue;
+   line.replaceChildren(...cue.marks.map(([,text])=>{
+    const span=document.createElement('span');span.textContent=text;return span
+   }));
+   requestAnimationFrame(()=>{
+    if(!line.isConnected||playing!==p||panel.open)return;
+    const r=read.getBoundingClientRect(),l=line.getBoundingClientRect();
+    if(l.top<r.top||l.bottom>r.bottom)read.scrollTop+=l.top-r.top-20
+   })
+  }
+  const word=line.children[cue.marks.indexOf(sub)];
+  if(!word.classList.contains('spokenNow')){
+   line.querySelector('.spokenNow')?.classList.remove('spokenNow');
+   word.classList.add('spokenNow')
+  }
+ }
+ const paths={play:'M7 4L20 12L7 20Z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',back:'M4 5v14h2V5zM19 5L8 12l11 7Z'};
+ const glyph=k=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="'+paths[k]+'"/></svg>';
  function update(){
   if(!playing||!$('vPlay')||!active())return;
   const p=playing,t=Math.min(p.end,Math.max(p.start,audio.currentTime||p.start));
   if(!audio.paused&&t>=p.end-.012){p.done=true;audio.pause()}
-  const on=!audio.paused&&!p.done;
-  $('vPlay').textContent=on?'Ⅱ 暫停':p.done?'↻ 重聽':t>p.start+.08?'▶ 繼續':'▶ 播放';
+  const on=!audio.paused&&!p.done,btn=$('vPlay');
+  const label=on?'暫停':p.done?'重聽':t>p.start+.08?'繼續':'播放';
+  if(btn.title!==label){
+   btn.innerHTML=glyph(on?'pause':'play');btn.title=label;btn.setAttribute('aria-label',label)
+  }
   $('vSeek').value=t-p.start;$('vSeek').style.setProperty('--at',(t-p.start)/(p.end-p.start)*100+'%');$('vTime').textContent=time(t-p.start)+' / '+time(p.end-p.start);
   const cue=p.cues.filter(c=>c.at<=t+.04).pop()||p.cues[0];
   const sub=cue.marks.filter(m=>m[0]<=t+.04).pop()||cue.marks[0];
-  const words=sub?sub[1]:cue.text;
-  let msg=p.done?'播放完畢':on||t>p.start+.08?words:p.info;
-  if(p.problem)msg='請點播放繼續';
-  if($('vCue').textContent!==msg)$('vCue').textContent=msg;
-  $('vCue').classList.toggle('isReading',on);
-  const node=cue.key==='q'?card.querySelector('.stem'):cue.key.startsWith('o')?card.querySelector('.choice[data-n="'+cue.key[1]+'"]'):null;
-  if(!on||p.glow!==node){clearGlow();p.glow=on?node:null;if(p.glow)p.glow.classList.add('vSpeaking')}
+  const showing=!p.done&&!p.problem&&(on||p.started||t>p.start+.08);
+  const mark=showing?sub:null;
+  if(p.lastMark===mark)return;
+  p.lastMark=mark;
+  if(showing&&p.mode!=='ask'&&sub)followAnswer(p,cue,sub);
+  else if(showing&&reveal&&p.mode==='ask'){
+   if(!card.classList.contains('vReviewAsk')){
+    card.classList.add('vReviewAsk');read.scrollTop=0
+   }
+  }else restoreText();
+  lightAsk(p,cue,sub,showing);
  }
  let anim;
  function sync(){
@@ -3465,15 +3555,18 @@ const narrator=(()=>{
   if(playing&&!audio.paused&&!document.hidden)anim=requestAnimationFrame(sync)
  }
  audio.ontimeupdate=audio.onpause=audio.onseeked=update;
- audio.onplay=sync;
+ audio.onplay=()=>{if(playing&&!audio.paused){playing.started=true;playing.problem=false;sync()}};
  audio.onended=()=>{if(playing&&audio.ended){playing.done=true;update()}};
  function play(){
   if(!playing||!active()||panel.open||document.hidden)return;
   clearTimeout(wait);wait=null;reactions.stop();
-  const p=playing;p.problem=false;
+  const p=playing,request={};p.request=request;p.problem=false;
   if(p.done||audio.currentTime<p.start||audio.currentTime>=p.end-.02){p.done=false;audio.currentTime=p.start}
   audio.playbackRate=pref.rate;
-  audio.play().catch(()=>{if(p===playing&&audio.paused){p.problem=true;update()}})
+  audio.play().catch(err=>{
+   if(p!==playing||p.request!==request||err.name==='AbortError'||!audio.paused)return;
+   p.problem=true;update();notify('請點播放鍵繼續朗讀')
+  })
  }
  function setup(mode,autoplay=false){
   const q=current(),a=mode==='ask',track=a?'ask':'solve',obj=getItem(q);
@@ -3482,7 +3575,7 @@ const narrator=(()=>{
   const meta=index.items[q.id][track],cues=meta.cues;
   const start=mode==='memory'?cues[1].at-.04:0;
   const end=a&&!pref.opts||mode==='solve'&&!pref.tip?cues[0].end+.1:meta.duration;
-  playing={id:stage(q,reveal),mode,cues:mode==='memory'?cues.slice(1):cues,start,end,info:a?(pref.opts?'題目與四個選項':'題目'):mode==='memory'?'記憶口訣':pref.tip?'解析與口訣':'答案解析'};
+  playing={id:stage(q,reveal),mode,cues:mode==='memory'?cues.slice(1):cues,start,end,lastMark:undefined};
   audio.src=URL.createObjectURL(obj[track]);audio.defaultPlaybackRate=audio.playbackRate=pref.rate;
   if(start)audio.currentTime=start;
   if(preKey===q.id)unprime();
@@ -3494,7 +3587,7 @@ const narrator=(()=>{
   if(!playing||!$('vPlay'))return;
   const p=playing;
   $('vSeek').max=p.end-p.start;
-  $('vSeek').oninput=e=>{if(playing!==p)return;clearTimeout(wait);p.done=false;audio.currentTime=+e.target.value+p.start;update()};
+  $('vSeek').oninput=e=>{if(playing!==p)return;clearTimeout(wait);wait=null;p.problem=false;p.started=true;p.done=false;audio.currentTime=+e.target.value+p.start;update()};
   $('vPlay').onclick=()=>{if(audio.paused)play();else pause()};
   $('vRewind').onclick=()=>{p.done=true;play()};
   $('vSpeed').value=String(pref.rate);
@@ -3514,11 +3607,11 @@ const narrator=(()=>{
    $('vNeed').onclick=()=>{showMore();$('voiceTab').click()};
    ready.then(()=>{if(local&&inner.isConnected&&active())mount(why)});return
   }
-  inner.innerHTML='<div class="vControls"><button id="vPlay"></button><button id="vRewind" aria-label="從頭播放">↺</button>'+
+  inner.innerHTML='<div class="vControls"><button type="button" id="vPlay" aria-label="播放"></button><button type="button" id="vRewind" title="從頭播放" aria-label="從頭播放">'+glyph('back')+'</button>'+
+   '<input type="range" id="vSeek" min="0" step=".02" aria-label="播放進度"><span id="vTime"></span>'+
    (reveal?'<select id="vMode" aria-label="朗讀內容"><option value="solve">解析</option><option value="memory">口訣</option><option value="ask">原題</option></select>':'')+
-   '<select id="vSpeed" aria-label="語速">'+rates.map(r=>'<option value="'+r+'">'+r+'×</option>').join('')+'</select><span id="vTime"></span></div>'+
-   '<input type="range" id="vSeek" min="0" step=".02" aria-label="播放進度"><div id="vCue"></div>';
-  if(playing?.id===id){playing.glow=null;connect();return}
+   '<select id="vSpeed" aria-label="語速">'+rates.map(r=>'<option value="'+r+'">'+r+'×</option>').join('')+'</select></div>';
+  if(playing?.id===id){playing.lit=null;playing.lastMark=undefined;connect();return}
   setup(reveal?'solve':'ask',why==='go'&&!reveal&&pref.auto);
   if(why==='answer'&&pref.after&&playing){
    const p=playing;wait=-1;reactions.after(()=>{if(playing===p&&wait===-1){wait=null;play()}});
