@@ -278,7 +278,6 @@ thead th:first-child, tbody th{
   background-color: inherit;
   pointer-events: none;
 }
-.frame::after { content: ""; display: block; width: var(--schedule-scroll-width, 0px); height: 0; pointer-events: none; }
 .month[data-new-year] p[role="status"] { margin: 6px 12px; text-align: center; color: #973326; }
 </style>
 </head>
@@ -930,18 +929,10 @@ thead th:first-child, tbody th{
 
   function alignDateAfterName(cell, behavior) {
     const frame = cell.closest(".frame");
-    const table = cell.closest("table");
-    const headers = cell.parentElement.cells;
-    const name = headers[0].getBoundingClientRect();
-    const lastWidth = headers[headers.length - 1].getBoundingClientRect().width;
-
-    // Leave enough scroll space to reach the same position on the last day.
-    const trailingSpace = Math.max(0, frame.clientWidth - name.width - lastWidth);
-    const scrollWidth = Math.ceil(table.getBoundingClientRect().width + trailingSpace + 1);
-    frame.style.setProperty("--schedule-scroll-width", `${scrollWidth}px`);
-
-    const left = frame.scrollLeft + cell.getBoundingClientRect().left - name.right;
-    frame.scrollTo({ left: Math.max(0, Math.floor(left)), behavior });
+    const name = cell.parentElement.cells[0].getBoundingClientRect();
+    const left = Math.floor(frame.scrollLeft + cell.getBoundingClientRect().left - name.right);
+    const maxLeft = frame.scrollWidth - frame.clientWidth;
+    frame.scrollTo({ left: Math.max(0, Math.min(left, maxLeft)), behavior });
   }
 
   function showPeriod(key, behavior = "smooth") {
