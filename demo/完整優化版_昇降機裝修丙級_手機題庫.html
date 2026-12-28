@@ -633,7 +633,7 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
  .sampleRead{padding:9px 12px}
 }
 
-#panel.prefPanel .frame{height:min(720px,calc(var(--window) - var(--top) - 9px))}
+#panel.prefPanel .frame{height:min(800px,calc(var(--window) - var(--top) - 9px))}
 .prefPanel #inside{flex:1}
 .prefPanel #storagePrefs{padding-top:18px}
 #shell #scope .hGlyph{width:16px;height:16px}
@@ -727,7 +727,7 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 #passage button[aria-pressed=true] i{width:10px;height:10px;margin:0 4px;background:currentColor;border-radius:1px}
 @media(max-width:375px){#passage [data-part]{font-size:14px;gap:5px}#passage button{font-size:13px;padding-inline:2px}#passage .tryHelp{font-size:12px;margin-left:7px}}
 @media(max-width:350px){#passage button{font-size:12px}#passage svg{width:13px}}
-#panel.prefPanel:has(#rspPrefs:not([hidden])) .frame{height:min(858px,calc(var(--window) - var(--top) - 9px))}
+
 #rspPrefs h2{font-size:17px;margin:9px 0 4px}
 #rspPrefs .prefSet{margin:7px 0}
 #rspPrefs .prefSet legend{margin-bottom:5px}
@@ -745,7 +745,7 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 </style><style>
 #panel.prefPanel .settingsNav{grid-template-columns:repeat(4,minmax(0,1fr))}
 #panel.prefPanel .settingsNav button{font-size:clamp(12px,3.4vw,15px);white-space:nowrap;letter-spacing:0}
-#panel.prefPanel:has(#vPane:not([hidden])) .frame{height:min(845px,calc(var(--window) - var(--top) - 9px))}
+
 #vPane [hidden],#vPane[hidden]{display:none!important}
 #vPane{padding-top:6px}
 #vPane .vCheck,#vPane .vRate,.vHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -795,8 +795,8 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 #vPlayer #vSeek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border-radius:50%;margin-top:-4.5px;background:#75e2d3}
 #vPlayer #vSeek::-moz-range-track{background:#385265;height:5px}
 #vPlayer #vSeek::-moz-range-progress{background:#6cdfcd;height:5px}
-#panel.prefPanel:has(#vPane:not([hidden]) #vBody[hidden]) .frame{height:auto}
-#panel.prefPanel:has(#vPane:not([hidden]) #vBody[hidden]) #inside{flex:auto}
+
+
 #card .answer [data-voice-line]{color:#e4f1fa;margin:7px 0 0;line-height:1.65;font-size:calc(16px * var(--text,1))}
 #card .answer [data-voice-line] span{display:inline-block;vertical-align:baseline;border-radius:4px;line-height:1.45}
 #card .answer [data-voice-line] .spokenNow{color:#102033;background:#ffda70;box-shadow:0 0 0 1px #ffda70}
@@ -833,6 +833,161 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 #vPane .vBtns:has(#vFetch:not([hidden])):has(#vRemove:not([hidden])) #vImport{flex:1 0 72px}
 @media(max-width:370px){#vPane #vFetch:not([hidden]){flex-basis:100%}#vPane .vBtns:has(#vRemove[hidden]) #vFetch:not([hidden]){flex-basis:123px}}
 #vPane .vBtns:has(#vImport[hidden]):has(#vFetch[hidden]):has(#vRemove[hidden]):has(#vCancel[hidden]){display:none}
+</style><style>
+/* Standalone listening room, with the same palette and safe-area insets as the hub. */
+#hub #lsEntry{width:100%;margin:10px 0 0;display:flex;justify-content:flex-start;gap:12px;min-height:56px;padding:10px 15px;background:linear-gradient(108deg,#123938,#113043);border:1px solid #326763;color:var(--a);border-radius:15px}
+#lsEntry strong{flex:1;text-align:left;color:#d6fff7;font-size:17px}
+.lsIcon{width:22px;height:22px;flex-shrink:0;vertical-align:middle}
+#listenView{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(100%,650px);height:var(--window);margin:auto;background:#0b1929;--stroke:#2a4056;--lite:#aec6d8;--plate:#12263a;padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+#listenView.lsPlaying{grid-template-rows:auto 3px minmax(0,1fr) auto}
+#listenView button{line-height:1.4}
+#listenView button:active{transform:scale(.986)}
+#listenView select{min-height:46px;width:100%;padding:9px 10px;background:#12263a;outline-offset:1px}
+#listenView button.lsMain{color:#062535;background:var(--a);border-color:transparent;font-weight:730}
+.lsTop{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:calc(var(--top) + 6px) 14px 6px 10px;background:#0e2033;border-bottom:1px solid var(--stroke)}
+.lsTop h1,.lsTop h2{flex:1;font-weight:720;line-height:1.3;font-size:20px;outline:none}
+.lsTop button,.lsBottom button,#lsManage{color:#bad0e1;padding:6px 8px;background:none;border:0;min-width:40px}
+.lsTop .lsLink{color:var(--a);font-size:15px;font-weight:650;font-variant-numeric:tabular-nums;gap:7px}
+.lsTop .lsLink .lsIcon{width:19px}
+.lsScroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a596f transparent;padding:18px 17px 24px;overflow-anchor:none}
+.lsLabel,.lsFlex,.lsTune,.lsTopic,.lsTime,.lsBottom,.lsTransport,.lsChapterLabel,.lsSettings label{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.lsLabel{margin:0 0 12px}
+.lsLabel h2{font-size:17px}
+.lsLabel small,#lsModes small,.lsFooter p,.lsSettings small{font-size:14px;color:var(--lite);font-weight:450}
+#lsModes{display:grid;gap:9px}
+#lsModes button{display:grid;grid-template-columns:42px 1fr 20px;align-items:center;padding:13px;gap:13px;min-height:77px;text-align:left;background:var(--plate);border-color:var(--stroke);border-radius:15px}
+#lsModes b{display:block;font-size:18px;margin-bottom:2px;font-weight:680}
+#lsModes small{display:block}
+#lsModes [aria-pressed=true],#lsSources [aria-pressed=true]{border-color:#6fe5ce;background:#123637;color:#91efdc}
+.lsMedal,.lsRadio{display:grid;place-items:center;color:#85c8ff;background:#1e3a55;border-radius:13px;width:42px;height:42px}
+.lsMedal svg{width:25px;height:25px}
+[data-mode=memory] .lsMedal{color:#ffce81;background:#393135}
+[data-mode=walk] .lsMedal{color:#79e7d2;background:#1b4146}
+.lsRadio{width:19px;height:19px;border-radius:50%;border:1px solid #63809a;background:transparent}
+.lsRadio svg{opacity:0;width:15px;height:15px;stroke-width:3}
+[aria-pressed=true] .lsRadio{background:var(--a);color:#102e37;border-color:var(--a)}
+[aria-pressed=true] .lsRadio svg{opacity:1}
+#lsModes+.lsLabel{margin:12px 0 6px}
+#lsManage{font-size:13px;min-height:39px;gap:4px;padding-inline:0;color:var(--a)}
+#lsManage .lsIcon{width:16px;height:16px}
+#lsManage.lsNeed{color:var(--yellow)}
+#lsSources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#lsSources button{font-size:15px;padding:7px 2px}
+.lsChapterLabel{margin:12px 0;color:var(--lite)}
+.lsChapterLabel>span{flex-shrink:0;font-size:15px}
+#lsChapter{flex:1;min-width:0;color:var(--ink)}
+.lsPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lsTune{width:100%;margin-top:17px;min-height:54px;padding:10px 0;background:none;text-align:left;border:0;border-top:1px solid var(--stroke);border-radius:0;font-size:15px;color:var(--ink)}
+#lsTuneText{flex:1;text-align:right;font-weight:450;font-size:14px;color:var(--a)}
+.lsTune .lsIcon{width:18px;color:var(--lite)}
+.lsFooter{padding:12px 16px calc(14px + var(--safe));border-top:1px solid var(--stroke);background:#0f2033}
+.lsFooter p{text-align:center;margin-bottom:9px}
+.lsFooter button.lsMain{height:53px;flex:1;width:100%;gap:9px;font-size:18px;border-radius:15px}
+.lsFooter .lsMain .lsIcon{width:18px}
+#lsFresh{min-height:52px}
+.lsProgress{overflow:hidden;background:#233d50}
+#lsOverall{height:100%;min-width:3px;display:block;background:var(--a)}
+.lsTopic{margin-bottom:15px;font-size:14px;color:var(--lite)}
+.lsTopic b{color:#9eddff;font-weight:650}
+#lsCode{white-space:nowrap;font-variant-numeric:tabular-nums}
+#lsScript{line-height:1.75;font-size:19px;overflow-wrap:anywhere}
+.lsIntent{display:inline-block;font-size:14px;line-height:1.5;margin-bottom:10px;color:var(--yellow);border-radius:7px;padding:2px 8px;background:#342e29}
+.lsQ,.ls_q p{font-size:1.08em;font-weight:640;letter-spacing:.01em}
+.ls_q{margin-bottom:19px}
+.lsContext{border-left:3px solid #40768c;padding-left:12px;color:#b6cddd;font-size:.92em;margin-bottom:18px}
+.ls_opt{color:#c7d8e8;padding:12px 7px 12px 0;border-top:1px solid var(--stroke);font-size:.96em}
+.ls_opt p{position:relative;padding-left:40px;min-height:31px}
+.lsNo{display:grid;position:absolute;top:2px;left:0;place-items:center;width:27px;height:27px;border-radius:8px;background:#193349;color:#b3cfe3;font-size:15px;font-weight:650}
+#lsScript .lsReading{color:#f2f9ff}
+#lsScript .lsLit{color:#091e2c;background:#ffda71;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lsSolution{padding:16px 15px 18px;background:#112f36;border:1px solid #235256;border-radius:16px;margin-top:12px}
+.lsSolution h3{font-size:15px;color:#79e2cf;margin-bottom:4px;font-weight:650}
+.lsSolution .lsLine+.lsLine{margin-top:14px;border-top:1px solid #27535b;padding-top:13px}
+.lsSolution .ls_m h3{color:var(--yellow)}
+.ls_answer p{font-size:1.08em;font-weight:650}
+.lsControls{padding:10px 18px calc(8px + var(--safe))}
+.lsTime{font-size:14px;font-variant-numeric:tabular-nums;color:var(--lite)}
+.lsTime span{min-width:44px}
+.lsTime span:last-child{text-align:right}
+.lsTime b{color:var(--a);font-weight:580}
+#lsSeek{display:block;accent-color:var(--a);cursor:pointer;box-shadow:none;width:100%;height:30px;padding:0;margin:0;border:0;background:transparent}
+.lsTransport{padding:3px 0;gap:4px;max-width:460px;margin:auto}
+.lsTransport button{color:#deedfb;border:0;background:none;width:18%;min-height:46px;padding:0}
+.lsTransport .lsIcon{width:24px;height:24px}
+.lsTransport button:first-child,.lsTransport button:last-child{color:var(--lite)}
+.lsTransport #lsPlay{border-radius:50%;flex:none;width:60px;height:60px}
+#lsPlay .lsIcon{width:25px;height:25px}
+#lsLoop{position:relative}
+#lsLoop[aria-pressed=true]{color:var(--a);background:#163741}
+#lsLoop sup{position:absolute;font-size:10px;line-height:1}
+.lsBottom{font-size:14px;color:var(--lite);margin-top:6px}
+#listenView #lsRate{width:82px;min-height:40px;text-align:center;line-height:1.2;padding:4px;font-size:16px;color:#e5f2ff}
+.lsBottom button{min-width:82px;font-size:15px;min-height:40px;background:#152c43;color:#dbeaf8}
+.lsBottom .lsIcon{width:19px}
+#lsMessage{padding:3px 0 8px;color:#ffe2a6;text-align:center;font-size:15px}
+#lsMessage button{background:none;border:none;color:var(--a);padding:3px 6px}
+#lsSheet{width:min(100%,620px);max-height:calc(var(--window) - var(--top) - 16px);overflow:auto}
+#lsSheet[open]{display:flex;flex-direction:column}
+#lsSheet .lsTop{padding:8px 13px 8px 18px}
+#lsSheet h2{font-size:18px}
+.lsSettings{padding:0 18px 18px;overflow:auto}
+.lsSettings label{min-height:60px;font-weight:600;padding:9px 0}
+.lsSettings label+label{border-top:1px solid var(--stroke)}
+.lsSettings small{display:block;margin-bottom:10px}
+#listenView .lsSettings select{width:128px;color:var(--a);background:#0d1e2f}
+.lsSettings input{width:24px;height:24px;accent-color:var(--a)}
+.lsFind{padding:12px 14px 4px}
+.lsFind input{width:100%;background:#0d1d30;min-height:45px}
+#lsList{display:grid;gap:6px;overflow:auto;max-height:calc(var(--window)*.57);padding:10px 14px calc(16px + var(--safe));overscroll-behavior:contain}
+#lsList button{justify-content:start;gap:10px;text-align:left;padding:9px 10px;min-height:65px}
+#lsList button[aria-current]{border-color:var(--a);color:var(--a)}
+#lsList span{min-width:32px;color:var(--lite);font-size:14px}
+#lsList div{min-width:0}
+#lsList small{display:block;color:var(--lite);font-size:13px}
+#lsList strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+@media(max-width:370px),(max-height:760px){
+ .lsScroll{padding:12px}.lsLabel{margin-bottom:8px}#lsModes{gap:7px}#lsModes button{min-height:65px;padding:9px;gap:9px;grid-template-columns:34px 1fr 19px}#lsModes b{font-size:16px}.lsMedal{width:34px;height:36px}.lsMedal svg{width:21px;height:21px}#lsModes small,.lsLabel small,.lsFooter p,#lsTuneText{font-size:13px}
+ .lsFooter{padding:8px 12px calc(9px + var(--safe))}.lsTune{margin-top:10px;gap:5px}.lsChapterLabel{margin:8px 0}#lsModes+.lsLabel{margin:6px 0}.lsTransport #lsPlay{width:52px;height:52px}
+ .lsBottom{margin-top:3px}#lsScript{font-size:18px}#lsSources{gap:5px}
+}
+@media(max-height:500px){
+ .lsControls{padding:4px 12px calc(4px + var(--safe));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;column-gap:12px}
+ .lsControls #lsMessage{grid-column:1/-1}.lsTransport{grid-column:1;grid-row:3;width:100%}.lsBottom{grid-column:2;grid-row:3}.lsTime{grid-column:1;grid-row:2}#lsSeek{grid-column:2;grid-row:2}
+ .lsTop{padding-block:2px}#lsBehaviour{display:none}
+}
+#lsManage{font-size:14px;color:var(--lite);padding:6px 0}
+#hub #hubView:has(#lsEntry) .hTitle{margin-top:15px}
+#hub #hubView:has(#lsEntry) .hTiles{gap:8px;margin-top:8px}
+#hub #hubView:has(#lsEntry) .hTiles button{padding:11px 13px;gap:3px}
+#hub #hubView:has(#lsEntry) .hFlex.prepStats{margin-top:12px}
+@media(max-height:810px){#hub #hubView:has(#lsEntry) .hTiles button{padding:9px;gap:2px}}
+@media(max-width:365px){.lsTransport button{min-width:43px}.lsTopic{font-size:13px}.lsTune{flex-wrap:wrap}}
+#listenView.lsBig #lsScript{font-size:21px}
+/* Reserve the desktop scrollbar width even on tabs that fit without scrolling. */
+#panel.prefPanel #inside{overflow-y:scroll;scroll-padding-top:62px}
+@supports(scrollbar-gutter:stable){
+ #panel.prefPanel #inside{overflow-y:auto;scrollbar-gutter:stable}
+}
+#panel.prefPanel .settingsNav{align-items:stretch}
+#panel.prefPanel .settingsNav button{min-width:0}
+#vPane .vPackage .vBtns #vRemove,#vPane .vPackage .vBtns:has(#vFetch:not([hidden])) #vRemove{flex:0 0 84px;min-height:44px}
+#vPane .vPackage .vBtns:has(#vRemove:not([hidden])) #vFetch{flex-basis:112px}
+@media(max-width:370px){#vPane .vPackage .vBtns:has(#vRemove:not([hidden])) #vFetch{flex-basis:100%}}
+#vPane #vLibrary{margin-bottom:10px}
+#vLibrary .vHead{min-height:36px}
+#vLibrary #vTotals{color:#c6dcec;line-height:1.55;font-variant-numeric:tabular-nums}
+#vLibrary #vTotals.complete{color:#85e7cc}
+#vLibrary #vNotice{margin-top:5px;color:#ffd793;font-size:14px;line-height:1.55}
+#vLibrary .vAllActions{display:flex;flex-wrap:wrap;gap:8px}
+#vLibrary .vAllActions button{margin-top:10px;padding:6px;flex:1 1 100px;border:1px solid #405e74;font-weight:600}
+#vLibrary #vGetAll{color:#092635;background:#76e2ce;border-color:#76e2ce}
+#vLibrary #vGetAll:disabled{opacity:.55}
+#vLibrary #vClearAll{color:#ffbdaa;background:transparent}
+#vLibrary #vStopAll{background:#17334a;color:#cce7ef}
+#vLibrary #vAllBar{width:100%;display:block;height:8px;margin:8px 0 0;appearance:none;-webkit-appearance:none;border:none;background:#294258;border-radius:5px;overflow:hidden;accent-color:#77e4d1}
+#vAllBar::-webkit-progress-bar{background:#294258}
+#vAllBar::-webkit-progress-value{background:#77e4d1;border-radius:5px}
+#vAllBar::-moz-progress-bar{background:#77e4d1;border-radius:5px}
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
@@ -3355,7 +3510,7 @@ const narrator=(()=>{
    req.onsuccess=()=>{
     db=req.result;
     const tx=db.transaction('packs',op==='get'?'readonly':'readwrite'),store=tx.objectStore('packs');
-    const r=op==='get'?store.get(pack.sha):op==='put'?store.put(value,pack.sha):store.delete(pack.sha);
+    const r=op==='clearVoice'?store.clear():op==='get'?store.get(pack.sha):op==='put'?store.put(value,pack.sha):store.delete(pack.sha);
     tx.oncomplete=()=>{db.close();ok(r.result)};
     tx.onabort=tx.onerror=()=>{db.close();bad(Error('storage'))}
    }
@@ -3398,7 +3553,15 @@ const narrator=(()=>{
   return pending??=Promise.all(packs.map(restore)).then(()=>{loaded=true;status()})
  }
  if(pref.on)storage();
- const tagOf=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
+ const tagOf=r=>{
+  const etag=r.headers.get('etag')||'';
+  // Pages tags based on build time and file size change on unrelated commits.
+  // Keep content-based tags. Installed content must already match the bank.
+  const time=Date.parse(r.headers.get('last-modified'))/1000;
+  const size=Number(r.headers.get('content-length'));
+  if(time>0&&size>0&&etag==='"'+time.toString(16)+'-'+size.toString(16)+'"')return '';
+  return etag||r.headers.get('last-modified')||''
+ }
  const onlineSize=p=>p.remote?.size||p.length||0;
  const updateFor=p=>p.remote?.size>0&&(p.buf.size!==p.remote.size||!!(p.tag&&p.remote.tag&&p.tag!==p.remote.tag));
  const wanted=p=>p.buf?updateFor(p):p.remote?.size>0||(!p.remote&&!!p.sha);
@@ -3437,8 +3600,40 @@ const narrator=(()=>{
   else if(!n)state=need.length?(hosted?'可下載':'可匯入'):!hosted?'未安裝':unknown?'未確認':'尚未提供';
   return {present,n,all,need,checking,unknown,temp,state}
  }
+let bulk=false;
+ // A new Pages deployment can change ETags even when the files are identical.
+ // Fill only gaps in the validated local collection. Chapter updates stay separate.
+ const missingPacks=()=>packs.filter(p=>!local(p)&&wanted(p));
+ function libraryStatus(){
+  const present=packs.filter(local),n=total(present),all=total(packs);
+  const ready=loaded&&!scanning,complete=n===all,temp=present.some(p=>p.temp);
+  const need=missingPacks(),size=need.reduce((s,p)=>s+onlineSize(p),0);
+  const shown=n.toLocaleString('zh-TW')+'／'+all.toLocaleString('zh-TW')+' 題';
+  const label=temp?'本次可用 ':'已安裝 ';
+  const progressText=busy&&bulk?phase:'';
+  const unlisted=all-n-total(need);
+  const pending=hosted&&ready&&!busy&&size?' · 待下載 '+mib(size):'';
+  $('vTotals').textContent=loaded?label+shown+pending:'正在讀取安裝紀錄…';
+  $('vTotals').classList.toggle('complete',complete&&!temp);
+  const info=$('vNotice');
+  info.textContent=progressText||(bulk&&error)||
+   (temp?'部分語音僅本次可用，瀏覽器未能儲存。':
+    !hosted&&!complete?'可同時選取多個 ZIP，不必解壓縮。':
+    hosted&&ready&&!busy&&unlisted>0?'尚有 '+unlisted+' 題未確認，請稍後再檢查更新。':'');
+  info.hidden=!info.textContent;
+  const bar=$('vAllBar');
+  bar.hidden=!bulk||!busy||progress===null;
+  if(!bar.hidden)bar.value=progress;
+  const get=$('vGetAll');
+  get.hidden=busy||complete;
+  get.disabled=!ready||(hosted&&!need.length);
+  get.textContent=hosted?'全部下載':'批次匯入 ZIP';
+  $('vClearAll').hidden=busy||!n;
+  $('vStopAll').hidden=!bulk||!abortJob;
+ }
  function status(){
   if(!$('vState'))return;
+  libraryStatus();
   const ps=parts(selected),{present,n,all,need,checking,unknown,temp}=summary(ps);
   const dlSize=need.reduce((s,p)=>s+onlineSize(p),0),waiting=!loaded||checking;
   const select=$('vPack');
@@ -3457,19 +3652,19 @@ const narrator=(()=>{
   else if(!temp&&n===all)state+=need.length?' · 有更新':' · 可離線播放';
   else if(!need.length&&n<all&&hosted)state=unknown?state+' · 連線後請再檢查':n?state+' · 其他題目尚未提供':'尚未提供';
   if(hosted&&!waiting&&need.length&&!temp)state+=' · 待下載 '+mib(dlSize);
-  $('vState').textContent=busy?phase:error||state;
+  $('vState').textContent=bulk?state:busy?phase:error||state;
   $('vState').classList.toggle('vOk',!!n&&!temp&&!error&&!busy);
-  $('vProgress').hidden=!busy||progress===null;
+  $('vProgress').hidden=bulk||!busy||progress===null;
   if(progress!==null)$('vProgress').value=progress;
   $('vFetch').hidden=!hosted||!need.length||waiting||busy;
   const action=need.some(local)?'更新':n?'補齊':'下載';
   $('vFetch').textContent=action+' '+total(need)+' 題';
-  $('vCancel').hidden=!abortJob;
+  $('vCancel').hidden=bulk||!abortJob;
   $('vImport').hidden=busy||n===all&&!need.length&&!temp;
   $('vImport').disabled=!loaded;
   $('vRemove').hidden=busy||!n;
   $('vStart').disabled=busy||!n||testing()||!!exam;
-  $('vStart').textContent='套用並從第 '+(present[0]?.lo||ps[0].lo)+' 題開始';
+  $('vStart').textContent=listener.inSettings()?'返回朗讀模式':'套用並從第 '+(present[0]?.lo||ps[0].lo)+' 題開始練習';
   const help=$('vHelp');
   help.hidden=busy||n===all&&!temp&&!need.length;
   help.textContent=hosted&&!need.length&&n<all?'網站上傳後，點「檢查更新」即可查看。':!hosted?'可一次選取多個 ZIP，不用解壓縮。':n&&n<all?'已安裝的相同版本會保留。':'只下載這個章節，存到目前的瀏覽器。';
@@ -3555,8 +3750,10 @@ const narrator=(()=>{
   }finally{reader.releaseLock()}
   requireValid(at===size);return {buf:bytes.buffer,tag}
  }
- async function install(files=null){
+ async function install(files=null,allMissing=false){
   if(busy||!loaded)return;
+  if(allMissing&&(!hosted||scanning))return;
+  bulk=allMissing;
   const job=abortJob=new AbortController();
   error='';busy=true;display('準備語音…',0);
   let currentPart=null;
@@ -3568,7 +3765,7 @@ const narrator=(()=>{
      requireValid(p&&f.size>0&&f.size<=maxSize);
      if(!work.some(x=>x.p===p))work.push({p,file:f,bytes:f.size})
     }
-   }else for(const p of parts(selected).filter(wanted))work.push({p,bytes:onlineSize(p)});
+   }else for(const p of (allMissing?missingPacks():parts(selected).filter(wanted)))work.push({p,bytes:onlineSize(p)});
    const sum=work.reduce((s,x)=>s+x.bytes,0);
    let complete=0;
    for(const {p,file,bytes} of work){
@@ -3576,7 +3773,7 @@ const narrator=(()=>{
     if(job.signal.aborted)throw Error('cancel');
     const step=n=>{
      const pct=Math.min(99,Math.floor((complete+Math.min(bytes,n))*100/sum));
-     display((files?'匯入中 ':'下載中 ')+pct+'%',pct)
+     display((files?'匯入中 ':allMissing?'全部下載中 ':'下載中 ')+pct+'%',pct)
     };
     step(0);
     const {buf,tag}=await receive(p,file,job.signal,step);
@@ -3588,25 +3785,37 @@ const narrator=(()=>{
     if(!file)p.remote={size:buf.byteLength,tag};
     if(file)selected=p.group;
     flush();attach(p,data);complete+=bytes;
-    if(!file&&data.temp)break
+    if(!file&&data.temp){
+     error='瀏覽器無法儲存，這包僅本次可用。請確認剩餘空間。';break
+    }
    }
-   if(sum&&complete===sum){display('完成 100%',100);await new Promise(ok=>setTimeout(ok,280))}
+   if(!error&&sum&&complete===sum){display('完成 100%',100);await new Promise(ok=>setTimeout(ok,280))}
   }catch(e){
-   error=job.signal.aborted?'已取消，已安裝的語音仍可使用。':e.message==='pack'?'語音檔與題庫不符，原有語音已保留。':'下載中斷，請再按下載補齊。';
+   error=job.signal.aborted?'已取消，已安裝的語音仍可使用。':e.message==='pack'?'語音檔與題庫不符，原有語音已保留。':allMissing?'下載中斷，按「全部下載」可接續。':'下載中斷，請再按下載補齊。';
    if(currentPart&&!files&&e.message==='pack')lastCheck=0;
   }finally{
    busy=false;abortJob=null;progress=null;phase='';status();
    if(!panel.open&&pref.on&&current()&&!shell.hidden&&!finish)render()
   }
  }
- async function removeGroup(){
-  if(busy||!confirm('移除「'+groups[selected].title+'」在這個瀏覽器的語音？練習紀錄和其他章節都會保留。'))return;
+ async function removeGroup(all=false){
+  if(busy||!loaded)return;
+  const chosen=(all?packs:parts(selected)).filter(local);
+  if(!chosen.length)return;
+  const question=all?'清除這個瀏覽器已下載的全部語音（'+num(total(chosen))+' 題）？重新收聽需再下載或匯入。錯題、收藏、設定與學習紀錄都會保留。':'移除「'+groups[selected].title+'」在這個瀏覽器的語音？練習紀錄和其他章節都會保留。';
+  if(!confirm(question))return;
+  bulk=all;
   busy=true;error='';display('正在移除…');
   try{
-   for(const p of parts(selected).filter(local)){
-    await database(p.slot,'delete');
-    if(p.sha)await database(p,'delete');
-    flush();p.buf=null;p.items=p.original;p.temp=false;p.tag='';
+   // Only the dedicated elevator-read-v1 / packs store. No localStorage data.
+   if(all)await database(null,'clearVoice');
+   flush();
+   for(const p of chosen){
+    if(!all){
+     await database(p.slot,'delete');
+     if(p.sha)await database(p,'delete');
+    }
+    p.buf=null;p.items=p.original;p.temp=false;p.tag='';
     for(const id of p.ids)delete index.items[id];
     if(p.items)Object.assign(index.items,p.items)
    }
@@ -3617,15 +3826,19 @@ const narrator=(()=>{
   for(const [id,k] of Object.entries(fields))$('v'+id).checked=pref[k];
   $('vDefault').value=String(pref.rate);
   if(!busy){error='';if(!shell.hidden&&current()&&packFor(current()))selected=packFor(current()).group}
-  $('vPack').onchange=e=>{selected=+e.target.value;error='';status()};
+  $('vPack').onchange=e=>{selected=+e.target.value;if(!bulk)error='';status()};
   $('vOn').onchange=()=>{$('vBody').hidden=!$('vOn').checked;if($('vOn').checked){storage();checkOnline()}status()};
   $('vOn').onchange();
   $('vRefresh').onclick=()=>checkOnline(true);
   $('vImport').onclick=()=>$('vZip').click();
   $('vZip').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';if(files.length)install(files)};
-  $('vFetch').onclick=()=>install();$('vRemove').onclick=removeGroup;
+  $('vFetch').onclick=()=>install();$('vRemove').onclick=()=>removeGroup();
+  $('vClearAll').onclick=()=>removeGroup(true);
+  $('vGetAll').onclick=()=>hosted?install(null,true):$('vZip').click();
+  $('vStopAll').onclick=()=>abortJob?.abort();
   $('vCancel').onclick=()=>abortJob?.abort();
   $('vStart').onclick=()=>{
+   if(listener.inSettings())return $('apply').click();
    const first=parts(selected).find(local);
    if(!first||busy||exam)return;
    $('apply').click();begin({mode:'all',limit:null,random:false,from:1},first.lo-1)
@@ -3636,14 +3849,15 @@ const narrator=(()=>{
  function settings(){
   const check=(id,title,desc)=>'<label class="vCheck"><span>'+title+(desc?'<small>'+desc+'</small>':'')+'</span><input type="checkbox" id="v'+id+'" role="switch"></label>';
   return '<section id="vPane" hidden>'+check('On','開啟題目朗讀','開啟後，練習時才會顯示播放器。')+
-   '<div id="vBody" hidden><div class="vPackage"><div class="vHead"><label for="vPack">章節語音</label><span id="vSize"></span><button id="vRefresh" type="button">檢查更新</button></div>'+
+   '<div id="vBody" hidden><section class="vPackage" id="vLibrary" aria-label="全部語音"><div class="vHead"><strong>全部語音</strong><button id="vRefresh" type="button">檢查更新</button></div><small id="vTotals"></small><div id="vNotice" role="status" hidden></div><progress id="vAllBar" aria-label="全部下載進度" max="100" value="0" hidden></progress><div class="vAllActions"><button type="button" id="vGetAll" disabled>全部下載</button><button type="button" id="vClearAll" hidden>清除全部語音</button><button type="button" id="vStopAll" hidden>取消下載</button></div></section><div class="vPackage"><div class="vHead"><label for="vPack">章節語音</label><span id="vSize"></span></div>'+
    '<select id="vPack" aria-label="章節語音">'+groups.map((g,i)=>'<option value="'+i+'">'+esc(g.title)+'</option>').join('')+'</select>'+
    '<div id="vState" role="status"></div><progress id="vProgress" aria-label="語音進度" max="100" value="0" hidden></progress>'+
    '<input type="file" id="vZip" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden>'+
-   '<div class="vBtns"><button id="vFetch" hidden>下載</button><button id="vImport">匯入 ZIP</button><button id="vRemove" hidden>移除</button><button id="vCancel" hidden>取消</button></div>'+
+   '<div class="vBtns"><button id="vFetch" hidden>下載</button><button id="vImport">匯入 ZIP</button><button id="vRemove" hidden>移除本章</button><button id="vCancel" hidden>取消</button></div>'+
    '<small id="vHelp"></small></div>'+
    '<div class="vList">'+check('Auto','進入題目自動播放')+check('Opts','接著念四個選項')+check('After','作答後自動播放解析')+check('Tip','解析後接著念口訣')+'</div>'+
    '<label class="vRate">朗讀速度<select id="vDefault">'+rates.map(x=>'<option value="'+x+'">'+x+'×</option>').join('')+'</select></label>'+
+   '<p class="vHint" id="lsHelp">套用後可從首頁「朗讀模式」連續聽題，不計入作答。</p>'+ 
    '<button id="vStart" class="wide" disabled>套用並從第 1 題開始練習</button><p class="vHint">依全題庫順序練習。未安裝語音的題目及模擬考維持靜音。</p></div></section>'
  }
  const fields={On:'on',Auto:'auto',Opts:'opts',After:'after',Tip:'tip'};
@@ -3877,7 +4091,14 @@ const narrator=(()=>{
   }
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
- return {settings,bind,save,html,mount,pause,cancel,stop,checkOnline}
+ return {settings,bind,save,html,mount,pause,cancel,stop,checkOnline,
+  listening:{
+   enabled:()=>pref.on,rate:()=>pref.rate,ready:storage,
+   present:q=>!!packFor(q)?.buf, chapter:g=>{selected=g;status()},
+   busy:()=>busy, meta:q=>packFor(q)?.buf?index.items[q.id]:null,
+   blob(q,k){const p=packFor(q),t=p?.items?.[q.id]?.[k];if(!p?.buf||!t)throw Error('missing');
+    return p.buf.slice(t.start,t.start+t.size,'audio/mpeg')}
+  }}
 })();
 
 const reactions=(()=>{
@@ -4527,6 +4748,7 @@ function homePage(){
  (primary&&r&&!isMain(r.range)?'<button class="hLink" data-nav="primary">接回分類練習 · '+esc(labelFor(primary.range))+' '+hg('chev')+'</button>':'')+
  '<div class="hFlex prepStats"><button data-nav="wrong" style="--accent:#ffa592">錯題／不會<b>'+num(wrong)+'</b></button><button data-nav="due" style="--accent:#ffda8b">待複習<b>'+num(count)+'</b></button><button data-nav="saved" style="--accent:#89c7ff">我的收藏<b>'+num(books)+'</b></button></div>'+
  hTitle('考前練習')+'<div class="hTiles">'+tile('practice','practice','分類練習','難度、章節、題型','#71e2cd')+tile('exam','clock','模擬考試','80 題 · 100 分鐘','#94c4ff')+tile('limits','compare','數值條件','規定、上下限與單位','#ffcf86')+tile('negative','caution','反向題練習','找錯誤、例外與限制','#f9ae9b')+'</div>'+
+ listener.entry()+
  '<div class="prepQuick"><button data-nav="lab">零件動圖</button><button data-nav="cards">公式卡</button><button data-nav="feedback">作答反饋角色語氣</button></div>'+
  (complete?'<p class="hNote">「待複習」包含錯題、不熟及到期的題目，與左邊的錯題會重疊。</p>':'<button data-nav="backup" class="hLink" style="margin:12px auto 0;display:flex">從舊版匯入練習紀錄 '+hg('chev')+'</button>')
 }
@@ -4556,6 +4778,7 @@ function logsPage(){
  '<button class="wide mt" data-nav="backup">匯入與備份紀錄</button>'
 }
 function openHub(dest='home',params){
+ listener.leave();
  narrator.cancel();reactions.reset();
  if(testing())return confirmExit(true);
  if(panel.open)dismiss();$('toast').hidden=true;
@@ -4578,6 +4801,7 @@ function examPage(){
 hub.addEventListener('click',e=>{
  const b=e.target.closest('[data-nav]');if(!b||b.disabled)return;
  const dest=b.dataset.nav;
+ if(dest==='listen')return listener.enter();
  if(Object.hasOwn(hubTabs,dest))return openHub(dest);
  if(dest==='reset')return openHub('practice');
  if(dest==='resume')return resumeRound();
@@ -4746,7 +4970,7 @@ function showMore(backup=false){
  '套用設定',()=>{
   narrator.save();reactions.save();const oldPic=prefs.pictures;
   prefs.reading=$('readMode').querySelector(':checked').value;prefs.size=$('font').querySelector(':checked').value;prefs.pictures=$('picMode').value;stash(UIKey,prefs);
-  dismiss();if(shell.hidden)return;if(reveal&&current()&&prefs.pictures!==oldPic)picture=autoPic(current());render()
+  dismiss();if(shell.hidden){if(!hub.hidden&&page==='home')listener.refreshEntry();return}if(reveal&&current()&&prefs.pictures!==oldPic)picture=autoPic(current());render()
  },'prefPanel');
  bindPrefs(backup);
  if($('leave'))$('leave').onclick=()=>confirmExit(true);
@@ -4841,6 +5065,596 @@ function adaptHeight(){
 }
 window.addEventListener('resize',adaptHeight);window.visualViewport?.addEventListener('resize',adaptHeight);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateClock();adaptHeight()}});
+const listener=(()=>{
+ 'use strict';
+ const api=narrator.listening,recipes={"06400-1-001":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-1-002":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-003":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-004":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-006":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-007":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-008":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-010":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-011":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-012":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-013":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-015":{"skip":"需看原圖"},"06400-1-016":{"skip":"需看原圖"},"06400-1-017":{"skip":"需看原圖"},"06400-1-018":{"skip":"需看原圖"},"06400-1-019":{"skip":"需看原圖"},"06400-1-020":{"skip":"需看原圖"},"06400-1-021":{"skip":"需看原圖"},"06400-1-022":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-023":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，選第四項。",""]},"06400-1-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-025":{"skip":"需看原圖"},"06400-1-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-027":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-028":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["題庫選第三項。",""]},"06400-1-029":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-031":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-033":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-034":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-035":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-036":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-037":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-038":{"skip":"待核對"},"06400-1-039":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第四項。",""]},"06400-1-040":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["題目找錯誤，選第一項。",""]},"06400-1-041":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-042":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-043":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-044":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["這題選第二項，",""]},"06400-1-045":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第三項。",""]},"06400-1-046":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["題目問不包括哪一個。選第三項，",""]},"06400-1-047":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-048":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找最不利的"},"06400-1-049":{"skip":"需看原圖"},"06400-1-050":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-051":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第三項。",""]},"06400-1-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-053":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤，選第三項。",""]},"06400-1-054":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-055":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-056":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-057":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["要找錯誤敘述，選第三項。",""]},"06400-1-058":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-059":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-060":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-061":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題找錯，選第四項。",""]},"06400-1-062":{"skip":"待核對"},"06400-1-063":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["要找錯誤，選第四項。",""]},"06400-1-064":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第一項。",""]},"06400-1-065":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["找錯誤，選第四項。",""]},"06400-1-066":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第一項。",""]},"06400-1-067":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第一項。",""]},"06400-1-068":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第四項。",""]},"06400-1-069":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["答案是第二項，",""]},"06400-1-070":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-071":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找不在免換清單的項目"},"06400-1-072":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-073":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-074":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["找錯誤，選第三項。",""]},"06400-1-075":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-076":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-077":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-078":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-079":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-080":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第一項，",""]},"06400-1-081":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，選第三項。",""]},"06400-1-082":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-083":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題找錯，選第四項。",""]},"06400-1-084":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["找錯誤，選第四項。",""]},"06400-1-085":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題問何者為非，選第二項。",""]},"06400-1-086":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["找錯誤，選第四項。",""]},"06400-1-087":{"skip":"待核對"},"06400-1-088":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-089":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題找錯，選第二項。",""]},"06400-1-090":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["找錯誤，選第四項。",""]},"06400-1-091":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-092":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["找錯誤，選第四項。",""]},"06400-1-093":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-095":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-096":{"quick":["q","reason"],"memory":["q","reason"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題找錯誤，選第四項。",""]},"06400-1-097":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第一項。",""]},"06400-1-098":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第二項。",""]},"06400-1-099":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第一項。",""]},"06400-1-100":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-1-101":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-102":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第四項。",""]},"06400-1-103":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-104":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-105":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-1-106":{"skip":"待核對"},"06400-1-107":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["選第四項。",""]},"06400-1-108":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-109":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-110":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-1-111":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-2-001":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-002":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-003":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-004":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-006":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-007":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-008":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-010":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-011":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-012":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-013":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-015":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-016":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-017":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-018":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-019":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-020":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-021":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-022":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-023":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-025":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-026":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找無關項目","reason":["這題找無關的項目，選第四項。",""]},"06400-2-027":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-028":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-029":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-031":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-033":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-034":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-035":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-036":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-037":{"skip":"待核對"},"06400-2-038":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-039":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-040":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-041":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-042":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-043":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-044":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-045":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-046":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-047":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-048":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-049":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-050":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-051":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-053":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-054":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-055":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-056":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-057":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-058":{"skip":"需看原圖"},"06400-2-059":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-060":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-061":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-062":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-063":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-064":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-065":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-066":{"skip":"需看原圖"},"06400-2-067":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-068":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-069":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-070":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-071":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-072":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-073":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-2-074":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-075":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-2-076":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-077":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-078":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-079":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-080":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-2-081":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-082":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-083":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-084":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-085":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-086":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-2-087":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-088":{"skip":"需看原圖"},"06400-2-089":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-090":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-091":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-092":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-093":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-095":{"skip":"待核對"},"06400-2-096":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-097":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-2-098":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-099":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-100":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-101":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-102":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-103":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"06400-2-104":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找不可能的值","reason":["這題找不可能的值，依題庫選第一項。",""]},"06400-2-105":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"06400-2-106":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"06400-2-107":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-108":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-109":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"06400-2-110":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-111":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-2-112":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-113":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-114":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-115":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-116":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-117":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-118":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-119":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-120":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-121":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-122":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-123":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-124":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-2-125":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-126":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-127":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無效做法"},"06400-2-128":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-129":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-2-130":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-131":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-132":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-133":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-134":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-2-135":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-136":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-137":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"排除這個原因"},"06400-2-138":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-139":{"skip":"待核對"},"06400-2-140":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-141":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-142":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-143":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-144":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-145":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-146":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-2-147":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-2-148":{"skip":"需看原圖"},"06400-2-149":{"skip":"需看原圖"},"06400-2-150":{"skip":"需看原圖"},"06400-2-151":{"skip":"需看原圖"},"06400-2-152":{"skip":"需看原圖"},"06400-2-153":{"skip":"需看原圖"},"06400-2-154":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-155":{"skip":"需看原圖"},"06400-2-156":{"skip":"待核對"},"06400-2-157":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-158":{"skip":"需看原圖"},"06400-2-159":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-160":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve","note"],"note":["看圖，",""]},"06400-2-161":{"skip":"需看原圖"},"06400-2-162":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項，","第四項也是同一公式的移項，別把它背成錯的。"]},"06400-2-163":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"06400-2-164":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-2-165":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-166":{"skip":"需看原圖"},"06400-2-167":{"skip":"需看原圖"},"06400-2-168":{"skip":"需看原圖"},"06400-2-169":{"skip":"需看原圖"},"06400-2-170":{"skip":"需看原圖"},"06400-2-171":{"skip":"需看原圖"},"06400-2-172":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-2-173":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-001":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-002":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-003":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-004":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-006":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-007":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-008":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-010":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-3-011":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-012":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-013":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-015":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-016":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"06400-3-017":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-3-018":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-019":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-020":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-021":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-022":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-023":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-025":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-3-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-027":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-028":{"skip":"待核對"},"06400-3-029":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"06400-3-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-031":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-032":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-3-033":{"skip":"待核對"},"06400-3-034":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-3-035":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-036":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-3-037":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-038":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-039":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-040":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-041":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-3-042":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-043":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-044":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-045":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"06400-3-046":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"06400-3-047":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"06400-3-048":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-3-049":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-3-050":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-051":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-053":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-054":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-055":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-056":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-057":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-058":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-059":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-060":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-061":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-062":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-063":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-064":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-065":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-066":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-067":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-068":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-069":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-070":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-071":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-072":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-073":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-074":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-075":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-076":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-077":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-078":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-079":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-080":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-081":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-082":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-083":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-084":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-085":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-086":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-087":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-088":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-089":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-090":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-091":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-092":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-093":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-095":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-096":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-097":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-098":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-099":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-100":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-101":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-102":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-103":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-104":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-3-105":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-106":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-3-107":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-108":{"skip":"待核對"},"06400-3-109":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-110":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-111":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-112":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-113":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-114":{"skip":"待核對"},"06400-3-115":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-116":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-117":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-118":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-119":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-3-120":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-121":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-122":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-123":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-124":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-125":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-126":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-127":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-128":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-129":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-3-130":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-131":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-132":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"06400-3-133":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-134":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-135":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-136":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不屬於優點的敘述"},"06400-3-137":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-138":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-139":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-140":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找禁止項目"},"06400-3-141":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-142":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-143":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-3-144":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-145":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-146":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"06400-3-147":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-148":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-149":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-150":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-3-151":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-152":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-153":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"06400-3-154":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-155":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-156":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-157":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-158":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-159":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-160":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-161":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-162":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"06400-3-163":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第一項。",""]},"06400-3-164":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-165":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-166":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-3-167":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-168":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-3-169":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-170":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-171":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"06400-3-172":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"06400-3-173":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-174":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-175":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-176":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-177":{"skip":"待核對"},"06400-3-178":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-179":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-3-180":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-001":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-002":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-003":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-004":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-006":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-4-007":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-008":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-010":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-011":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-012":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-013":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"06400-4-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-015":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-016":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-017":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"06400-4-018":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-019":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-020":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-021":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-022":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-023":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-025":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-027":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-028":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-4-029":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-031":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-033":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"06400-4-034":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-035":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找未達門檻的情形","reason":["這題要找未達門檻的情形，依題庫選第二項。",""]},"06400-4-036":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-4-037":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無關項目"},"06400-4-038":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-039":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-040":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-4-041":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-042":{"quick":["q","reason","note"],"memory":["q","reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第二項。",""]},"06400-4-043":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-4-044":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-045":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-046":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-047":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-048":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-049":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-050":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-051":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-053":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-054":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-055":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-056":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-057":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-058":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-059":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-4-060":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-061":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-062":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-063":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-064":{"skip":"待核對"},"06400-4-065":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找無法撲滅的","reason":["這題要找無法撲滅的，依題庫選第一項。",""]},"06400-4-066":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-067":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-068":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-069":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-070":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-071":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-072":{"skip":"待核對"},"06400-4-073":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-074":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-075":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-076":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-077":{"skip":"待核對"},"06400-4-078":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-079":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-4-080":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-081":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-082":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-083":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-084":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-085":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-086":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-4-087":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-088":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-089":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-4-090":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-091":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-092":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-093":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-095":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-096":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-097":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-098":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-099":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"06400-4-100":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-101":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-102":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"06400-4-103":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-104":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-105":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-106":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-107":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-108":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-109":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-110":{"skip":"待核對"},"06400-4-111":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-112":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-113":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-114":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-115":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-116":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"06400-4-117":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"06400-4-118":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-119":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"06400-4-120":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-4-121":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-122":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-123":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"06400-4-124":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"06400-4-125":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-126":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"06400-4-127":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-128":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-4-129":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-130":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-131":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第一項。",""]},"06400-4-132":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第一項。",""]},"06400-4-133":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-134":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-135":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-136":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-137":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-138":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-139":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-140":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"06400-4-141":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-142":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找禁止項目"},"06400-4-143":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-144":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"06400-4-145":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-4-146":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"06400-4-147":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-148":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-149":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-150":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-4-151":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-4-152":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"06400-4-153":{"skip":"待核對"},"06400-4-154":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"06400-4-155":{"skip":"待核對"},"06400-4-156":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"06400-4-157":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-158":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-159":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-160":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-161":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"06400-4-162":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"06400-4-163":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-4-164":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"06400-4-165":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"90006-1-001":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第二項。",""]},"90006-1-002":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-003":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90006-1-004":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-006":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-007":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-008":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-010":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-011":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90006-1-012":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-013":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-015":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-016":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-017":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90006-1-018":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-019":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"90006-1-020":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"90006-1-021":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-022":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-023":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-025":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找不得免驗的","reason":["這題要找不得免驗的，依題庫選第四項。",""]},"90006-1-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-027":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90006-1-028":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-029":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找不當做法","reason":["這題要找不當做法，依題庫選第一項。",""]},"90006-1-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-031":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-033":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-034":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-035":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-036":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-037":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-038":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-039":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-040":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-041":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-042":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90006-1-043":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-044":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-045":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90006-1-046":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90006-1-047":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90006-1-048":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-049":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找禁止項目","reason":["這題要找禁止項目，依題庫選第三項。",""]},"90006-1-050":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-051":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-052":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90006-1-053":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找不當做法","reason":["這題要找不當做法，依題庫選第三項。",""]},"90006-1-054":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90006-1-055":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-056":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-057":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90006-1-058":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-059":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-060":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-061":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-062":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-063":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-064":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-065":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-066":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-067":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-068":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-069":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-070":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-071":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找最不重要的"},"90006-1-072":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-073":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"90006-1-074":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-075":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-076":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-077":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-078":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-079":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90006-1-080":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"90006-1-081":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90006-1-082":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"90006-1-083":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"90006-1-084":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90006-1-085":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-086":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90006-1-087":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90006-1-088":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90006-1-089":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第一項。",""]},"90006-1-090":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-091":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90006-1-092":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-093":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90006-1-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-095":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90006-1-096":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-097":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無關項目"},"90006-1-098":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90006-1-099":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90006-1-100":{"skip":"待核對"},"90007-1-001":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找違規行為"},"90007-1-002":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第一項。",""]},"90007-1-003":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找外洩風險"},"90007-1-004":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-005":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第二項。",""]},"90007-1-006":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"90007-1-007":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-008":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90007-1-009":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-010":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第一項。",""]},"90007-1-011":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-012":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-013":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-015":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-016":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-017":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-018":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-019":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"90007-1-020":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-021":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第一項。",""]},"90007-1-022":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-023":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-025":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-027":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-028":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-029":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-030":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90007-1-031":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-033":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-034":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-035":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-036":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-037":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-038":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-039":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-040":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"90007-1-041":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"90007-1-042":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-043":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第一項。",""]},"90007-1-044":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-045":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-046":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-047":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-048":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-049":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-050":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-051":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-053":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-054":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-055":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-056":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-057":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-058":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-059":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-060":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-061":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-062":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-063":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-064":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-065":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"90007-1-066":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-067":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-068":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"90007-1-069":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"90007-1-070":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找侵權風險"},"90007-1-071":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-072":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-073":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-074":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-075":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-076":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"90007-1-077":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-078":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第一項。",""]},"90007-1-079":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"90007-1-080":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第四項。",""]},"90007-1-081":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第一項。",""]},"90007-1-082":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-083":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-084":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-085":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-086":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-087":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-088":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90007-1-089":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90007-1-090":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-091":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-092":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90007-1-093":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第三項。",""]},"90007-1-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90007-1-095":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90007-1-096":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90007-1-097":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90007-1-098":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90007-1-099":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"90007-1-100":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90008-1-001":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-002":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-003":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-004":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-006":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-007":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-008":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-010":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-011":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-012":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-013":{"skip":"需看原圖"},"90008-1-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-015":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-016":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-017":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-018":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-019":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-020":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-021":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90008-1-022":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-023":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"90008-1-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-025":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-027":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-028":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-029":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找無效做法","reason":["這題要找無效做法，依題庫選第四項。",""]},"90008-1-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-031":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-033":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-034":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-035":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-036":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-037":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-038":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-039":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-040":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-041":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-042":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-043":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-044":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-045":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-046":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-047":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-048":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-049":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-050":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90008-1-051":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-053":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90008-1-054":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-055":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-056":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-057":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-058":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-059":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-060":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-061":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-062":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-063":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-064":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90008-1-065":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90008-1-066":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第二項。",""]},"90008-1-067":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-068":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-069":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-070":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90008-1-071":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-072":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-073":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-074":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-075":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-076":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-077":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-078":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-079":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-080":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-081":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90008-1-082":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-083":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90008-1-084":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-085":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90008-1-086":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90008-1-087":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-088":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-089":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-090":{"quick":["q","answer","note"],"memory":["q","answer","note"],"walk":["ask","gap","solve"]},"90008-1-091":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-092":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-093":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90008-1-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-095":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90008-1-096":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-097":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-098":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90008-1-099":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90008-1-100":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-001":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-002":{"skip":"需看原圖"},"90009-1-003":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-004":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90009-1-005":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-006":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-007":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-008":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-009":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-010":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90009-1-011":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無效做法"},"90009-1-012":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無效做法"},"90009-1-013":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-014":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-015":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第三項。",""]},"90009-1-016":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90009-1-017":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-018":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-019":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不鼓勵使用的光源"},"90009-1-020":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-021":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90009-1-022":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-023":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-024":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-025":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-026":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-027":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-028":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-029":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-030":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-031":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找無關項目","reason":["這題要找無關項目，依題庫選第三項。",""]},"90009-1-032":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-033":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-034":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90009-1-035":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第二項。",""]},"90009-1-036":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-037":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-038":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"],"reason":["依題庫選第二項。",""]},"90009-1-039":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找非再生能源"},"90009-1-040":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-041":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-042":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-043":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-044":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90009-1-045":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-046":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90009-1-047":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-048":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-049":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-050":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-051":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"90009-1-052":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-053":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-054":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-055":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"90009-1-056":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第一項。",""]},"90009-1-057":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-058":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-059":{"skip":"待核對"},"90009-1-060":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-061":{"skip":"待核對"},"90009-1-062":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-063":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-064":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-065":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-066":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-067":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90009-1-068":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-069":{"skip":"需看原圖"},"90009-1-070":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-071":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找不當做法","reason":["這題要找不當做法，依題庫選第一項。",""]},"90009-1-072":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90009-1-073":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-074":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-075":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-076":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-077":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-078":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找禁止項目"},"90009-1-079":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-080":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-081":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-082":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90009-1-083":{"skip":"待核對"},"90009-1-084":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-085":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無效做法"},"90009-1-086":{"skip":"需看原圖"},"90009-1-087":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-088":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"},"90009-1-089":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-090":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無效做法"},"90009-1-091":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找無法判斷的","reason":["這題要找無法判斷的，依題庫選第一項。",""]},"90009-1-092":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找無效做法"},"90009-1-093":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述","reason":["這題要找錯誤敘述，依題庫選第四項。",""]},"90009-1-094":{"quick":["q","answer","note"],"memory":["reason","note"],"walk":["ask","gap","solve"]},"90009-1-095":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找錯誤敘述"},"90009-1-096":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第三項。",""]},"90009-1-097":{"quick":["q","answer","note"],"memory":["answer","note"],"walk":["ask","gap","solve"]},"90009-1-098":{"quick":["q","reason","note"],"memory":["reason","note"],"walk":["ask","gap","solve"],"intent":"找例外","reason":["這題要找例外，依題庫選第四項。",""]},"90009-1-099":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找例外"},"90009-1-100":{"quick":["q","note"],"memory":["q","note"],"walk":["ask","gap","solve"],"intent":"找不當做法"}};
+ const root=document.createElement('section');root.id='listenView';root.hidden=true;root.setAttribute('aria-label','朗讀模式');document.body.append(root);
+ const codes={walk:['隨身聽','題目、四個選項，停頓後聽解析','head'],quick:['快速複習','聽題目，再聽答案與提示','fast'],memory:['記憶背誦','重播正確觀念、數字與口訣','book']};
+ const iconPaths={
+ head:'M3 14v-2a9 9 0 0 1 18 0v2M3 13a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2zM21 13a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z',
+ fast:'m3 5 9 7-9 7zM12 5l9 7-9 7z',book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-7-1-10 1Zm0 0v14',
+ left:'m14 5-7 7 7 7M7 12h14',right:'m9 5 7 7-7 7',check:'m4 12 5 5L20 6',
+ play:'M6 3 21 12 6 21Z',pause:'M5 4h5v16H5ZM14 4h5v16h-5Z',
+ prev:'M4 4h2v16H4ZM20 4 7 12l13 8z',next:'M18 4h2v16h-2ZM4 4l13 8-13 8z',
+ repeat:'m16 2 4 4-4 4M20 6H7a4 4 0 0 0-4 4v2m5 10-4-4 4-4m-4 4h13a4 4 0 0 0 4-4v-2',
+ tune:'M3 6h4m4 0h10M3 18h10m4 0h4M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ list:'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',close:'m5 5 14 14M19 5 5 19',
+ wave:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6',
+ rewind:'M4 4v6h6M4 10a8.5 8.5 0 1 1 0 6',bag:'M3 8h18v13H3zM2 3h20v5H2zM9 12h6'
+ };
+ const ico=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="lsIcon" fill="'+(['prev','next','play','pause'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+iconPaths[k]+'"/></svg>';
+ const timeText=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const storeKey=UIKey+'-listen-v1',progressKey=storeKey+'-positions',old=readJson(storeKey,{})||{};
+ const modes=Object.keys(codes),rates=[.75,.8,.9,1,1.15,1.25,1.5,1.75,2],gaps=[0,2,3,5,8,10,15],sources={all:'全部',wrong:'錯題',due:'待複習',saved:'收藏'};
+ const pick=(entries,x,def)=>entries.includes(x)?x:def;
+ const pref={mode:pick(modes,old.mode,'walk'),source:pick(Object.keys(sources),old.source,'all'),level:pick(Object.keys(levels).filter(x=>x!=='check'),old.level,''),chapter:pick(groups,old.chapter,''),random:old.random===true,
+  gap:pick(gaps,old.gap,3),rate:pick(rates,old.rate,api.rate()),auto:old.auto!==false,
+  loops:{walk:old.loops?.walk===true,quick:old.loops?.quick===true,memory:old.loops?.memory!==false}};
+ const byID=new Map(bank.map(q=>[q.id,q]));
+ let historyMap=readJson(progressKey,{})||{};if(typeof historyMap!=='object'||Array.isArray(historyMap))historyMap={};
+ let missingCount=0,view='off',manage=false,session=0,queue=[],at=0,available=[],resume=null,done=false,loadedKey='';
+ const signature=()=>[pref.mode,pref.source,pref.chapter,pref.level,+pref.random].join('|');
+ const loop=()=>pref.loops[pref.mode],savePref=()=>stash(storeKey,pref);
+ const enabled=()=>api.enabled()&&!testing()&&!exam;
+ function entry(){
+  return api.enabled()?'<button id="lsEntry" data-nav="listen">'+ico('head')+'<strong>朗讀模式</strong>'+ico('right')+'</button>':''
+ }
+ function refreshEntry(){
+  if(page!=='home'||hub.hidden)return;
+  const old=$('lsEntry');if(old)old.remove();
+  hubView.querySelector('.prepQuick')?.insertAdjacentHTML('beforebegin',entry())
+ }
+ function record(force=false){
+  if(view!=='player'||!queue[at]||done)return;
+  const p=historyMap[loadedKey];
+  const t=engine.position();
+  if(!force&&p&&p.i===at&&Math.abs(p.time-t)<1.2)return;
+  historyMap[loadedKey]={ids:p?.ids||queue.map(q=>q.id),i:at,time:Math.round(t*100)/100,gap:pref.gap};
+  const keys=Object.keys(historyMap).filter(k=>k!==loadedKey);while(keys.length>11)delete historyMap[keys.shift()];
+  stash(progressKey,historyMap)
+ }
+ function enter(){
+  if(!enabled()||view!=='off'||panel.open)return;
+  narrator.cancel();reactions.reset();hub.hidden=true;shell.hidden=true;root.hidden=false;
+  showSetup()
+ }
+ function showSetup(){
+  if(!api.enabled())return openHub();
+  const id=++session;
+  if(view==='player'){record(true);engine.stop()}
+  closeSheet();view='setup';queue=[];available=[];resume=null;
+  root.className='lsConfig';root.innerHTML=setupHTML();root.querySelector('h1').focus({preventScroll:true});
+  api.ready().then(()=>{if(view==='setup'&&session===id)refresh()})
+ }
+ function leave(){
+  if(view==='off')return;
+  if(view==='player'){record(true);engine.stop()}
+  session++;closeSheet();root.hidden=true;root.textContent='';view='off';queue=[];manage=false
+ }
+ function managePacks(){
+  manage=true;showMore();$('voiceTab').click();
+  const i=groups.indexOf(pref.chapter);if(i>=0)api.chapter(i);
+  const prior=dialogClose;
+  dialogClose=()=>{prior();manage=false;queueMicrotask(()=>{if(view==='setup')showSetup()})}
+ }
+ function refresh(){
+  if(view!=='setup')return;
+  const found=pool({mode:pref.source,levels:pref.level?[pref.level]:[],group:pref.chapter});
+  const eligible=found.filter(q=>!recipes[q.id].skip);
+  available=eligible.filter(q=>api.present(q));
+  const installed=bank.filter(api.present).length;
+  const exclusions=found.length-eligible.length,missing=eligible.length-available.length;
+  missingCount=missing;
+  const status=$('lsInfo');
+  $('lsManage').textContent='已安裝 '+num(installed)+' 題';
+  for(const o of $('lsChapter').options){
+   const a=bank.filter(q=>(!o.value||o.value===q.group)&&api.present(q)&&!recipes[q.id].skip);
+   o.textContent=(o.value||'全部章節')+'（'+num(a.length)+'）'
+  }
+  const prev=historyMap[signature()];
+  resume=null;
+  if(available.length&&Array.isArray(prev?.ids)&&Number.isInteger(prev.i)&&prev.ids[prev.i]&&Number.isFinite(prev.time)){
+   const currentIDs=available.map(q=>q.id),remaining=new Set(currentIDs),id=prev.ids[prev.i];
+   if(remaining.has(id)){
+    let ids=currentIDs;
+    if(pref.random){
+     const kept=prev.ids.filter(k=>remaining.delete(k));
+     ids=kept.concat(mixed([...remaining]))
+    }
+    resume={ids,i:ids.indexOf(id),time:prev.time,gap:prev.gap}
+   }
+  }
+  status.textContent=!installed?'先匯入語音包，再開始朗讀。':!found.length?'這個範圍沒有題目，請調整條件。':
+    !eligible.length?'可播放 0 題。這個範圍只有看圖或待核對題。':
+    !available.length?'這個範圍還沒有語音，請先安裝。':
+    [missing?'未安裝 '+missing+' 題':'',exclusions?'略過看圖及待核對 '+exclusions+' 題':''].filter(Boolean).join(' · ')||'全部可離線播放';
+  $('lsStart').disabled=api.busy()||!available.length;
+  $('lsStart').innerHTML=ico('play')+(resume?'繼續聽　'+(resume.i+1)+' / '+num(available.length):'開始朗讀　'+num(available.length)+' 題');
+  $('lsFresh').hidden=!resume;
+  $('lsManage').classList.toggle('lsNeed',!installed||!!missing&&!available.length);
+  $('lsStart').hidden=!available.length;
+  $('lsGet').hidden=available.length>0||!!installed&&(!found.length||!missing);
+  for(const b of root.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===pref.mode));
+  for(const b of root.querySelectorAll('[data-source]'))b.setAttribute('aria-pressed',String(b.dataset.source===pref.source));
+  $('lsTuneText').textContent=summaryText()
+ }
+ function start(ignore=false){
+  if(view!=='setup'||!available.length||api.busy()||!enabled())return;
+  const last=ignore?null:resume;
+  queue=last?last.ids.map(k=>byID.get(k)):pref.random?mixed(available):available.slice();
+  at=last?.i||0;loadedKey=signature();done=false;view='player';session++;
+  historyMap[loadedKey]={ids:queue.map(q=>q.id),i:at,time:0,gap:pref.gap};
+  root.className='lsPlaying'+(prefs.size==='large'?' lsBig':'');root.innerHTML=playerHTML();root.querySelector('h1').focus({preventScroll:true});
+  engine.start(at,last&&last.gap===pref.gap?Math.max(0,last.time):0);
+ }
+ // Slice by live cue boundaries and render a single local WAV per question.
+// Full questions can run without timer-based seeks, even with the page hidden.
+function timeline(q,mode,gap){
+ const meta=api.meta(q),recipe=recipes[q.id];
+ if(!meta||recipe.skip||meta.hold)throw Error('missing');
+ const segments=[],lines=[];let length=0;
+ const append=(source,begin,end)=>{
+  const offset=length-begin;
+  if(end<=begin)throw Error('cue');
+  segments.push({source,begin,end,offset});length+=end-begin;
+  if(!source){lines.push({kind:'gap',from:offset,to:length,words:[]});return}
+  for(const c of meta[source].cues){
+   if(c.end<=begin||c.at>=end)continue;
+   const option=c.key.startsWith('o')?Number(c.key.slice(1)):-1;
+   const words=[];
+   for(const [i,[time,raw]] of c.marks.entries()){
+    if(time<begin-.0001||time>=end)continue;
+    let label=raw;
+    if(option!==-1){
+     if(i===0)label=String(option+1);
+     else if(!c.parts)label=q.opts[option]
+    }
+    words.push({time:time+offset,label,number:option!==-1&&!i})
+   }
+   if(!words.length)throw Error('words');
+   const kind=option!==-1?(mode==='walk'?'opt':'answer'):c.key;
+   lines.push({kind,from:Math.max(begin,c.at)+offset,to:Math.min(end,c.end)+offset,words})
+  }
+ };
+ for(const key of recipe[mode]){
+  if(key==='gap'){if(gap)append(null,0,gap);continue}
+  if(key==='ask'||key==='solve'){
+   if(key==='solve'&&recipe.walk.includes('note'))append(key,meta.solve.cues[0].at,meta.solve.cues[0].end);
+   else append(key,0,meta[key].duration);
+   continue
+  }
+  const source=['answer','q'].includes(key)?'ask':'solve';
+  const cueKey=key==='q'?'q':key==='answer'?'o'+q.a:key==='reason'?'e':'m';
+  const cue=meta[source].cues.find(c=>c.key===cueKey);
+  let from=key==='answer'?cue.marks[1][0]:cue.at,to=cue.end;
+  if(recipe[key]){
+   const [left,right]=recipe[key];
+   const edge=width=>{
+    let pos=0;
+    for(const [tm,word] of cue.marks){if(pos===width)return tm;pos+=word.length}
+    if(pos===width)return cue.end;
+    throw Error('version')
+   };
+   if(!cue.text.startsWith(left)||!cue.text.endsWith(right))throw Error('version');
+   from=edge(left.length);to=edge(cue.text.length-right.length)
+  }
+  if(segments.length) {segments.push({source:null,begin:0,end:.24,offset:length});length+=.24}
+  append(source,from,to)
+ }
+ return {segments,lines,length}
+}
+const engine=(()=>{
+ const Hz=24000;
+ let ctx=null,player=null,currentTrack=null,staged=null,url='',generation=0,ticket=0;
+ let busy=false,wants=false,pendingTime=0,frame=0,errored=false;
+ const ms='mediaSession' in navigator?navigator.mediaSession:null;
+ const active=()=>view==='player'&&!!player;
+ const position=()=>busy||!player?pendingTime:player.currentTime||0;
+ function wav(samples){
+  const h=new DataView(new ArrayBuffer(44));
+  const tag=(n,v)=>{for(const c of v)h.setUint8(n++,c.charCodeAt(0))};
+  const d=(n,v)=>h.setUint32(n,v,true),w=(n,v)=>h.setUint16(n,v,true);
+  tag(0,'RIFF');d(4,samples.byteLength+36);tag(8,'WAVEfmt ');d(16,16);w(20,1);w(22,1);d(24,Hz);d(28,Hz*2);w(32,2);w(34,16);tag(36,'data');d(40,samples.byteLength);
+  return new Blob([h.buffer,samples],{type:'audio/wav'})
+ }
+ async function make(item,valid){
+  const q=item.q,map=timeline(q,item.mode,item.gap);
+  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!Offline)throw Error('unsupported');
+  ctx??=new Offline(1,1,Hz);
+  const pcm=new Int16Array(Math.ceil((map.length+.09)*Hz));
+  for(const source of ['ask','solve']){
+   const pieces=map.segments.filter(a=>a.source===source);
+   if(!pieces.length)continue;
+   const buf=await api.blob(q,source).arrayBuffer();
+   if(!valid())return;
+   const decoded=await new Promise((ok,no)=>ctx.decodeAudioData(buf,ok,no));
+   if(!valid())return;
+   const samples=decoded.getChannelData(0);
+   if(decoded.sampleRate!==Hz||Math.abs(samples.length/Hz-api.meta(q)[source].duration)>.2)throw Error('audio');
+   for(const p of pieces){
+    const first=Math.round(p.begin*Hz),offset=Math.round((p.offset+p.begin)*Hz),total=Math.min(samples.length-first,Math.round((p.end-p.begin)*Hz));
+    for(let j=0;j<total;j++){
+     const fade=Math.min(1,j/80,(total-j)/80);
+     pcm[offset+j]=Math.max(-32768,Math.min(32767,Math.round(samples[first+j]*32767*fade)))
+    }
+   }
+  }
+  return {q,map,blob:wav(pcm)}
+ }
+ function request(index){
+  const obj={index,q:queue[index],mode:pref.mode,gap:pref.mode==='walk'?pref.gap:0,alive:true};
+  const token=session;
+  obj.result=make(obj,()=>obj.alive&&active()&&session===token).catch(error=>({error}));
+  return obj
+ }
+ function drop(){if(staged)staged.alive=false;staged=null}
+ function preload(){
+  if(!active()||busy||done||errored||!currentTrack||!pref.auto||loop()||at+1>=queue.length||staged)return;
+  staged=request(at+1)
+ }
+ function media(state){
+  if(!ms)return;
+  try{ms.playbackState=state}catch{}
+ }
+ function handlers(enable){
+  if(!ms)return;
+  const actions={play:()=>play(),pause:()=>pause(),stop:()=>pause(),previoustrack:()=>move(-1),nexttrack:()=>move(1),
+   seekto:d=>seek(d.seekTime),seekbackward:d=>seek(position()-(d.seekOffset||10)),seekforward:d=>seek(position()+(d.seekOffset||10))};
+  for(const k of Object.keys(actions))try{ms.setActionHandler(k,enable?actions[k]:null)}catch{}
+ }
+ let lastMs=0;
+ function tick(force=false){
+  if(!active()||busy||errored||!currentTrack?.map)return;
+  const now=position(),total=currentTrack.map.length;
+  highlight(now,total);
+  if(!done)record();
+  if(ms&&(force||performance.now()-lastMs>900)){
+   lastMs=performance.now();
+   try{ms.setPositionState({duration:total,playbackRate:player.playbackRate,position:Math.min(now,total)})}catch{}
+  }
+ }
+ function frameTick(){
+  frame=0;if(!active()||busy||player.paused||document.hidden)return;
+  tick();frame=requestAnimationFrame(frameTick)
+ }
+ function playing(){
+  if(!active()||busy||!url||player.src!==url||player.paused)return;
+  wants=true;media('playing');displayPlaying(true);preload();
+  if(!frame&&!document.hidden)frame=requestAnimationFrame(frameTick)
+ }
+ function paused(){
+  if(!active()||busy||player.ended||!player.paused||done)return;
+  wants=false;media('paused');displayPlaying(false);record(true)
+ }
+ function start(index,sec){
+  player=new Audio();player.preload='auto';handlers(true);
+  player.onplaying=playing;player.onpause=paused;
+  player.ontimeupdate=()=>{if(!busy&&active())tick()};
+  player.onended=()=>{if(active()&&!busy&&player.ended)end()};
+  player.onerror=()=>{if(active()&&player.src===url&&!busy)fail('音檔無法播放，請重試或切換下一題。')};
+  // Unlock the same audio element on the user's explicit start gesture while decoding.
+  player.src=URL.createObjectURL(wav(new Int16Array(Hz/5)));url=player.src;
+  player.play().catch(()=>{});
+  load(index,sec,true)
+ }
+ function unload(){
+  if(!player)return;
+  player.pause();player.removeAttribute('src');player.load();
+  if(url)URL.revokeObjectURL(url);url=''
+ }
+ function fail(msg){
+  $('lsNow').textContent='未播放';
+  busy=false;errored=true;wants=false;media('paused');displayPlaying(false);
+  showMessage(msg,'retry')
+ }
+ async function load(index,sec=0,autoplay=true){
+  if(!active()||index<0||index>=queue.length)return;
+  const gen=++generation;
+  ticket++;done=false;busy=true;wants=autoplay;errored=false;pendingTime=sec;
+  if(currentTrack?.alive)currentTrack.alive=false;
+  if(currentTrack)unload();
+  at=index;record(true);
+  if(staged?.index!==index)drop();
+  const job=staged||request(at);staged=null;currentTrack=job;
+  showLoading(job.q);media('paused');
+  const result=await job.result;
+  if(!active()||generation!==gen||!result)return;
+  if(result.error){
+   const reason=result.error.message;
+   fail(reason==='missing'?'本題缺少語音，請返回管理語音包。':reason==='unsupported'?'此瀏覽器無法解碼音訊，請改用 Safari 或 Chrome。':reason==='version'?'語音版本不同，請重新匯入相符的語音包。':'解碼失敗，請重試或切換下一題。');return
+  }
+  currentTrack=result;unload();
+  url=URL.createObjectURL(result.blob);player.src=url;
+  player.defaultPlaybackRate=player.playbackRate=pref.rate;player.loop=loop();
+  const target=sec<result.map.length-.08?sec:0;
+  if(target>0)player.currentTime=target;
+  renderLines(result.q,result.map);busy=false;
+  if(ms&&window.MediaMetadata)try{ms.metadata=new MediaMetadata({title:result.q.group+' · '+(at+1)+' / '+queue.length,artist:'昇降機裝修丙級 · '+codes[pref.mode][0],album:result.q.id})}catch{}
+  tick(true);
+  if(wants)play();else{player.load();if(target)player.currentTime=target;displayPlaying(false)}
+  preload()
+ }
+ function play(){
+  if(!active())return;
+  if(done)return load(0,0,true);
+  if(busy){wants=true;displayPlaying(true);return}
+  if(errored)return load(at,0,true);
+  if(player.ended){player.currentTime=0}
+  showMessage('');wants=true;const token=++ticket;
+  player.playbackRate=pref.rate;
+  player.play().then(()=>{if(token===ticket)playing()}).catch(err=>{
+   if(token!==ticket||!active())return;
+   if(err.name==='NotAllowedError'||err.name==='AbortError'){
+    wants=false;media('paused');displayPlaying(false);showMessage('播放已暫停，請點播放繼續。')
+   }else fail('無法播放這段語音，請點播放重試。')
+  })
+ }
+ function pause(){
+  if(!active())return;
+  ticket++;wants=false;player.pause();media('paused');displayPlaying(false);record(true)
+ }
+ function toggle(){
+  if(done)return load(0,0,true);
+  if(busy?wants:!player.paused)pause();else play()
+ }
+ function seek(t){
+  if(!active()||busy||errored||!Number.isFinite(t))return;
+  if(done){done=false;showMessage('');displayPlaying(false)}
+  player.currentTime=Math.min(currentTrack.map.length,Math.max(0,t));tick(true);record(true)
+ }
+ function rewind(){seek(0);play()}
+ function move(n){
+  if(!active()||!queue[at+n])return;
+  load(at+n,0,true)
+ }
+ function end(){
+  if(loop()){player.currentTime=0;play();return}
+  if(at+1<queue.length){
+   if(pref.auto){load(at+1,0,true);return}
+   record(true);wants=false;displayPlaying(false);media('paused');
+   showMessage('本題已播完，點下一題繼續。');return
+  }
+  done=true;wants=false;media('paused');displayPlaying(false);$('lsNow').textContent='已聽完';
+  delete historyMap[loadedKey];stash(progressKey,historyMap);
+  showMessage('已聽完 '+num(queue.length)+' 題。'+(missingCount?'另有 '+num(missingCount)+' 題未安裝語音。':''),'again')
+ }
+ function adjust(changedGap){
+  if(!active())return;
+  if(changedGap&&pref.mode==='walk'){
+   drop();load(at,0,wants);return
+  }
+  if(player){player.defaultPlaybackRate=player.playbackRate=pref.rate;player.loop=loop()}
+  if(!pref.auto||loop())drop();else preload();
+  tick(true)
+ }
+ function stop(){
+  generation++;ticket++;wants=false;busy=false;drop();
+  if(currentTrack?.alive)currentTrack.alive=false;
+  if(player){
+   player.onended=player.ontimeupdate=player.onplaying=player.onpause=player.onerror=null;
+   unload();player=null
+  }
+  cancelAnimationFrame(frame);frame=0;currentTrack=null;
+  handlers(false);media('none');
+  if(ms)try{ms.metadata=null;ms.setPositionState()}catch{}
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(!active())return;
+  if(document.hidden)record(true);
+  else{tick(true);if(!player.paused)playing()}
+ });
+ window.addEventListener('pagehide',()=>{if(active())pause()});
+ return {start,stop,toggle,position,adjust,move,seek,rewind,load,pause,playingNow:()=>wants}
+})();
+ let cues=[],lit=null,activeLine=null,lastUserScroll=0,sheetFocus=null,lastPaint='',mapNow=null;
+const opt=(value,label,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(label)+'</option>';
+const header=(title,right)=>'<header class="lsTop"><button data-ls="back" aria-label="返回">'+ico('left')+'</button><h1 tabindex="-1">'+esc(title)+'</h1>'+right+'</header>';
+const sheetTag='<dialog id="lsSheet" aria-labelledby="lsSheetTitle"></dialog>';
+const summaryText=()=>[pref.rate+'×',pref.mode==='walk'?(pref.gap?'停 '+pref.gap+' 秒':'不停頓'):'',loop()?'單題循環':pref.auto?'連續播放':'逐題播放'].filter(Boolean).join(' · ');
+function setupHTML(){
+ const buttons=modes.map(k=>{
+  const [name,desc,icon]=codes[k];
+  return '<button data-mode="'+k+'" aria-pressed="'+(pref.mode===k)+'"><span class="lsMedal">'+ico(icon)+'</span><span><b>'+name+'</b><small>'+desc+'</small></span><span class="lsRadio">'+ico('check')+'</span></button>'
+ }).join('');
+ return header('朗讀模式','<button class="lsLink" data-ls="manage" aria-label="管理語音包">'+ico('bag')+'語音包</button>')+
+ '<div class="lsScroll"><div class="lsLabel"><h2>怎麼聽</h2><small>不計入作答紀錄</small></div><div id="lsModes">'+buttons+'</div>'+
+ '<div class="lsLabel"><h2>聆聽範圍</h2><small id="lsManage">讀取安裝紀錄…</small></div>'+
+ '<div id="lsSources">'+Object.entries(sources).map(([k,v])=>'<button data-source="'+k+'" aria-pressed="'+(pref.source===k)+'">'+v+'</button>').join('')+'</div>'+
+ '<label class="lsChapterLabel"><span>章節</span><select id="lsChapter" aria-label="章節">'+['',...groups].map(g=>opt(g,g||'全部章節',pref.chapter)).join('')+'</select></label>'+
+ '<div class="lsPair"><select id="lsLevel" aria-label="難度">'+opt('','全部難度',pref.level)+Object.entries(levels).filter(([k])=>k!=='check').map(([k,v])=>opt(k,v,pref.level)).join('')+'</select>'+
+ '<select id="lsOrder" aria-label="播放順序">'+opt(false,'順序播放',pref.random)+opt(true,'隨機播放',pref.random)+'</select></div>'+
+ '<button class="lsTune" data-ls="tune">'+ico('tune')+'播放設定<span id="lsTuneText">'+summaryText()+'</span>'+ico('right')+'</button></div>'+
+ '<footer class="lsFooter"><p id="lsInfo" role="status">正在整理播放清單…</p><div class="lsFlex"><button id="lsFresh" data-ls="fresh" hidden>從頭聽</button><button id="lsStart" class="lsMain" data-ls="start" disabled>準備中</button><button id="lsGet" class="lsMain" data-ls="manage" hidden>前往安裝語音包</button></div></footer>'+sheetTag
+}
+function playerHTML(){
+ return header(codes[pref.mode][0],'<button class="lsLink" id="lsJump" data-ls="jump" aria-label="播放清單"></button>')+
+ '<div class="lsProgress"><i id="lsOverall"></i></div>'+
+ '<div id="lsBody" class="lsScroll"><div class="lsTopic"><b id="lsGroup"></b><span id="lsCode"></span></div>'+
+ '<div id="lsScript"></div></div><footer class="lsFooter lsControls">'+
+ '<div id="lsMessage" role="status" hidden></div><div class="lsTime"><span id="lsClock">0:00</span><b id="lsNow"></b><span id="lsDuration">0:00</span></div>'+
+ '<input type="range" id="lsSeek" min="0" value="0" max="1" step=".01" aria-label="本題進度">'+
+ '<div class="lsTransport"><button data-ls="rewind" aria-label="本題從頭聽">'+ico('rewind')+'</button><button id="lsPrev" data-ls="prev" aria-label="上一題">'+ico('prev')+'</button>'+
+ '<button id="lsPlay" class="lsMain" data-ls="toggle" aria-label="暫停">'+ico('pause')+'</button>'+
+ '<button id="lsNext" data-ls="next" aria-label="下一題">'+ico('next')+'</button><button id="lsLoop" data-ls="loop" aria-label="單題循環" aria-pressed="'+loop()+'">'+ico('repeat')+'<sup>1</sup></button></div>'+
+ '<div class="lsBottom"><select id="lsRate" aria-label="朗讀速度">'+rateOptions()+'</select><span id="lsBehaviour"></span><button data-ls="tune">'+ico('tune')+'設定</button></div></footer>'+sheetTag
+}
+function rateOptions(){return rates.map(v=>opt(v,v+'×',pref.rate)).join('')}
+function showMessage(text,action){
+ const el=$('lsMessage');if(!el)return;
+ el.hidden=!text;el.textContent=text;
+ if(action)el.insertAdjacentHTML('beforeend','<button data-ls="toggle">'+(action==='again'?'再聽一輪':'重試')+'</button>')
+}
+function displayPlaying(on){
+ const b=$('lsPlay');if(!b)return;
+ b.setAttribute('aria-label',on?'暫停':done?'再聽一輪':'播放');
+ b.innerHTML=ico(on?'pause':'play')
+}
+function behaviour(){
+ if(!$('lsBehaviour'))return;
+ $('lsBehaviour').textContent=loop()?'單題循環':pref.auto?'連續播放':'逐題播放';
+ $('lsLoop').setAttribute('aria-pressed',String(loop()));
+ $('lsRate').value=String(pref.rate)
+}
+function showLoading(q){
+ mapNow=null;cues=[];lit=null;activeLine=null;lastPaint='';lastUserScroll=0;
+ $('lsOverall').style.width=(at+1)*100/queue.length+'%';
+ $('lsJump').innerHTML=ico('list')+(at+1)+' / '+num(queue.length);
+ $('lsGroup').textContent=q.group;$('lsCode').textContent=q.id;
+ $('lsScript').innerHTML='<p class="lsQ">'+esc(q.q)+'</p>';
+ $('lsBody').scrollTop=0;$('lsPrev').disabled=at===0;$('lsNext').disabled=at===queue.length-1;
+ $('lsSeek').disabled=true;$('lsSeek').value=0;$('lsDuration').textContent=$('lsClock').textContent='0:00';
+ $('lsNow').textContent='準備語音…';showMessage('');displayPlaying(engine.playingNow());behaviour()
+}
+function renderLines(q,map){
+ mapNow=map;let html='',i=0,ans=false;
+ const r=recipes[q.id],short=pref.mode!=='walk';
+ if(r.intent)html+='<div class="lsIntent">'+esc(r.intent)+'</div>';
+ if(!map.lines.some(l=>l.kind==='q'))html+='<p class="lsContext">'+esc(q.q)+'</p>';
+ for(const line of map.lines){
+  const k=line.kind;
+  if(k==='gap')continue;
+  if(['e','m','answer'].includes(k)&&!ans){
+   ans=true;html+='<div class="lsSolution" id="lsSolution"'+(!short?' hidden':'')+'>'
+  }
+  const title=k==='answer'?'題庫答案':k==='e'?(r.intent?'辨別重點':'解說'):k==='m'?(r.intent?'記憶重點':'提示'):'';
+  const text=line.words.map(w=>'<span class="lsWord'+(w.number?' lsNo':'')+'" data-w="'+i+++'">'+esc(w.label)+'</span>').join('');
+  html+='<div class="lsLine ls_'+k+'">'+(title?'<h3>'+title+'</h3>':'')+'<p>'+text+'</p></div>'
+ }
+ $('lsScript').innerHTML=html+(ans?'</div>':'');
+ const nodes=$('lsScript').querySelectorAll('.lsWord');i=0;
+ cues=map.lines;
+ for(const line of cues)for(const w of line.words)w.el=nodes[i++];
+ const reader=$('lsBody');
+ reader.scrollTop=0;reader.ontouchmove=reader.onwheel=()=>{lastUserScroll=Date.now()};
+ $('lsDuration').textContent=timeText(map.length);$('lsSeek').max=map.length;$('lsSeek').disabled=false
+}
+function highlight(now,total){
+ if(!mapNow||!$('lsSeek'))return;
+ const line=cues.find(x=>now>=x.from&&now<x.to);
+ const upcoming=cues.find(x=>x.from>now);
+ let word=null;
+ if(line)for(const w of line.words){if(now+.001>=w.time)word=w;else break}
+ if(lit!==word){
+  lit?.el.classList.remove('lsLit');lit=word;word?.el.classList.add('lsLit')
+ }
+ if(activeLine!==line||!line){
+  if(activeLine?.words.length)activeLine.words[0].el.closest('.lsLine').classList.remove('lsReading');
+  activeLine=line;if(line?.words.length)line.words[0].el.closest('.lsLine').classList.add('lsReading');
+  const box=$('lsSolution');
+  if(pref.mode==='walk'&&box){
+   const solve=cues.find(x=>x.kind==='e'||x.kind==='m');
+   box.hidden=!!solve&&now<solve.from-.002
+  }
+ }
+ const type=line?.kind,phase=type==='gap'?'想一想　'+Math.ceil((line.to-now)/pref.rate)+' 秒':
+  ({q:'題目',opt:'選項',e:'解說',m:'記憶提示',answer:'答案'})[type]||(!upcoming?'本題結束':'');
+ const paint=(word?.time??'-')+';'+phase;
+ if(lastPaint!==paint){
+  $('lsNow').textContent=done?'已聽完':phase;lastPaint=paint;
+  if(Date.now()-lastUserScroll>3000)followWord()
+ }
+ $('lsSeek').value=now;
+ const formatted=timeText(Math.min(now,total));
+ if($('lsClock').textContent!==formatted)$('lsClock').textContent=formatted
+}
+function followWord(){
+ if(view!=='player'||document.hidden||!lit?.el.isConnected)return;
+ const reader=$('lsBody'),outer=reader.getBoundingClientRect(),inner=lit.el.getBoundingClientRect();
+ if(inner.bottom>outer.bottom-20||inner.top<outer.top+6)
+  reader.scrollTop+=inner.top-outer.top-reader.clientHeight*.32
+}
+let resizeFrame=0;
+function reframe(){
+ if(view!=='player')return;
+ cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{lastUserScroll=0;followWord()})
+}
+window.addEventListener('resize',reframe);
+window.visualViewport?.addEventListener('resize',reframe);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reframe()});
+function closeSheet(){
+ const dlg=$('lsSheet');if(!dlg?.open)return;dlg.close();dlg.textContent='';
+ if(sheetFocus?.isConnected)sheetFocus.focus({preventScroll:true});sheetFocus=null
+}
+function sheet(title,html){
+ const dlg=$('lsSheet');sheetFocus=document.activeElement;
+ dlg.innerHTML='<header class="lsTop"><h2 id="lsSheetTitle">'+title+'</h2><button data-ls="close" aria-label="關閉">'+ico('close')+'</button></header>'+html;
+ dlg.oncancel=e=>{e.preventDefault();closeSheet()};
+ dlg.showModal()
+}
+function tune(){
+ sheet('播放設定','<div class="lsSettings"><label>朗讀速度<select id="lsSpeed">'+rateOptions()+'</select></label>'+
+ (pref.mode==='walk'?'<label>思考停頓<select id="lsGap">'+gaps.map(n=>opt(n,n?n+' 秒':'不停頓',pref.gap)).join('')+'</select></label><small>按原速計算，會跟著語速縮放。'+(view==='player'?'變更停頓後會重播本題。':'')+'</small>':'')+
+ '<label>單題循環<input type="checkbox" role="switch" id="lsRepeat" '+(loop()?'checked':'')+'></label>'+
+ '<label>自動播放下一題<input type="checkbox" role="switch" id="lsAuto" '+(pref.auto&&!loop()?'checked':'')+(loop()?' disabled':'')+'></label>'+
+ '<small>單題循環會重播本題，關閉後可連續播放。調整只套用在朗讀模式。</small></div>'+
+ '<footer class="lsFooter"><button class="lsMain" data-ls="apply">套用</button></footer>');
+ let rememberedAuto=pref.auto;
+ $('lsRepeat').onchange=e=>{
+  const auto=$('lsAuto');
+  if(e.target.checked){rememberedAuto=auto.checked;auto.checked=false}else auto.checked=rememberedAuto;
+  auto.disabled=e.target.checked
+ }
+}
+function applyTune(){
+ const oldgap=pref.gap;
+ pref.rate=+$('lsSpeed').value;if($('lsGap'))pref.gap=+$('lsGap').value;
+ if(!$('lsRepeat').checked)pref.auto=$('lsAuto').checked;
+ pref.loops[pref.mode]=$('lsRepeat').checked;
+ savePref();closeSheet();
+ if(view==='player'){behaviour();engine.adjust(oldgap!==pref.gap)}else refresh()
+}
+function jump(){
+ sheet('播放清單','<div class="lsFind"><input id="lsSearch" type="search" aria-label="搜尋清單" placeholder="搜尋題號或關鍵字"></div><div id="lsList"></div>');
+ const list=$('lsList');
+ function updateList(){
+  const needle=normalize($('lsSearch').value).replace(/^(\d)[-.](\d{1,3})$/,(_,a,n)=>a+'-'+n.padStart(3,'0'));
+  list.innerHTML=queue.map((q,i)=>needle&&!normalize(q.id+' '+q.q).includes(needle)?'':
+   '<button data-jump="'+i+'"'+(i===at?' aria-current="true"':'')+'><span>'+(i+1)+'</span><div><small>'+esc(q.id)+' · '+esc(q.group)+'</small><strong>'+esc(q.q)+'</strong></div></button>').join('')||'<p>清單中沒有符合的題目。</p>';
+  list.scrollTop=0
+ }
+ $('lsSearch').oninput=updateList;updateList();
+ list.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+}
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset;
+ if(d.mode||d.source){
+  if(d.mode)pref.mode=d.mode;else pref.source=d.source;
+  savePref();refresh();return
+ }
+ if(d.jump!=null){closeSheet();engine.load(+d.jump,0,true);return}
+ switch(d.ls){
+  case 'back':if(view==='setup')openHub();else showSetup();break;
+  case 'manage':managePacks();break;
+  case 'start':start();break;case 'fresh':start(true);break;
+  case 'tune':tune();break;case 'apply':applyTune();break;case 'close':closeSheet();break;
+  case 'prev':engine.move(-1);break;case 'next':engine.move(1);break;
+  case 'loop':pref.loops[pref.mode]=!loop();savePref();behaviour();engine.adjust(false);break;
+  case 'toggle':engine.toggle();break;case 'rewind':engine.rewind();break;
+  case 'jump':jump();break
+ }
+});
+root.addEventListener('change',e=>{
+ const id=e.target.id,v=e.target.value;
+ if(id==='lsRate'){pref.rate=+v;savePref();engine.adjust(false);return}
+ if(id==='lsOrder')pref.random=v==='true';
+ else if(id==='lsLevel')pref.level=v;
+ else if(id==='lsChapter')pref.chapter=v;
+ else return;
+ savePref();refresh()
+});
+root.addEventListener('input',e=>{if(e.target.id==='lsSeek'){lastUserScroll=0;engine.seek(+e.target.value)}});
+document.addEventListener('keydown',e=>{
+ if(view==='off'||panel.open||e.defaultPrevented||$('lsSheet')?.open||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+ if(e.key==='Escape'){e.preventDefault();if(view==='player')showSetup();else openHub();return}
+ if(view!=='player'||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft')engine.move(-1);else if(e.key==='ArrowRight')engine.move(1);
+ else if(e.key===' '&&e.target.tagName!=='BUTTON')engine.toggle();else return;
+ e.preventDefault()
+});
+ return {entry,refreshEntry,enter,leave,inSettings:()=>manage}
+})();
 adaptHeight();openHub();
 
 </script></body></html>
