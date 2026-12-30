@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<script type="application/json" id="lift-release">{"app":"tw-lift-06400","version":2026123002,"notes":["新增 39 題對照動圖，包含液壓梯、螺絲與攻牙、液壓閥、牽引式與捲筒式。","從「零件動圖」點「易混 39 題」就能集中看圖。題目、答案與語音包維持原版。"],"voice":{"voice-001-010.zip":["b758bc1924246368129384f38dcc204cac482509b83f5f13e334b1830cc6ab4f",1,2271126],"voice-011-111.zip":["7e786a8c10704213c2354005f1aa792e2e82e3af78155dcf584943b0d49be98f",1,24995992],"voice-112-169.zip":["e039e71b3038c55361c2a38f716df11eef4d4556efacd91e0c5267f17655432f",1,14855554],"voice-170-227.zip":["401d7fb7ade7afa4ca36dd7322718bd91f23bd92fcf75f6415924f754c4d7374",1,12607356],"voice-228-284.zip":["738bedcf64a622cf02e1ea91df001e01bf0751eadc07281f43c31e0bc0bf29cf",1,13573777],"voice-285-344.zip":["9e6f82c309bce2a71c9f13c340820c71cb2ddbccd190d3dbf79029a006ba84e4",1,14108851],"voice-345-404.zip":["bb9df44e7967b73248bc4d82af9aa3012d4668bb6d76894e6b9152d5486e300b",1,13249244],"voice-405-464.zip":["257f2cf2f641499a3cab973f407791fefb8b0c8d9b9a0c1e65354f5c95bc7ac0",1,13771477],"voice-465-519.zip":["4abbed9f6889a297b3076d6a82f8b6a547c1881019efe21caeebf8fbbd5c8783",1,14048262],"voice-520-574.zip":["79bd87217fbf1584dda7c5ebd0e4f9b4d3ff239f4186efb68d94afc29eb74acd",1,13516880],"voice-575-629.zip":["79d18821143d121c623b1b5a39dc53193687964c8fd26f7e2c2dba0713a57752",1,13309170],"voice-630-679.zip":["00836a8ba714ec17eeff883950308927c38fee9ce90f4a0f17172fde2aaf9083",1,11366433],"voice-680-729.zip":["75295e9fccf60da8ab214f2f4b36fbd6ca5087d167eb512f1b5c872a972c664f",1,11441940],"voice-730-763.zip":["0695fe25a156f9a136dc0a001fc8dc3416d79a8619ddff125bbae46e5e73c008",1,10160473],"voice-764-796.zip":["eff6a01d65ea9aa32be08be7ee98064481ba10e7b7f02fd28de73c326bc5b750",1,10317401],"voice-797-829.zip":["8bc9e142ea865647ec39939ceba2b70b106d1f9333ba8923fc8b7c4c8ecbc4d7",1,11334052],"voice-830-879.zip":["1a7ecf1deed56afa06bdaa1cf7c5b5dea06ba0b8937d7c1b507efb1841525751",1,11004906],"voice-880-929.zip":["1a0dca4a30546ec1afa7a16234fa1f54cb1496c1a52a457f412d7bbf2f139388",1,12501365],"voice-930-979.zip":["df360b4b1f1e871021dc7a31403ab647ec5147e352b3503bcdcfc267fd2ed8e5",1,12306384],"voice-980-1029.zip":["46a6db47aacf10199756c972d7e99014328633d4274cdc72e85446ada0c16da7",1,13477893]}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1b2b">
 <title>昇降機裝修丙級｜動圖與 3D・1,029 題</title>
@@ -950,6 +951,72 @@ mark.readFocus,mark.answerFocus{color:#ffda77;background:#ffcf5314;border-radius
 .examSupplement small{font-size:13px;color:#c1ccda}
 .examSupplement p{margin:5px 0 0;color:#edf2fb;font-size:inherit;line-height:inherit}
 @media(max-width:365px){#lsSources button{font-size:14px}#lsSources{gap:4px}.examSupplement{padding:10px 11px}}
+</style>
+<style>
+/* The home banner only takes up room while an update is available. */
+#hub #liftBanner{width:100%;display:flex;align-items:center;gap:11px;min-height:61px;margin:0 0 9px;padding:8px 12px;text-align:left;border:1px solid #b8913f;border-radius:15px;background:linear-gradient(110deg,#42351d,#342e21 58%,#302c22);font-weight:500;line-height:1.42}
+#liftBanner .upIcon{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffda71;color:#43330f;flex:none}
+#liftBanner .upText{flex:1;min-width:0;display:flex;flex-direction:column}
+#liftBanner b{font-size:16px;font-weight:700;color:#ffe298}
+#liftBanner small{font-size:13px;color:#e2d6ba;font-weight:450}
+#liftBanner .upLink{display:flex;align-items:center;gap:2px;color:#ffda71;font-size:14px;font-weight:650;white-space:nowrap}
+#liftBanner .upLink svg{width:15px;height:15px}
+#hub #liftBanner:is(:focus-visible,:hover){outline-color:#ffda71;border-color:#ffda71}
+@media(max-width:370px){
+ #hub #liftBanner{gap:7px;padding:8px}
+ #liftBanner .upIcon{width:30px;height:30px}
+ #liftBanner .upIcon svg{height:20px;width:20px}
+ #liftBanner .upLink{font-size:13px;gap:0}
+ #liftBanner b{font-size:15px}
+}
+@media(max-height:820px) and (min-width:360px){
+ #hub #hubView:has(#liftBanner) .hero{padding:8px 15px}
+ #hub #hubView:has(#liftBanner) .hero .heroCopy{margin-bottom:8px}
+ #hub #hubView:has(#liftBanner) .hero .hData{line-height:1.4}
+ #hub #hubView:has(#liftBanner) .hNum{font-size:31px;line-height:1.24}
+ #hub #hubView:has(#liftBanner) .hTrack{margin:6px 0}
+ #hub #hubView:has(#liftBanner) .hAction{min-height:50px;padding:5px 12px}
+ #hub #hubView:has(#liftBanner) .hSketch{height:101px}
+ #hub #hubView:has(#liftBanner) .hTitle{margin:8px 0 6px;line-height:24px}
+ #hub #hubView:has(#liftBanner) .hTiles{gap:7px;margin-top:6px}
+ #hub #hubView:has(#liftBanner) .hTiles button{padding:5px 9px}
+ #hub #hubView:has(#liftBanner) .prepStats{margin-top:9px}
+ #hub #hubView:has(#liftBanner) .prepStats button{min-height:55px;padding:3px 1px}
+ #hub #hubView:has(#liftBanner) #lsEntry{min-height:49px;margin-top:8px;padding-block:8px}
+ #hub #hubView:has(#liftBanner) .prepQuick button{min-height:44px}
+}
+#panel.upPanel{width:min(100%,495px)}
+#panel.upPanel #inside{padding:0 18px 14px}
+#panel.upPanel #applybar{display:grid;grid-template-columns:minmax(72px,1fr) 1.65fr;gap:10px}
+#panel.upPanel #apply,#vPane #vReload{background:#ffda71;color:#382906;border:1px solid #ffdf88;font-weight:700}
+.upBlock{padding:17px 0 15px;border-bottom:1px solid #2c455b}
+.upBlock h3{margin:0 0 7px;font-size:17px;color:#ffe298}
+.upBlock ul{margin:0;padding-left:21px}
+.upBlock li+li{margin-top:4px}
+.upBlock li,.upBlock p,.upKeep,#upInfo{line-height:1.65;color:#d7e6f2;font-size:15px;overflow-wrap:anywhere}
+.upKeep{color:#96e4d7;margin-top:13px;font-size:14px}
+#upInfo:not(:empty){color:#ffdd93;margin-top:8px}
+#vUpgrade{border:1px solid #a37d32;border-radius:14px;margin:10px 0;padding:12px;background:#342e21;color:#ffe298}
+#vPane #vUpgradeHelp{color:#ebdfc7;font-size:14px;line-height:1.6;margin:5px 0}
+#vPane #vReload{width:100%;margin-top:5px;font-size:15px}
+#vLibrary #vOnly{width:100%;margin-top:9px;color:#92ebdd;border-color:#397d78;background:#143a3d;font-size:15px}
+</style>
+<style>
+#dxList{color:#ffdc87;border-color:#8e743f;background:#302c24;font-size:14px;font-weight:650;padding:5px 10px;white-space:nowrap}
+#dxList[aria-pressed=true]{background:#ffda76;color:#302207}
+#panel .mvSearch{gap:6px}
+#panel .mvSearch input{width:0}
+#panel .mvSearch button[type=submit],#panel .mvSearch button:not(#dxList){padding:5px 10px;white-space:nowrap}
+.dxCard .mvTop strong{font-weight:680;font-size:clamp(16px,4.2vw,18px);line-height:1.35}
+.dxCard canvas{border:1px solid #29465e;background:#091927}
+.dxCard .dxTabs button{font-size:15px;line-height:1.25;padding:5px 2px;min-height:44px}
+.dxCard .mvControls{gap:10px}
+.dxCard .mvControls button{min-height:42px}
+.dxCard .mvControls input{margin:0}
+.dxCard p{border-left:3px solid #63dec9;padding-left:10px}
+.dxCard small{display:block;font-size:13px;color:#a5bdcb;margin:7px 0 0}
+.dxCard .mvRotate span{font-size:14px}
+@media(max-width:360px){.dxCard .dxTabs button{font-size:13px}.dxCard .mvTop button{padding:5px 9px}.dxCard{padding:8px}.dxCard .mvRotate{gap:4px}.dxCard .mvRotate span{font-size:13px}#dxList{font-size:13px;padding:5px 7px}}
 </style>
 </head>
 <body>
@@ -2707,6 +2774,779 @@ let prefs={pictures:'miss',size:'normal',reading:'focus',...readJson(UIKey,readJ
 // One catalog entry per source ID. Practice, search and reports use the same filters.
 const motionRows=[{"code":"roller","title":"滾輪導滑器與導軌","group":"認零件","tip":"支架和滾輪組成導滑器，跟著車廂上下移動。切到「看打滑」比白點，兩邊走得一樣遠，右輪卻少轉了。記法「車在走，輪沒跟上」。","ids":[2123],"model":false},{"code":"puller","title":"齒輪拔取器","group":"認零件","tip":"看金色的兩隻爪子，爪尖勾住齒輪背面。中間的頂螺桿抵著軸端，齒輪被爪子往外拉，軸留在原位。記「中間頂、兩邊拉」。","ids":[3112],"model":false},{"code":"drill","title":"孔裡的斷鑽頭","group":"認零件","tip":"看工件的剖面。上半支已經離開，紅色斷頭仍擋在孔底。對照右邊清空的孔，就知道為什麼題庫先選「取出」。","ids":[3110],"model":false},{"code":"idler","title":"兩鏈輪之間的導輪","group":"認零件","tip":"左、右有齒的是鏈輪。中間金色的導輪改變鏈條走的路線。盯住白色鏈節看它經過導輪，記「導輪帶路」。","ids":[3076],"model":false},{"code":"vbelt","title":"三角皮帶的切面","group":"認零件","tip":"從端面看皮帶。上寬、下窄，底下還有一小段平邊，所以形狀是梯形。看它進到輪槽時，兩邊的斜面會貼合。","ids":[3040],"model":false},{"code":"pin","title":"連桿與軸銷","group":"認零件","tip":"看兩根連桿交會的圓孔。金色軸銷穿過兩根桿子，桿子能繞著這個點轉。","ids":[3069],"model":false},{"code":"pipe","title":"管壁和管徑","group":"認零件","tip":"從管口看進去，內徑只量中間的孔，外徑還要算上左右兩邊的管壁。題目問公稱管徑時，另看題庫的分界。","ids":[3072],"model":false},{"code":"worm","title":"蝸桿與蝸輪","group":"認零件","tip":"上面像螺絲的是蝸桿，下面有齒的是蝸輪。示意採單頭蝸桿，桿轉一圈，輪只走一齒。記「桿轉很多，輪走一點」。","ids":[3066,3027],"model":false},{"code":"friction","title":"摩擦輪傳動","group":"認零件","tip":"兩個輪子的外緣直接接觸。看白點就會發現，兩個輪子往反方向轉，接觸位置的表面卻往同一個方向走。","ids":[3074],"model":false},{"code":"punch","title":"中心衝與定位凹點","group":"認零件","tip":"左邊的中心衝尖端對著工件，右邊放大看小凹點。凹點用來辨認孔的中心，與已經鑽出的孔不同。","ids":[3103],"model":false},{"code":"pilot","title":"小導孔與大鑽頭","group":"認零件","tip":"看大鑽頭正中間的尖端。下面的小孔就是導孔，中間已經是空的，所以中心處受到的阻力減少。","ids":[3109],"model":false},{"code":"tap","title":"螺絲攻與內螺紋","group":"認零件","tip":"想像把孔壁剖開。螺絲攻外圍有一圈圈切削齒，孔壁內側對應的凹槽就是內螺紋。","ids":[3107,3121],"model":false},{"code":"die","title":"沖頭與沖模","group":"認零件","tip":"上面移動的是沖頭，下面有開口的是沖模。金線只量右邊一道縫，題目說「單邊」就只看一側。","ids":[3133],"model":false},{"code":"ramp","title":"同樣高度的兩條斜面","group":"力與變形","tip":"兩個斜面升到一樣高。坡度比較小的那一條走得更遠，忽略摩擦時需要的推力較小。","ids":[3075],"model":false},{"code":"rolling","title":"兩個軋輥與材料","group":"認零件","tip":"上下兩個軋輥反方向轉，帶動中間的材料。這張圖只看輥軋成形的共同原理，實際的螺紋和型鋼需要不同形狀的模具。","ids":[3127,3130,3136],"model":false},{"code":"shear","title":"平行的剪力","group":"力與變形","tip":"想像一疊紙，上面往右推，下面往左推，兩邊的力都沿著接觸面。單位面積承受的平行力就是剪應力。","ids":[3053],"model":false},{"code":"shoes","title":"滑動式和滾輪式導滑器","group":"認零件","tip":"看接觸導軌的地方。左邊整塊滑過去，右邊是輪子在轉。3-154 的題庫解析指滑動式，2-123 特別寫了「滾輪」。兩題要分開記，現場潤滑要求以原廠為準。","ids":[3154],"model":false},{"code":"key","title":"鍵、輪轂與軸","group":"認零件","tip":"從軸的端面看，金色小長方塊是鍵。它嵌在輪轂和軸之間，讓兩者一起轉。想拆開看細節，可練 3-111 的輪軸模型。","ids":[3146],"model":false},{"code":"fit","title":"軸和軸套的間隙","group":"認零件","tip":"從端面看，外圈是軸套，裡面是軸。圖中刻意放大兩者之間的空隙。配合原理與考試列答請分開看。","ids":[3038,3114],"model":false},{"code":"buffer","title":"車廂底下的緩衝器","group":"認零件","tip":"從最下層往坑底看，金色的是緩衝器。下圖用壓縮來表示吸收部分動能。這是末端防護，平時正常停靠不會壓上去。","ids":[3179,3180,1077],"model":false},{"code":"magnet","title":"電磁鐵的可動鐵心","group":"認零件","tip":"剖開看，外圈是線圈，銅色內套包住中間的鐵心。看鐵心沿套筒方向移動，這裡和鼓輪摩擦面是不同部位。","ids":[2141],"model":false},{"code":"encoder","title":"旋轉編碼器的回饋","group":"認零件","tip":"用光學式舉例。圓盤轉過一個個開口，右邊出現一串脈波，讓控制器知道軸在轉。原題的故障碼要依題示機型判讀。","ids":[2138],"model":false},{"code":"limit","title":"上行終點的三層開關","group":"認零件","tip":"先看題目寫「自上而下」。眼睛從最高處往下讀，依序是極限、方向限制、強迫減速。亮點表示讀圖順序。","ids":[2136],"model":false},{"code":"skirt","title":"踏階與護裙板","group":"認零件","tip":"從上方看，青色踏階向前走，兩側護裙板留在原地。金色箭頭只量一邊的縫，圖中刻意把它放大。","ids":[2035,2036,2051],"model":false},{"code":"comb","title":"梳板與踏階的溝槽","group":"認零件","tip":"從上方看，金色的尖齒像梳子，插入移動踏板的溝槽。先找到梳齒的尖端，再回原題看出入口的距離。","ids":[2037],"model":false},{"code":"railings","title":"扶手、欄杆與踏階","group":"認零件","tip":"看正面，最上面是扶手，兩側是欄杆，下方是踏階。左右量的是寬度，上下量的是高度。金色箭頭輪流標出兩個方向。","ids":[2027,2028,2039,2040,2052],"model":false},{"code":"level","title":"樓面和停靠高度","group":"車廂與門","tip":"先盯住右側固定的樓地板，再看左側車廂地板上下移動。兩條線回到同一高度，叫做平層。圖中放大了落差。","ids":[2012,2139],"model":false},{"code":"landing","title":"乘降板和樓板面","group":"認零件","tip":"右邊是樓地板，左邊是扶梯出入口的乘降板。兩邊的表面如果沒對齊，就會有高低差。金線標出題目問的這一小段。","ids":[2048,2053],"model":false},{"code":"tank","title":"浸油式主機與油箱","group":"認零件","tip":"看青色液面和金色主機的位置。油面下降後，整部主機仍在油面以下。這就是題幹要你想像的「完全覆蓋」。","ids":[2094],"model":false},{"code":"bore","title":"從直徑記活塞面積","group":"液壓","tip":"記「直徑砍半，再平方」。半徑是 D 除以 2。面積用兩次半徑，兩個 2 相乘就變成分母的 4，所以是 πD² ÷ 4。","ids":[2096],"model":false},{"code":"arc","title":"焊條、電弧與焊道","group":"認零件","tip":"斜著的是焊條，尖端和工件之間的亮區是電弧，工件上留下的一道金屬叫焊道。動畫只用來認名稱。","ids":[3116,3118,3128,3132,3178,4052,4066],"model":false},{"code":"frict","title":"接觸面的粗糙程度","group":"力與變形","tip":"把相接的兩個面放大，會看見細小的凹凸。比較上下兩組的接觸位置，理解題庫說的粗糙程度。","ids":[3063],"model":false},{"code":"intermittent","title":"間歇運動","group":"力與變形","tip":"左輪一直轉，右輪動一下、停一下。只要盯著右輪上的白點，就能分辨從動件是連續運動還是間歇運動。","ids":[3070],"model":false},{"code":"insulate","title":"電壓和絕緣電阻分三段","group":"電路與波形","tip":"把題庫數字排成三階。先找 150 和 300 兩個分界，再讀 0.1、0.2、0.4，每走一階就加倍。先對照題幹的電壓範圍。","ids":[2045,2046,2047,4024,4028,4162,4163,4164,4165],"model":false},{"code":"rail","title":"T 型導軌與托架","group":"認零件","tip":"從上面看，導軌像一個 T。長條的是導軌，旁邊一層一層固定它的是托架。金線標出相鄰托架的距離。","ids":[3175,3098,3143,3170],"model":true},{"code":"bearing","title":"滾珠軸承","group":"認零件","tip":"想像一圈小珠子夾在內、外圈之間。中心的軸跟內圈一起轉，外圈固定。3-177 與 3-059 的題庫答案有矛盾，請分開核對。","ids":[3059,3177],"model":false},{"code":"gear","title":"大齒輪與小齒輪","group":"認零件","tip":"看兩個白點。大輪轉一圈，小輪反方向轉兩圈。這組示意中，大輪的齒數和節圓直徑都是小輪的兩倍。","ids":[3043,3064,3065,3078],"model":false},{"code":"brake","title":"鼓式制動器","group":"認零件","tip":"想成兩隻手從兩側抱住鼓輪。青色的煞車塊靠上去，鼓輪逐漸停下。注意鼓輪的直徑和接觸面是不同位置。","ids":[3015,3019,3068,3071,3165,2032,3153],"model":false},{"code":"rope","title":"鋼索、索股與鋼絲","group":"認零件","tip":"先看左邊整條鋼索，再看右邊放大的切面。一條鋼索由多股組成，每一股又有很多細鋼絲。股數與鋼絲數僅示意。","ids":[1055,2008,2156,3001,3013,3085,3091,3115,3142,3148,3149,3150,3159,3160,3176,4035,4039,4040,4041],"model":false},{"code":"sheave","title":"槽輪與鋼索","group":"認零件","tip":"鋼索沿著輪緣的槽繞過去。大寫 D 看鋼索中心繞出的圓，小寫 d 看一條鋼索的粗細。題目問倍數時先分清大小。","ids":[2098,3137,3138],"model":false},{"code":"drum","title":"捲筒收繩","group":"認零件","tip":"像把線收在一個線軸上。捲筒會把繩子一圈圈收起來，槽輪則讓繩子從另一側離開。","ids":[3002,3020,3086,3147,4133],"model":false},{"code":"governor","title":"調速機與限速繩","group":"認零件","tip":"跟著車廂旁的白點看，限速繩帶動上方的調速機。這條繩子用來反映車速，和吊起車廂的主鋼索分開記。","ids":[1104,3005,3011,3014,3026,3092,3155,3166,4037,4069,3093],"model":false},{"code":"chain","title":"鏈條與鏈節","group":"認零件","tip":"注意一節一節的金屬片，兩節交接處有銷。題目問鏈條的條數，別把一條上的鏈節數拿來算。","ids":[2018,4140,4141,3095],"model":false},{"code":"clip","title":"U 型鋼索夾","group":"認零件","tip":"先認出金色的 U 形螺栓，再看橫跨兩端的夾座和兩顆螺帽。這三部分合起來才是一組夾具。圖中只畫一組供辨認。","ids":[2135],"model":false},{"code":"washer","title":"螺帽和彈簧墊圈","group":"認零件","tip":"看中間金色的開口圓環。它夾在螺帽和機件之間，題庫用「防鬆」幫你記它的用途。","ids":[3113],"model":false},{"code":"transform","title":"變壓器的鐵心與線圈","group":"認零件","tip":"想像兩捆線套在同一個鐵框。銅線繞成線圈，裡面的框是鐵心。箭頭來回表示交流磁通改變方向，並非電流直接穿過鐵心。","ids":[2061,2062,2068,2069,2070,2077,2084,2085,2089,2090,2091,2173],"model":false},{"code":"meter","title":"三用電表的旋鈕","group":"認零件","tip":"先看旋鈕指向的符號。Ω 是電阻，V⎓ 是直流電壓，V～ 是交流電壓。這裡只認錶面，實際機型的檔位排列會不同。","ids":[2063,2122,2163,2164],"model":false},{"code":"coupling","title":"剛性聯軸器","group":"認零件","tip":"左邊和右邊各有一根軸，中間靠聯軸器接在一起。看金色虛線穿過兩邊的中心，這就是同軸的意思。","ids":[2131],"model":false},{"code":"top","title":"車頂上方的空間","group":"井道剖面","tip":"先看車廂往上，到頂層後看金色箭頭。這段在車頂外面，和車廂裡的淨高分開記。","ids":[1005,2020,3083,3087,4145],"model":true},{"code":"oh","title":"頂部距離 OH","group":"井道剖面","tip":"找到最高停靠層的地板，再抬頭看井道頂板。OH 量的是兩者之間的距離。","ids":[1036],"model":true},{"code":"pit","title":"機坑從哪裡量","group":"井道剖面","tip":"車廂下降時，最下層的樓地板位置不會變。從這條線往下到坑底，才是機坑深度。","ids":[1010,1014,1033,1035,1053,2023,2024,2116,2117,4146,4150],"model":true},{"code":"under","title":"車廂底下的空間","group":"井道剖面","tip":"盯著車廂下面的金線。車廂下降時，底部剩下的空間跟著變小。","ids":[3084,3088],"model":true},{"code":"buf","title":"車廂下方的緩衝器","group":"井道剖面","tip":"下端只量到緩衝器頂面。先分清楚這個間隙和整個機坑深度，再看原題的速度及緩衝器型式。","ids":[2022,2113,3008,3094,4138,4139,3157,4019],"model":true},{"code":"counter","title":"車廂與平衡錘","group":"井道剖面","tip":"青色是車廂，金色是平衡錘。繩子繞過上方的輪子，一邊下降，另一邊就上升。","ids":[1103,3023,4055,4012,4044,3158],"model":true},{"code":"run","title":"車廂走了多遠","group":"井道剖面","tip":"看車廂地板從最下停靠層移到最上停靠層。只看這段行程，不把上下預留空間加進去。","ids":[3082],"model":true},{"code":"width","title":"開門後看淨寬","group":"車廂與門","tip":"門往兩旁退開。先看左右門邊之間的金線，再轉動模型看車廂往裡的深度。","ids":[1064,3004,4011,4118],"model":true},{"code":"depth","title":"從入口往裡看","group":"車廂與門","tip":"視線穿過開口直達背牆。金線往裡走是廂深，左右方向才是門寬。","ids":[1056,4119],"model":true},{"code":"cabheight","title":"內部淨高","group":"車廂與門","tip":"想像站在廂內。從腳下的車廂地板往上看天花板，量的是內部高度。","ids":[1009,1022],"model":true},{"code":"doorheight","title":"門口淨高","group":"車廂與門","tip":"看開口左側的金線。從門檻往上量到門框下緣，別把車廂天花板當終點。","ids":[1054,3003],"model":true},{"code":"open","title":"完全開啟的時刻","group":"車廂與門","tip":"門扇還在移動時還沒全開。等兩扇都停到兩側，才看完全開啟維持多久。動畫時間不代表考題秒數。","ids":[1060,4127],"model":true},{"code":"gap","title":"門檻與樓板的縫","group":"車廂與門","tip":"樓地板在外，車廂地板在內。看兩者間的金色窄縫，這裡為了辨認特別放大了間隙。","ids":[1058,4034,4128,4129],"model":true},{"code":"floor","title":"車廂底面積","group":"車廂與門","tip":"門打開後，看地板的青色方格。底面積要同時看寬和深，再依原題的用途辨讀對應數值。","ids":[3016,3017,3018,3080],"model":true},{"code":"liftp","title":"柱塞與車廂一起上升","group":"液壓","tip":"注意車廂下方伸出的柱塞。柱塞直接托著車廂，兩者移動同一段距離。看頂部時，再把固定預留段和餘隙分開。","ids":[2009,2021,2102,2104,3100],"model":true},{"code":"piston","title":"大小活塞傳力","group":"液壓","tip":"看小活塞往下、大活塞往上。相同油量推動大面積時，移動距離較短。同壓力下，面積大的一側出力較大。","ids":[2107,2108,2110,3168],"model":false},{"code":"spring","title":"壓縮與回彈","group":"彈簧","tip":"看上方壓板。彈簧不受力時的長度叫自由長度，壓短時儲存能量，移除外力後回到原長。","ids":[2114,3042,3058,3173,3174],"model":true},{"code":"slope","title":"坡度與揚程","group":"階梯","tip":"看階梯往上移，踏面依然保持水平。金色斜線和底線夾出的角度表示坡度，右側直線是揚程。","ids":[1012,4158,4159,4160],"model":true},{"code":"step","title":"扶梯踏板寬度","group":"階梯","tip":"盯住同一階的兩側。橫跨踏面的金線標出左右寬度，和踏階移動方向分開看。","ids":[1011,2030,2031,2033],"model":true},{"code":"tread","title":"一階的高度和深度","group":"階梯","tip":"看樓梯的兩個方向。沿踏面往前是級深，往上跨是級高。兩側之間才是寬度。","ids":[4077,4148,4149],"model":true},{"code":"thread","title":"螺紋節距","group":"螺紋","tip":"看螺紋轉一圈，沿軸線前進一個節距。外徑是橫向整個直徑，兩者方向不同。","ids":[3057,3104,3105,3106,3108],"model":true},{"code":"bolt","title":"兩片鋼板和一個螺帽","group":"螺紋","tip":"模型合攏後看三段厚度。第一塊板加第二塊板，再加螺帽，題庫的長度從頭的下方起算。","ids":[3171,3172],"model":true},{"code":"lever","title":"力臂和力矩","group":"力與變形","tip":"注意紅色箭頭的作用點。同樣大小的垂直力離支點越遠，力矩越大。右下的力矩條會跟著變長。","ids":[3039,3054],"model":false},{"code":"bend","title":"導軌的撓曲","group":"力與變形","tip":"虛線記住原本的直線。只看導軌往旁邊彎出去的最大距離。為了看清楚，變形有放大。","ids":[3009,3099,4038],"model":false},{"code":"plastic","title":"放開後還剩多少變形","group":"力與變形","tip":"板子受力後彎曲，卸力後彈回一部分。回來的部分是彈回，留下的彎曲是塑性變形。","ids":[3124,3126],"model":false},{"code":"equal","title":"同速同向的相對速度","group":"力與變形","tip":"上下兩個點都往右移，但兩點之間的距離保持不變，所以彼此看來沒有靠近或離開。","ids":[3055],"model":false},{"code":"phase","title":"兩個波峰對齊","group":"電路與波形","tip":"虛線和實線表示正規化後的兩條波。觀察波峰同時到達，記同相的相位差為零。","ids":[2055],"model":false},{"code":"peak","title":"波峰比有效值高","group":"電路與波形","tip":"先找到虛線的有效值，再抬頭找正弦波的最高點。這兩個高度相差 √2 倍。","ids":[2075],"model":false},{"code":"rect","title":"負半波翻到上面","group":"電路與波形","tip":"對照上、下兩條線。整流後，原本往下的半圈也向上，一個輸入週期出現兩個峰。","ids":[2082],"model":false},{"code":"period","title":"一峰一谷才是一圈","group":"電路與波形","tip":"跟著游標走。走完一個波谷只有半圈，還要再走過波峰才回到同方向的起點。","ids":[2149],"model":false},{"code":"duty","title":"高電位占幾格","group":"電路與波形","tip":"每五格是一個週期。高電位占兩格，所以工作週期是 2 ÷ 5，也就是 40%。","ids":[2150],"model":false},{"code":"circuit","title":"通路、斷路與電流","group":"電路與波形","tip":"先看上方開關。斷開時，通路中斷。閉合後，金色亮點沿著電路移動，代表電流方向。","ids":[2004,2162],"model":false},{"code":"gate","title":"兩端都亮才輸出","group":"電路與波形","tip":"每次改變一個輸入，盯住右邊的燈。AND 的兩個輸入都等於 1 時，輸出才是 1。","ids":[2166],"model":false},{"code":"load","title":"從額定值看多出幾成","group":"負載與數值","tip":"十格是原本的一整份，再多兩格是 1.2 倍，多四格是 1.4 倍。先分清題目問增加幾成，還是合起來共幾倍。","ids":[1078,2001,3006,4161],"model":false},{"code":"valve","title":"開始動作和壓力上限","group":"負載與數值","tip":"青色是常用壓力。再多四分之一是 1.25 倍，多一半是 1.5 倍。這裡只比較兩個考題數值。","ids":[1108,2010,2011,2100],"model":false}];
 const motionMap=new Map(motionRows.flatMap(r=>r.ids.map(k=>[k,r])));
+// Each view belongs to one exam item. Explanations are outside the audio source.
+const focus39=(()=>{
+ const rows=[],views={
+  lifts:['兩種機型','左邊柱塞直接托住車廂。右邊柱塞把輪子往上推，繞過輪子的鋼索會拉起車廂。'],
+  height:['量哪裡','車廂上方留的是頂部間隙。機坑則從最下層樓板面量到坑底，兩段在井道的不同端。'],
+  diam:['看直徑','大寫 D 量鋼索中心繞出的圓，小寫 d 量一條鋼索的粗細。比較的是兩個直徑。'],
+  drive:['兩種驅動','捲筒把鋼索收在筒面上。牽引式的鋼索繞過槽輪，兩端分別連著車廂和配重。'],
+  hole:['看導孔','比較外徑 D 和鑽孔直徑。題庫用外徑減掉節距 P，估算公制螺紋的攻牙導孔。'],
+  screw:['認牙形','沿螺絲軸線，從一個牙峰量到下一個牙峰，就是節距 P。外徑 D 則橫跨整支螺絲。'],
+  taps:['三支比較','三支螺絲攻的前端斜度和長度有差別。沿著虛線比完整牙段，三支最大直徑相同。'],
+  inside:['內外牙','左邊的牙在螺桿外面，右邊的牙在孔壁裡面。箭頭各自指向有螺紋的一面。'],
+  parts:['看零件','從上往下認螺帽、彈簧墊圈、工件和螺栓。墊圈位在螺帽和工件之間。'],
+  pair:['兩種閥','同一個油缸，想改變移動快慢就看流量，想比較出力大小就看壓力。在第 2-107、2-108 題，分別看速度和出力。'],
+  pressure:['看界線','先找「開始動作」，再找「最大不超過」。兩個界線分別是題庫所列的 1.25 倍與 1.5 倍。'],
+  fleet:['有槽無槽','先認筒面。題庫裡，有槽捲筒的入索角上限是 4°，無槽捲筒是 2°。角度已放大，方便看出差異。'],
+  ratios:['比條件','先辨認捲筒或槽輪。牽引式另看接觸弧是否有「圓周長的 1/4 以下」這項條件。數字跟著本題的條件走。'],
+  brake:['比轉矩','比較相同基準的兩根長條。這兩題分別問捲筒式和牽引式的制動轉矩倍數。'],
+  chain:['索與鏈','一條鋼索裡面有許多細鋼絲，一條鏈條也有許多鏈節。問條數時，沿著各自的固定端數整條。']
+ };
+ function add(k,title,scene,label,caption,other){
+  const base=motionMap.get(k),group=base?.group||'機構對照';
+  const tabs=[[scene,label,caption],[other,...views[other]]];
+  if(k===2008||k===2018)tabs.push(['chain',...views.chain]);
+  if(k===2018)tabs[1][2]='左邊柱塞直接托住車廂。右邊柱塞推動上方的鏈輪，由鏈條把車廂拉起。';
+  const jack=[2008,2018,2098,2023,2024,2026,3101].includes(k);
+  if(base?.model)tabs.push(['model',jack?'機坑 3D':'轉動 3D',base.tip]);
+  if(jack)tabs.push(['jack','間接 3D','左右拖曳看兩條'+(k===2018?'鏈條':'鋼索')+'。金色和藍色各有一個固定端，繞過上方的輪子後，另一端都連著車廂。']);
+  rows.push({code:'pair'+k,k,dx:true,ids:[k],group,model:jack||!!base?.model||k===3113,title,tip:caption,base,tabs})
+ }
+ add(2008,'間接式液壓梯的主鋼索','count','數鋼索','左圖金線繞過輪子，兩側是同一條索。右圖放大固定端，可數出兩條獨立的主鋼索。題庫要求至少 2 條，每條直徑至少 12 mm。','lifts');
+ add(2018,'間接式液壓梯的鏈條','count','數鏈條','先找柱塞上方的鏈輪，再看右側兩排獨立的鏈條。每排有很多鏈節，整排只算一條。題庫要求至少 2 條。','lifts');
+ add(2098,'間接式液壓梯的槽輪','diam','看輪與索','柱塞頂端的輪供鋼索繞過。本題把槽輪直徑和鋼索直徑相比，題庫列 40 倍。','lifts');
+ add(2009,'直接式液壓梯的頂部間隙','top','看上方','先看柱塞還能把車廂推高多少。扣掉這段超程後，上方還要留至少 60 公分。題目問的是多留的這一段。','lifts');
+ add(2021,'頂部間隙的兩段距離','top','看加法','直接式的柱塞再升 10 公分，車廂也再升 10 公分。上方另外保留 60 公分，合起來至少 70 公分。','lifts');
+ add(2102,'油缸托起哪些重量？','load','看重量','從上往下看，車廂、裡面的載重和下方會伸出的柱塞都要算。題幹已列前兩項，剩下的是柱塞自重。','lifts');
+ add(2104,'找出放不下的上餘隙','top','找超限','這題問「不可能」。先保留 600 mm，剩下最多 310 mm。400 mm 超過這條界線，所以選它。','lifts');
+ add(3100,'柱塞衝程以外還要多高？','top','看加哪段','金色是車廂還可能往上走的距離，青色是另外預留的空間。題目問的是青色這段，至少 60 cm。','lifts');
+ add(2023,'間接式液壓梯的機坑深度','pit','量機坑','先找最下層出入口地板，再量到坑底。題目指定間接式、每分鐘 60 公尺，題庫列至少 1.5 公尺。','lifts');
+ add(2024,'機坑深度與柱塞衝程','pit','找起點','柱塞餘隙衝程 20 公分是另一個尺寸。這題看間接式、每分鐘 60 公尺，機坑至少 1.5 公尺，也就是 150 公分。','height');
+ add(2026,'機坑底部的防撞裝置','bottom','找例外','題目問「無關」。把坑底的緩衝器、行程端的極限開關和自動控制放在圖上找。題庫排除的是「節速器」。','lifts');
+ add(3101,'間接式的滑行距離 H','glide','追蹤 H','開關動作時先在車頂畫一條虛線。車廂完全停住再畫一條。從第一條到第二條的距離，才是式子裡的 H。','lifts');
+ add(3104,'M16 × 2 的導孔直徑','hole','看導孔','外徑 16 mm，節距 2 mm。依題庫的近似算法，導孔直徑約為 16 − 2 ＝ 14 mm。','screw');
+ add(3105,'外徑要減掉哪個尺寸？','screw','看節距','看相鄰兩個牙峰之間的金色箭頭。題庫估算攻牙導孔時，用外徑減節距。牙深則從牙峰往牙底量。','hole');
+ add(3106,'螺絲和鑽頭各多粗？','hole','比直徑','螺絲外徑 6 mm，節距 1 mm。依題庫算法，導孔約 6 − 1 ＝ 5 mm，所以找 5 mm 的鑽頭。','screw');
+ add(3108,'乘號後面的數字代表什麼？','screw','看標示','只看乘號後的 1.5，它表示相鄰兩牙的節距。這題原卷的規格疑似誤植，圖中只示意標記方式。','inside');
+ add(3121,'三支螺絲攻的最大直徑','taps','對齊比較',views.taps[1]+' 題目問最粗的地方。','inside');
+ add(3107,'鋼板攻牙的切削位置','oil','看接觸處','上方帶齒的工具是螺絲攻，下方是鋼板。金色油滴標出切削位置。油品按本題列答記「機油」，顏色只供辨認位置。','taps');
+ add(3113,'彈簧墊圈裝在哪裡？','explode','拆開看','金色的彈簧墊圈夾在螺帽和工件之間。左右拖曳能看到開口。這題問用途，選「防止螺帽鬆脫」。','parts');
+ add(3143,'導軌托架的固定螺栓','bracket','找固定點','沿導軌找到連著牆面的托架，再看固定螺栓。題庫檢查重點包括銹蝕、損傷、鬆脫。這題找例外，選「塗裝」。','parts');
+ add(3130,'螺紋怎麼滾出來？','roll','看滾牙','金屬圓棒在兩塊帶齒的模具之間滾動，表面受擠壓形成牙紋。題目問這種加工方式，選「輥軋」。','inside');
+ add(3136,'滾牙板接觸的是哪裡？','roll','找外牙','圖中的滾牙板接觸圓棒外側。題目要找不屬於這種加工的優點，題庫列「可滾製內、外螺紋」為排除項。','inside');
+ add(2107,'流量控制閥與速度','flow','看快慢','油缸的大小相同，觀察同一段時間內柱塞走了多遠。流量較大，移動較快。速度這題找流量控制閥。','pair');
+ add(2108,'壓力控制閥與出力','force','看出力','活塞受力面積相同，從壓力表和向上的力箭頭比較。壓力越高，出力越大。這題找壓力控制閥。','pair');
+ add(2103,'閥的功能與驅動方式','solenoid','看線圈','「電磁」描述線圈怎麼帶動閥芯，「壓力控制」描述閥的功能。這題找例外，題庫列電磁閥。圖只比較兩種命名角度。','pair');
+ add(2099,'防爆閥題目問的是樓層','floor','找停層','先看樓層標記，題目問車廂停在哪一層，題庫列最高層。此圖只標示題庫答案，不演示現場測試。','height');
+ add(2010,'安全閥何時開始動作？','pressure','看起點','題目問「開始」。指針先經過青色的 1.25 倍界線，按題意要在未超過這個值以前開始動作。','pair');
+ add(2011,'安全閥的壓力上限','pressure','看上限','題目問「不致超過」，看右邊的 1.5 倍上限。左邊的 1.25 倍是另一題問的開始動作界線。','pair');
+ add(2100,'釋壓閥的設定上限','pressure','看上限','先圈出題幹的「幾倍以下」。本題看最右端的上限，題庫列操作壓力的 1.5 倍以下。','pair');
+ add(3167,'把壓力倍數換成數值','pressure','算最大值','最大使用壓力是 40，題目求上限。先拿一份 40，再加半份 20，得到 60 kg/cm²。','pair');
+ add(3002,'捲筒式的牽引鋼索','wind','數鋼索','看捲筒下方兩條獨立的鋼索，分別連到車廂。題目問條數，題庫列至少 2 條。繞了幾圈要另外數。','drive');
+ add(3020,'有槽捲筒的入索角','fleet','看有槽','先認出筒面一條條凹槽。看鋼索中心線和入槽方向的夾角，這題有槽，題庫列 4° 以內。','drive');
+ add(4133,'無槽捲筒的遊角','fleet','看無槽','先看光滑筒面，再看鋼索中心線相對基準線的偏角。這題無槽，題庫列 2° 以內。','drive');
+ add(3147,'保留兩圈和兩條的差別','wind','看固定端','沿著同一條鋼索數筒面上的兩圈。題庫問保留兩圈的目的，選「防止鋼索固定端脫落」。','drive');
+ add(3019,'捲筒式的制動轉矩','drive','認捲筒','鋼索會捲到筒面上，這是捲筒式。題庫問制動轉矩，這題對應 1.5 倍，切換「比轉矩」看另一種。','brake');
+ add(3165,'牽引式的制動轉矩','drive','認牽引','看右側，車廂和配重分別連在鋼索兩端。牽引式這題的制動轉矩對應 1.2 倍。','brake');
+ add(3086,'住宅梯的捲筒直徑比','diam','看捲筒','題目指定「個人住宅用」和「捲筒」。本題比較捲筒節圓直徑與鋼索直徑，題庫列至少 30 倍。','ratios');
+ add(3137,'牽引式槽輪的節圓直徑','diam','看節圓','沿鋼索中心畫出節圓，大箭頭跨過圓心。本題依題幹的建築技術規則選 40 倍以上。','ratios');
+ add(3138,'槽輪只接觸四分之一圈','diam','找接觸弧','金色弧線是圓周的四分之一。題目有「接觸長度在圓周長的 1/4 以下」這個條件，題庫列 36 倍以上。','ratios');
+ return rows
+})();
+
+for(const entry of focus39)motionMap.set(entry.k,entry);
+motionRows.splice(1,0,...focus39);
+function drawStudy(canvas,r,scene,p,a){
+ if(scene==='model')return paintMotion(canvas,r.base,p,a,false,2);
+ const c=canvas.getContext('2d'),{PI,sin:S,cos:C}=Math,T=PI*2,k=r.k,cl=x=>Math.max(0,Math.min(1,x));
+ const ease=x=>(1-C(PI*cl(x)))/2,u=ease((.5-.5*C(T*p)-.04)/.92),v=ease((p-.09)/.68),glow=.4+.6*u;
+ const bg='#091927',panel='#122b40',dim='#3b566b',white='#edf7ff',mute='#abc4d7',mint='#69e7d0',ice='#8bc7ff',gold='#ffd170',coral='#ff9989';
+ c.save();c.setTransform(canvas.width/380,0,0,canvas.height/250,0,0);
+ c.lineCap='round';c.lineJoin='round';
+ function grad(x,y,w,h,...stops){const g=c.createLinearGradient(x,y,x+w,y+h);stops.forEach((z,i)=>g.addColorStop(i/(stops.length-1),z));return g}
+ const steel=(x,w)=>grad(x,0,w,0,'#3f596d','#91aabe','#e1eef5','#7493ab','#2b435b');
+ const brass=(x,w)=>grad(x,0,w,0,'#ad6722','#ffe4a0','#fbb644','#944d1f');
+ function shape(fill,stroke,b=1){if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.lineWidth=b;c.strokeStyle=stroke;c.stroke()}}
+ function box(x,y,w,h,fill,edge='',rad=0,b=1){
+  c.beginPath();if(rad&&c.roundRect)c.roundRect(x,y,w,h,rad);else c.rect(x,y,w,h);shape(fill,edge,b)
+ }
+ function poly(pts,col=white,b=1.7,fill=null,closed=!!fill){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(closed)c.closePath();shape(fill,col,b)}
+ const ln=(x,y,X,Y,col=white,b=1.5)=>poly([[x,y],[X,Y]],col,b);
+ function dash(x,y,X,Y,col=mute,b=1.4){c.setLineDash([4,4]);ln(x,y,X,Y,col,b);c.setLineDash([])}
+ function circle(x,y,R,fill,edge='',b=1,ry=R){c.beginPath();c.ellipse(x,y,R,ry,0,0,T);shape(fill,edge,b)}
+ function arc(x,y,R,t1,t2,col,b){c.beginPath();c.arc(x,y,R,t1,t2);shape(null,col,b)}
+ function txt(s,x,y,col=white,size=16,max=365,align='center'){
+  c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;
+  c.font='650 '+size+'px -apple-system,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
+  c.strokeStyle='#091927dd';c.lineWidth=3.3;c.strokeText(s,x,y,max);c.fillText(s,x,y,max)
+ }
+ function arrow(x,y,X,Y,col=gold,both=false,b=2){
+  const d=Math.atan2(Y-y,X-x),l=Math.min(7,Math.hypot(X-x,Y-y)*.34);
+  const end=(x,y,d)=>{for(let i of [-.52,.52])ln(x,y,x-l*C(d+i),y-l*S(d+i),col,b)};
+  ln(x,y,X,Y,col,b);end(X,Y,d);if(both)end(x,y,d+PI)
+ }
+ function tag(s,x,y,X,Y,col=gold,max=136){ln(x,y,X,Y,col,1.3);circle(X,Y,3.3,col,bg);txt(s,x,y,col,16,max)}
+ function label(s,x,y,w,col=mint,active=false){
+  box(x-w/2,y-14,w,28,active?'#43371f':'#162f45',active?'#bb9040':'#32516a',8);
+  txt(s,x,y,active?gold:col,16,w-10)
+ }
+ function footer(s,col=gold){box(6,213,368,33,'#11293c','#28485d',8);txt(s,190,229,col,17,351)}
+ function divide(x=190,h=205){ln(x,9,x,h,'#375368',1.2)}
+ function alpha(x,fn){c.save();c.globalAlpha*=x;fn();c.restore()}
+ function metalBlock(x,y,w,h,z=6,f='#526e84'){
+  poly([[x,y],[x+z,y-z],[x+w+z,y-z],[x+w,y]],'#97b1c5',.8,'#9cb7c8');
+  poly([[x+w,y],[x+w+z,y-z],[x+w+z,y+h-z],[x+w,y+h]],'#547087',1,'#283f55');
+  box(x,y,w,h,f,'#88a9bd',1)
+ }
+ function cab(x,y,w=60,h=58,load=false){
+  const l=x-w/2;
+  poly([[l,y],[l+6,y-5],[l+w+6,y-5],[l+w,y]],'#92f1df',1,'#3d998f');
+  poly([[l+w,y],[l+w+6,y-5],[l+w+6,y+h-5],[l+w,y+h]],'#4da49c',1,'#164550');
+  box(l,y,w,h,grad(l,y,w,h,'#347b80','#123c47'),'#77e7d1',2,1.6);
+  box(l+5,y+5,w-10,h-9,'#123143',mint,1);
+  if(load){
+   for(let i=0;i<2;i++)for(let j=0;j<2;j++)box(l+9+i*(w-18)/2,y+h-18-j*13,(w-19)/2,11,'#906532',gold,2);
+  }else{
+   box(l+6,y+6,w-12,h-11,grad(l,y,w,0,'#1d5c66','#32868a','#195766'));
+   ln(x,y+6,x,y+h-5,'#0a2736',2);ln(x+1.6,y+6,x+1.6,y+h-6,'#7adacc',.8);
+   ln(l+9,y+h*.52,x-4,y+h*.29,'#67acb0',1);ln(x+5,y+h*.73,l+w-9,y+h*.53,'#67acb0',1)
+  }
+  box(l-3,y+h,w+6,4,'#73d7c9','#9df2df',1)
+ }
+ function cylinder(x,tip,bottom=201,body=36,w=16){
+  box(x-w/2,tip,w,bottom-tip-3,brass(x-w/2,w),'#f2b855',1);
+  box(x-w*.91,bottom-body,w*1.82,body,steel(x-w*.91,w*1.82),'#bed2de',2);
+  box(x-w,bottom-body,w*2,5,'#3e647a','#afd1de',1);
+  box(x-w-4,bottom-4,w*2+8,5,'#60869d',mute,1)
+ }
+ function wheel(x,y,r,spin=0,chain=false){
+  circle(x,y,r,'#42627b','#afc6d6',1.6);circle(x,y,r*.78,bg,'#6a8fa9',1);
+  for(let j=0;j<6;j++){const q=spin+T*j/6;ln(x,y,x+r*.76*C(q),y+r*.76*S(q),'#66899e',r*.14)}
+  circle(x,y,r*.3,steel(x-r*.3,r*.6),white);circle(x,y,r*.14,bg);
+  if(chain)for(let i=0;i<16;i++){const t=spin+i*T/16;circle(x+r*C(t),y+r*S(t),2.4,ice)}
+  circle(x+r*.62*C(spin),y+r*.62*S(spin),2.6,white,bg)
+ }
+ function linkRow(x,y,end,w,phase,col){
+  c.save();c.beginPath();c.rect(x-w,y,w*2,end-y);c.clip();
+  const h=w*1.38;for(let i=y-h+phase%h;i<end;i+=h){
+   box(x-w*.43,i,w*.86,h,'#214454',col,w*.28,1.5);circle(x,i,w*.31,col,'#436579',1);circle(x,i,w*.13,bg)
+  }c.restore()
+ }
+ function cord(x,y,end,width,col,phase,chain=false){
+  if(chain){linkRow(x,y,end,width,phase,col);return}
+  box(x-width/2,y,width,end-y,col);
+  for(let i=y+4+phase%8;i<end-3;i+=8)ln(x-width*.44,i+2,x+width*.44,i-1,'#112635aa',width*.21)
+ }
+ function splitHead(l,h,A,B){divide();label(l,95,21,151,white,A);label(h,285,21,151,white,B)}
+ box(0,0,380,250,grad(0,0,0,250,'#0c2235','#081825'));
+ for(let y=7;y<247;y+=16)for(let x=6;x<380;x+=16)circle(x,y,.72,'#284357');
+ const up=.5-.5*C(T*p);
+ function sceneDraw(){
+
+ const direct=[2009,2021,2102,2104,3100].includes(k);
+ // One fixed end, one moving sheave. The car-side run shortens by twice the jack rise.
+ function indirect(cx,chain=false){
+  const R=18,x=cx-31,y=85-26*u,carY=147-52*u,L=x-R,H=x+R;
+  cylinder(x,y,202,49,12);
+  wheel(x,y,R,-26*u/R,chain);
+  cord(L,y,194,chain?6:4,gold,26*u,chain);
+  arc(x,y,R,PI,T,gold,3.6);
+  cord(H,y,carY,chain?6:4,gold,-26*u,chain);
+  box(L-6,189,12,10,'#50748e',ice,1);
+  ln(L-11,200,L+11,200,mute,3);
+  cab(cx+24,carY,64,46);
+  ln(H,carY,H+12,carY,gold,4);
+  tag(chain?'鏈輪':'槽輪',cx+33,61,x+8,y-3,ice,60);
+  tag('柱塞',cx-73,147,x,138,gold,39);
+  txt('車廂',cx+25,carY+24,white,14,55)
+ }
+ if(scene==='lifts'){
+  splitHead('直接式','間接式',direct,!direct);
+  const y=118-36*u;
+  cylinder(86,y+51,202,26);cab(86,y,76,50);
+  txt('車廂',86,y+25);tag('柱塞',136,173,86,(y+54+179)/2);
+  indirect(285,k===2018);
+  footer(k===2018?'左邊直接托起　右邊透過鏈條拉起':'左邊直接托起　右邊透過鋼索拉起');return
+ }
+ if(scene==='count'){
+  const ch=k===2018;
+  splitHead('追蹤第 1 條','放大固定端',false,true);
+  indirect(95,ch);const type=ch?'鏈條':'鋼索';
+  for(let j=0;j<2;j++){
+   let x=254+61*j,col=j?ice:gold;const intensity=(j?u:1-u);
+   alpha(intensity*.16,()=>box(x-21,44,42,158,col,'',10));
+   cord(x,55,154,ch?18:12,col,0,ch);
+   if(ch){
+    box(x-13,144,26,28,steel(x-13,26),mute,3);
+    circle(x,151,6,bg,col,2)
+   }else{
+    poly([[x-7,140],[x-14,165],[x+14,165],[x+7,140]],mute,1,steel(x-14,28));
+    box(x-13,165,26,7,dim,col,2)
+   }
+   circle(x,55,14,'#152d40',col,1.5);txt(String(j+1),x,55,col,17);
+   alpha(intensity,()=>circle(x,79+52*intensity,ch?6:4,white,col));
+  }
+  metalBlock(216,175,132,11,4);
+  txt('兩個獨立的端頭',285,199,white,14,174);
+  footer(ch?'數整條鏈條　至少 2 條':'數整條主鋼索　至少 2 條');return
+ }
+ if(scene==='chain'){
+  splitHead('一條鋼索','一條鏈條',k===2008,k===2018);
+  box(81,46,27,145,steel(81,27),ice);
+  for(let i=0;i<8;i++)cord(83+3.4*i,47,190,2.8,i%2?ice:mute,3*i);
+  for(let y=55;y<184;y+=16)ln(82,y+6,107,y-6,'#345269',3);
+  linkRow(286,46,191,24,0,mint);
+  tag('索股',41,84,89,113,ice);tag('鏈節',336,81,295,95,mint);
+  for(const x of [95,286])box(x-24,52+106*u,48,24,'#ffce6a19',gold,6,2);
+  footer('一條裡面可以有好幾股或好幾節');return
+ }
+ if(scene==='top'||scene==='load'){
+  const load=scene==='load',bad=k===2104;
+  const shift=load?41:bad?30:k===2021?15:26;
+  const y=load?93-shift*u:119-shift*u;
+  box(16,18,153,10,steel(16,153),mute);
+  for(const x of [27,154])box(x,28,4,178,dim);
+  cylinder(91,y+47,204,28,19);cab(91,y,84,45,load);
+  if(load){
+   tag('額定負載',260,94,109,y+28,gold);
+   tag('車廂自重',265,39,130,y+7,mint);
+   tag('柱塞自重',268,157,92,y+60,gold);
+   arrow(61,181,61,156-16*u,ice);
+   footer('油缸負載還要加上柱塞自重');return
+  }
+  const cut=114-shift;
+  dash(34,114,222,114,mute);dash(34,cut,222,cut,mint);ln(163,28,223,28,mute);
+  arrow(188,28,188,cut,mint,true);arrow(188,cut,188,114,gold,true);
+  txt(bad?'保留 600 mm':'至少 60 cm',285,48,mint,17,153);
+  txt(bad?'上限 310 mm':k===2021?'超程 10 cm':'超程距離',285,99,gold,17,153);
+  if(bad){
+   box(205,135,155,54,'#382833','#73474a',8);
+   txt('400 mm 超限',282,152,coral,17);txt('本題找不可能',282,176,white,14)
+  }else{
+   txt('頂部間隙',281,147,white,17);txt('兩段合起來',281,174,mute,15)
+  }
+  footer(bad?'910 − 600 ＝ 310 mm':k===2021?'10 ＋ 60 ＝ 70 公分':'頂部間隙至少為超程距離加 60 公分');return
+ }
+ if(scene==='height'||scene==='pit'||scene==='bottom'||scene==='glide'||scene==='floor'){
+  const glide=scene==='glide',pit=scene==='pit',bottom=scene==='bottom',floor=scene==='floor',height=scene==='height';
+  const x=108,L=52,R=170;
+  box(L,14,118,188,'#10283b',dim);box(L-4,11,126,7,mute);
+  for(const w of [L,R])box(w,18,4,183,dim);
+  box(L-4,198,126,7,mute);
+  for(const y of (floor?[84,149,199]:[76,148])){box(10,y,51,7,dim,mute);box(42,y-37,9,37,steel(42,9),mute)}
+  const stop=95,final=51;
+  const y=glide?151-56*ease(p/.32)-44*ease((p-.32)/.43):floor?152-115*v:bottom?70+46*u:height?77+24*u:92-39*u;
+  if(pit||height||bottom){
+   for(const x of [87,131]){
+    box(x-4,169,8,26,steel(x-4,8));box(x-11,166,22,4,ice);
+    for(let i=0;i<4;i++)ln(x-9,175+i*5,x+9,171+i*5,ice,2.8)
+   }
+  }
+  cab(x,y,70,43);
+  if(glide){
+   dash(64,stop,213,stop,ice);dash(64,final,213,final,mint);
+   arrow(194,final,194,stop,gold,true);
+   txt('完全停止',277,51,mint);txt('開關動作',277,95,ice);
+   txt('H',216,74,gold,22);
+   txt(p<.32?'車廂上升':p<.75?'繼續滑行':'停住了',277,154,gold,19);
+   footer('H 是開關動作後的滑行距離');return
+  }
+  if(floor){
+   for(const [h,s] of [[84,'最高層'],[149,'中間層'],[199,'最低層']]){
+    if(h===84)alpha(.22+.34*u,()=>box(178,h-20,184,40,'#9c7233','',9));
+    ln(174,h,217,h,h===84?gold:dim,2);txt(s,288,h,h===84?gold:mute,18)
+   }
+   footer('只辨認停層　不演示測試程序',ice);return
+  }
+  if(bottom){
+   box(168,115,14,22,brass(168,14),gold,3);box(141,y+9,24,5,ice);
+   tag('極限開關',280,109,175,126,gold);
+   tag('緩衝器',275,176,132,175,mint);
+   box(220,26,120,48,'#184044','#488d91',7);
+   txt('自動控制',280,50,mint);
+   poly([[221,51],[201,51],[201,125],[183,125]],ice);
+   footer('題目問「無關」　排除項為節速器',coral);return
+  }
+  dash(55,148,228,148,gold);dash(162,198,228,198,gold);
+  arrow(203,148,203,198,gold,true);
+  txt('底層地板',293,148,white);txt('坑底',293,196,white);txt('機坑深度',292,173,gold);
+  if(height){
+   arrow(203,18,203,y-5,mint,true);dash(107,y-5,218,y-5,mint);
+   txt('頂部間隙',286,44,mint);
+   footer('上方看車頂　下方看底層樓板')
+  }else{
+   txt('間接式液壓梯',276,44,mint,17);
+   txt('60 公尺／分',276,77,white,17);
+   txt(k===2023?'至少 1.5 公尺':'至少 150 公分',276,110,gold,18);
+   footer('從樓板面量到坑底　1.5 m ＝ 150 cm')
+  }return
+ }
+
+ if(scene==='jack'){
+  // Oblique orthographic projection. For each run, the anchor-to-car length
+  // is constant. When the axle rises d, the car rises 2d.
+  const ch=k===2018,theta=.23+a*.48,cos=C(theta),sin=S(theta),rise=24*u;
+  const point=(x,y,z)=>[188+x*cos-z*sin,y+.255*(x*sin+z*cos)];
+  const X=-47,R=34,cx=X+R,L=X-R,Y=83-rise,roof=133-2*rise;
+  function block(x,y,z,w,h,d,front,top,side,edge='#142a3c'){
+   const A=point(x,y,z+d),B=point(x+w,y,z+d),D=point(x,y,z),E=point(x+w,y,z);
+   const drop=([xx,yy])=>[xx,yy+h];
+   poly([A,B,E,D],edge,1,top);
+   poly([B,E,drop(E),drop(B)],edge,1,side);
+   poly([A,B,drop(B),drop(A)],edge,1,front)
+  }
+  function line3(A,B,color,w=1.5){ln(...point(...A),...point(...B),color,w)}
+  function wheel3(z,color){
+   const at=(angle,rad,depth)=>point(X+rad*C(angle),Y+rad*S(angle),depth);
+   const rim=(rad,depth)=>Array.from({length:56},(_,n)=>at(n*T/56,rad,depth));
+   poly(rim(R,z-5),dim,1,'#335166');
+   for(let j=0;j<48;j++){
+    const t=j*T/48,tt=t+T/48;
+    if(C(t)*sin-.25*S(t)>0)poly([at(t,R,z-5),at(tt,R,z-5),at(tt,R,z+4),at(t,R,z+4)],'#7694a5',.65,'#819cb0')
+   }
+   poly(rim(R,z+4),mute,1.4,'#324d63');poly(rim(R-5,z+4),ice,1,'#0e2132');
+   for(let i=0;i<6;i++){
+    const ang=i*T/6-rise/R;
+    ln(...at(ang,0,z+4),...at(ang,R-6,z+4),'#577993',4);
+    if(!i)circle(...at(ang,R-10,z+4),2.9,white,bg)
+   }
+   poly(rim(8,z+4),white,1,'#718a9e');poly(rim(4,z+4),bg,1,'#243d51');
+   const arcPts=Array.from({length:46},(_,i)=>at(PI+i*PI/45,R+1,z));
+   poly([point(L,183,z),...arcPts,point(cx,roof,z)],bg,5.8);
+   poly([point(L,183,z),...arcPts,point(cx,roof,z)],color,ch?5:3.7);
+   // Track the same pieces of the rope or chain throughout the stroke.
+   const len=183-Y,over=(R+1)*PI;
+   for(let s=5;s<183-80+over+133-80-1;s+=ch?6:9){
+    const t=s-len;
+    const dot=t<0?point(L,183-s,z):t<over?at(PI+t/(R+1),R+1,z):point(cx,Y+t-over,z);
+    if(ch)circle(...dot,2.15,bg,color,1);
+    else circle(...dot,1.05,'#243a51')
+   }
+   block(L-4,176,z-4,8,8,8,color,white,'#61798a');
+   block(cx-4,roof-4,z-4,8,6,8,color,white,'#658094')
+  }
+  block(L-10,184,-27,60,6,54,'#48667e','#7291a4','#26394c');
+  block(-24,roof+45,-32,91,4,66,'#71daca','#9be4d6','#408b91');
+  block(-21,roof,-31,85,45,62,'#276d75','#4aa89d','#14535a','#7ce5d5');
+  block(-15,roof+6,31,73,39,1,'#0b384b','#81e4d8','#1e615f',mint);
+  for(const x of [-13,23]){
+   block(x,roof+8,32,33,37,1,'#2a8581','#3a9692','#114752','#5db6ab');
+   line3([x+4,roof+23,34],[x+27,roof+12,34],'#72cfc3',1.1)
+  }
+  wheel3(-16,ice);
+  const [px,py]=point(X,Y,0),base=point(X,184,0)[1];
+  box(px-6,py,12,base-py,brass(px-6,12),gold);
+  box(px-12,base-41,24,41,steel(px-12,24),mute,3);
+  circle(px,base-41,12,'#53768f',mute,1,3);
+  line3([X,Y,-13],[X,Y,16],mute,9);
+  wheel3(16,gold);
+  tag(ch?'鏈輪':'槽輪',40,34,...point(X-7,Y-8,20),white);
+  tag('固定端',41,164,...point(L,180,20),white);
+  tag('柱塞',41,111,px,base-51,gold);
+  tag('車廂',321,roof+27,...point(62,roof+19,10),mint);
+  const type=ch?'鏈條':'鋼索';
+  for(let j=0;j<2;j++){
+   const col=j?ice:gold,y=22+j*29;
+   ln(258,y,277,y,col,4);txt('第 '+(j+1)+' 條'+type,325,y,col,15,91)
+  }
+  footer('沿同一種顏色　從固定端看到車廂',white);return
+ }
+
+ function screwSide(x,y,w,pitch=22,dep=8,rot=0){
+  const h=46;
+  box(x,y-h/2,w,h,grad(x,y-h/2,0,h,'#65798e','#d5edf7','#7296ae','#3a5369'),'#92b0c7');
+  c.save();c.beginPath();c.rect(x,y-33,w,66);c.clip();
+  for(let X=x-pitch*2;X<x+w+pitch;X+=pitch){
+   const i=X+pitch*(rot%1);
+   poly([[i,y-22],[i+.36*pitch,y-22-dep],[i+.55*pitch,y-22-dep],[i+pitch,y-22],[i+pitch*.709,y+22],[i+.28*pitch,y+22+dep],[i+.11*pitch,y+22+dep],[i-.29*pitch,y+22]],'#2e536a',1,grad(i,y-31,0,62,'#91b1c2','#d5ebf6','#8eacbd','#37546c'));
+   ln(i+.36*pitch,y-22-dep,i+.1*pitch,y+22+dep,'#f2fbff',1.1);
+   ln(i+.52*pitch,y-22-dep,i+.27*pitch,y+22+dep,'#4d738a',1.4)
+  }c.restore()
+ }
+ if(scene==='screw'){
+  const top=k===3108?'公制螺紋　看 × 後的 1.5':k===3104?'M16 × 2':k===3106?'M6 × 1':'相鄰兩個牙峰';
+  txt(top,190,20,white,18);
+  box(20,85,34,90,grad(20,85,0,90,'#7896af','#d5edf6','#678399','#273f59'),mute,6);
+  box(19,109,36,40,'#56758e',mute,2);
+  screwSide(54,129,251,34,10);
+  const x1=54+34*3+.45*34,x2=x1+34;
+  for(const x of [x1,x2]){dash(x,60,x,97,gold);circle(x,97,3.8,gold)}
+  arrow(x1,66,x2,66,gold,true);
+  txt('節距 P',x1+17,46,gold,17);circle(x1+34*u,66,4,white,gold);
+  for(const y of [97,161])dash(275,y,343,y,mint);
+  arrow(331,97,331,161,mint,true);
+  txt('外徑 D',330,183,mint,16,85);
+  if(k===3105){
+   dash(86,151,120,151,ice);dash(94,161,120,161,ice);arrow(109,151,109,161,ice,true,1.7);
+   ln(109,164,109,177,ice,1.2);txt('牙深',109,190,ice,16,78)
+  }
+  footer(k===3108?'乘號後的 1.5 表示節距':k===3104?'外徑 16 mm　節距 2 mm':k===3106?'外徑 6 mm　節距 1 mm':'看節距　沿軸線從牙峰量到下一峰');return
+ }
+ if(scene==='hole'){
+  const small=k===3106, D=small?6:16,P=small?1:2,B=D-P;
+  const R=57,b=R*B/D;
+  splitHead('螺絲外徑 D','攻牙導孔',false,true);
+  const x=95,y=118,X=283;
+  circle(x,y,R,steel(x-R,2*R),white,2);
+  circle(x,y,b,'#3c5e76','#527d91',2);
+  for(let i=0;i<36;i++){
+   const t=i*T/36+u*.46;ln(x+(b+1)*C(t),y+(b+1)*S(t),x+(R-1)*C(t+.04),y+(R-1)*S(t+.04),mute,1)
+  }
+  box(209,48,148,141,grad(209,48,148,141,'#7695ab','#37526a'),'#b0c9d8',10);
+  circle(X,y,b,bg,'#bcd4e1',2);arc(X,y,b-3,PI,2*PI,'#2c455a',5);
+  c.setLineDash([5,4]);circle(X,y,R,'',gold,1.5);c.setLineDash([]);
+  arrow(x-R,y,x+R,y,mint,true);arrow(X-b,y,X+b,y,gold,true);
+  txt(D+' mm',x,y-17,white,18);txt(B+' mm',X,y-17,gold,18);
+  circle(X-b+2*b*u,y,3.9,gold);
+  footer(k===3105?'例　外徑 16 − 節距 2 ≈ 導孔 14 mm':D+' − '+P+' ＝ '+B+' mm');return
+ }
+ function tap(x,y,w,h,taper,rise,spin){
+  const left=x-w/2,right=x+w/2,hi=y+h;
+  const boundary=[[left,y],[right,y],[right,hi-taper],[x+w*.3,hi],[x-w*.3,hi],[left,hi-taper]];
+  box(x-w*.29,y-rise,w*.58,rise,steel(x-w*.29,w*.58),mute,1);
+  box(x-w*.24,y-rise-13,w*.48,14,'#7292aa',mute,1.5);
+  poly(boundary,ice,1,steel(left,w));
+  c.save();poly(boundary,'',0,null,true);c.clip();
+  for(let z=y-6;z<hi+6;z+=6){
+   ln(left,z+(spin%1)*6,right,z-4+(spin%1)*6,'#193447',2.5);
+   ln(left,z+2+(spin%1)*6,right,z-2+(spin%1)*6,white,.9)
+  }
+  for(let i=0;i<3;i++){let m=i*T/3+spin*T;if(C(m)>0)box(x+w*.45*S(m)-w*.09,y,w*.18,h,'#1e4055','#6a849a',1)}
+  c.restore()
+ }
+ if(scene==='taps'){
+  const xs=[65,190,315];
+  for(let j=0;j<3;j++){
+   const x=xs[j],taper=[46,29,13][j],ty=167-taper;
+   txt(['第一攻','第二攻','第三攻'][j],x,18,white,16,100);
+   tap(x,73,38,94,taper,25,0);
+   for(const X of [x-19,x+19])dash(X,55,X,172,mint);
+   const yy=81+34*u;
+   arrow(x-19,yy,x+19,yy,mint,true);
+   poly([[x-19,ty],[x-11.5,167],[x+11.5,167],[x+19,ty]],gold,2.4);
+   txt(['切入段長','較短','最短'][j],x,190,gold,15,110)
+  }
+  footer('比較完整牙段　最大直徑都相同',mint);return
+ }
+ if(scene==='inside'){
+  splitHead('螺桿外螺紋','孔內的螺紋',true,false);
+  c.save();c.translate(96,115);c.rotate(PI/2);screwSide(-52,0,110,16,7,0);box(-70,-37,18,74,steel(-70,18),mute,2);c.restore();
+  for(const sign of [-1,1]){
+   const x=285;let path=[[x+sign*66,46],[x+sign*66,174],[x+sign*24,174]];
+   for(let j=7;j>=0;j--){path.push([x+sign*24,46+j*16+14],[x+sign*31,46+j*16+8],[x+sign*24,46+j*16+2])}
+   path.push([x+sign*24,46]);poly(path,ice,1.1,steel(x+sign*66,sign*-43))
+  }
+  let y=61+96*u;
+  for(const x of [96,285])for(const f of [-1,1]){
+   const outer=x===96;arrow(x+f*(outer?62:4),y,x+f*(outer?30:25),y,outer?gold:mint)
+  }
+  txt('看外表面',96,192,gold,16);txt('看孔壁',285,192,mint,16);
+  footer('外牙在桿上　內牙在孔裡',white);return
+ }
+ if(scene==='oil'){
+  metalBlock(32,139,173,56,10,'#405e74');
+  circle(123,137,29,bg,ice,2,9);
+  const pos=65+42*u;
+  tap(123,pos,39,83,23,41,7*u);
+  box(36,142,162,50,'#45647b');ln(39,143,199,143,'#7796a9');
+  tag('螺絲攻',225,53,136,pos+18,ice);tag('鋼板',260,176,179,162,mint);
+  const drop=89+43*cl(p*3%1);
+  poly([[165,drop-10],[158,drop+1],[172,drop+1]],gold,1,gold);circle(165,drop+1,7,gold);
+  c.beginPath();c.ellipse(123,137,27,8,0,0,PI);shape(null,gold,2.2);
+  tag('切削油',265,112,166,drop+2,gold);
+  footer('鋼板攻牙　此題選機油');return
+ }
+ if(scene==='roll'){
+  const x=94+192*v,y=120,rad=30;
+  for(const sign of [-1,1]){
+   const right=sign===1,py=right?157:46,off=right?0:384*v;
+   c.save();c.beginPath();c.rect(20,py-9,340,56);c.clip();
+   box(20,py,340,38,grad(0,py,0,38,'#98adb9','#475e76'),mute,2);
+   for(let i=-1;i<29;i++){const B=20+off%12.4+i*12.4,Y=right?py:py+38;
+    ln(B,py+5,B+2,py+31,'#ced9de55',2);
+    poly([[B,Y],[B+6,Y-7*sign],[B+12,Y]],mute,.85,'#91aebf')
+   }
+   if(!right)for(let i=-1;i<5;i++){const x=23+off%86+i*86;arrow(x,py+17,x+28,py+17,'#233f53')}
+   c.restore()
+  }
+  arrow(41,28,126,28,mint);arrow(254,28,335,28,mint);txt('滾牙板移動',190,26,mint);
+  circle(x,y,rad,steel(x-rad,rad*2),white,1.3);
+  for(let i=0;i<8;i++){let angle=T*i/8+v*6.4;circle(x+21*C(angle),y+21*S(angle),2.1,bg)}
+  arc(x,y,16,PI*.75,PI*2.23,'#0e3b4c',3);arrow(x+16,y,x+11,y+11,'#0e3b4c');
+  for(let yy of [90,150])alpha(.55+.45*up,()=>ln(x-11,yy,x+11,yy,gold,3));
+  txt('圓棒',x,y,white,14);txt('固定滾牙板',183,174,white,15);
+  footer(k===3136?'接觸圓棒外側　形成外螺紋':'滾動和擠壓　形成外螺紋');return
+ }
+ if(scene==='bracket'){
+  metalBlock(22,36,132,152,7,'#384b5f');box(36,59,99,102,'#718ca4',mute,4);
+  metalBlock(65,91,136,42,9);
+  metalBlock(181,26,25,154,9,'#319794');metalBlock(203,27,53,151,8,'#1f645f');
+  for(let y of [78,142]){
+   const x=55;
+   circle(x,y,15,'#243e56',ice);poly(Array.from({length:6},(_,i)=>[x+11*C(i*T/6),y+11*S(i*T/6)]),white,1,steel(x-11,22));
+   circle(x,y,17+4*u,'',gold,1.8)
+  }
+  tag('固定螺栓',80,19,55,67,gold);tag('托架',115,187,121,116,white);tag('導軌',315,66,227,85,mint);
+  txt('銹蝕',314,110,ice);txt('損傷',314,140,ice);txt('鬆脫',314,170,ice);
+  footer('找例外　題庫排除「塗裝」',coral);return
+ }
+
+ if(scene==='explode'||scene==='parts'){
+  // Orthographic projection. The split washer rises with the helix, unlike a solid ring.
+  const model=scene==='explode',spin=model?a*2.8:.53;
+  const elev=model?.33:.14,dx=152;
+  const pt=(x,y,z)=>[dx+x*C(spin)-z*S(spin),y+(x*S(spin)+z*C(spin))*S(elev)];
+  const polar=(r,j,y)=>pt(r*C(j),y,r*S(j));
+  const ring=(y,R,h,n,hole,split=false)=>{
+   const start=split?1.3:0,turn=split?T-.22:T,faces=[],top=[],bore=[];
+   for(let i=0;i<=n;i++){
+    const angle=start+turn*i/n,yy=y-h/2+(split?9*i/n-4.5:0);
+    const A=polar(R,angle,yy),B=polar(hole,angle,yy);
+    if(i){
+     const f=[top.at(-1),A,[A[0],A[1]+h],[top.at(-1)[0],top.at(-1)[1]+h]];
+     const shade=cl(.45+.4*C(angle-turn/n/2+spin-2.25));
+     const tone=(l,h)=>Math.round(l+(h-l)*shade);
+     const col=split?'rgb('+tone(122,255)+','+tone(73,196)+','+tone(16,74)+')':'rgb('+tone(45,169)+','+tone(72,195)+','+tone(94,210)+')';
+     faces.push({f,col,d:S(angle-turn/n/2+spin)});
+    }
+    top.push(A);bore.push(B)
+   }
+   for(const {f,col} of faces.sort((a,b)=>a.d-b.d))poly(f,split?col:'#183548',.9,col);
+   if(hole){
+    if(!split)poly(bore,'',0,'#152a3b');
+    poly(top.concat(bore.reverse()),split?'#fff0ae':'#d9eaf5',1,split?gold:'#a5bdcc');
+    if(split)for(const [A,B] of [[top[0],bore.at(-1)],[top.at(-1),bore[0]]])poly([A,B,[B[0],B[1]+h],[A[0],A[1]+h]],'#986738',.6,'#d79933')
+   }else poly(top,white,.9,'#92adc1')
+  };
+  const b=158+45*u,ny=83-45*u,wy=105-22*u;
+  function shaft(start,end){
+   if(end<start)return;
+   box(dx-14,start,28,end-start,steel(dx-14,28));
+   for(let yy=start+3;yy<end-1;yy+=5)ln(dx-14,yy+1,dx+13,yy-2,'#4d6677',1.3)
+  }
+  dash(dx,12,dx,229,dim);
+  ring(b,34,22,6,0);shaft(137,b-8);
+  const pts=[[-55,-44],[55,-44],[55,44],[-55,44]].map(([x,z])=>pt(x,118,z));
+  const wall=pts.map((A,i)=>{const B=pts[(i+1)%4];return [A,B,[B[0],B[1]+22],[A[0],A[1]+22]]});
+  for(const f of wall.sort((a,b)=>a[0][1]+a[1][1]-b[0][1]-b[1][1]))poly(f,'#103744',1,f[1][0]>f[0][0]?'#236362':'#318d84');
+  poly(pts,mint,1,'#4eafa7');
+  circle(dx,118,16,'#172c38','#b1e4de',1,16*S(elev));
+  const tip=b-102;
+  shaft(Math.max(wy,tip),118);ring(wy,32,7,56,17,true);
+  shaft(Math.max(ny,tip),wy-1);ring(ny,35,27,6,17);
+  if(tip<ny-11){shaft(tip,ny-11)}
+  if(tip<ny-11||(tip>ny+13&&tip<wy-6)||tip>wy+6)circle(dx,tip,14,'#b0c9d6',white,1,14*S(elev));
+  tag('螺帽',65,ny-9,dx-22,ny,white);
+  tag('彈簧墊圈',282,wy-16,dx+23,wy+1,gold);
+  tag('工件',58,151,dx-38,131,mint);
+  tag('螺栓',277,b+3,dx+18,b+1,white);
+  if(model)txt('3D',338,24,ice,16);
+  if(k===3113)txt('金色墊圈在螺帽與工件之間',190,237,gold,16);
+  else txt('對照各零件的裝配位置',190,237,mint,16);
+  return
+ }
+
+ function gauge(x,y,R,rate,col){
+  circle(x,y,R,'#0b1f32','#94aebe',2);
+  for(let j=0;j<=8;j++){
+   const q=PI*(.76+j/8*1.48);
+   ln(x+C(q)*R*.7,y+S(q)*R*.7,x+C(q)*R*.85,y+S(q)*R*.85,j>5?gold:mute,1.3)
+  }
+  const t=PI*(.76+1.48*rate);
+  ln(x,y,x+C(t)*R*.63,y+S(t)*R*.63,col,2.6);circle(x,y,3.4,col)
+ }
+ function piston(x,y,w,h,col=mint){
+  const l=x-w/2,bottom=y+h;
+  box(l,y,w,h,'#183a56',mute,2,1.8);
+  box(l+2,y+3,w-4,h-6,grad(l,0,w,0,'#21597c','#2c8fad','#165483'));
+  box(l-3,y-6,w+6,11,steel(l-3,w+6),white,1);
+  box(l-2,bottom-5,w+4,6,'#465e72',mute,1)
+ }
+ if(scene==='flow'||scene==='force'||scene==='pair'){
+  const pair=scene==='pair',fast=scene==='flow';
+  const isQ=k===2107,isP=k===2108;
+  splitHead(pair?'流量控制閥':fast?'流量較小':'壓力較低',pair?'壓力控制閥':fast?'流量較大':'壓力較高',pair&&isQ,pair&&isP);
+  for(let i=0;i<2;i++){
+   const flow=pair?!i:fast,cx=i?288:98,col=flow?mint:gold;
+   const high=pair||i;
+   const pistonY=flow?140-(high?51:23)*u:116;
+   box(cx-29,79,58,90,'#0c1b2b',mute,4,2);box(cx-8,pistonY-44,16,45,steel(cx-8,16));
+   piston(cx,pistonY,56,172-pistonY);
+   if(flow){
+    box(cx-36,pistonY-44,72,10,'#328f86',mint,2);
+    if(!pair){dash(cx-36,101,cx+36,101,mute);arrow(cx+45,101,cx+45,pistonY-39,mint,true)}
+    const left=cx-68;
+    poly([[left,120],[left,159],[cx-28,159]],'#5f9ab2',10);
+    poly([[left,120],[left,159],[cx-28,159]],'#174767',7);
+    const j=(high?5:2);
+    for(let n=0;n<j;n++){
+     const dist=(n*79/j+u*88)%79;
+     circle(left+Math.max(0,dist-39),120+Math.min(dist,39),2.7,mint)
+    }
+    box(left-11,93,22,30,'#286f74',mint,4);ln(left-9,115,left+9,102,mint,2);
+    box(left-5,80,10,13,steel(left-5,10));ln(left-12,81,left+12,81,mint,3);
+    txt(pair?'看移動快慢':high?'移動較快':'移動較慢',cx,193,mint,16);
+   }else{
+    box(cx-38,62,76,12,'#806139',gold,2);
+    const level=(high?.85:.38)*(.8+.2*u);
+    ln(cx-26,144,cx-58,144,'#94aebe',4);
+    gauge(cx-58,118,23,level,gold);
+    for(const x of [cx-18,cx+18])arrow(x,153,x,152-33*level,gold,false,high?3.8:2.5);
+    txt(pair?'看出力大小':high?'出力較大':'出力較小',cx,193,gold,16);
+   }
+  }
+  footer(pair?'同一油缸　流量看快慢，壓力看出力':fast?'同一段時間　比較上升距離':'面積相同　看壓力表和向上的力',fast?mint:gold);
+  return
+ }
+ if(scene==='solenoid'){
+  splitHead('電磁驅動','壓力控制',true,false);
+  box(22,84,146,47,'#43617b',steel(22,146),4);
+  box(62,95,86,24,bg,ice,2);
+  box(34+26*u,100,76,14,steel(34+26*u,76),white,2);
+  for(let j=0;j<10;j++)box(24+4.8*j,75,4.7,65,grad(0,75,0,65,'#a86323','#ffdb84','#a05d25'),gold,2);
+  tag('線圈',94,57,41,84,gold);
+  arrow(89,148,118+21*u,148,ice);
+  txt('看閥芯怎麼動',95,182,white,16);
+  gauge(285,107,48,.3+.46*u,mint);txt('看控制什麼',285,182,mint,16);
+  footer('本題找例外　題庫選電磁閥',coral);return
+ }
+ if(scene==='pressure'){
+  const start=k===2010,calc=k===3167,active=start?mint:gold;
+  const rate=ease((p-.09)/.34)*.5+ease((p-.53)/.31)*.5;
+  const x1=45,x2=190,x3=335,x=x1+290*rate;
+  txt(calc?'最大使用壓力 40 kg/cm²':start?'問「自動開始動作」':k===2100?'問「設定值上限」':'問「動作壓力上限」',190,22,white,18);
+  box(23,50,334,141,'#112b40','#304c62',11);
+  for(let j=0;j<=20;j++)ln(x1+14.5*j,111,x1+14.5*j,j%5?105:96,mute,1.5);
+  ln(x1,115,x3,115,'#476579',7);ln(x1,115,Math.min(x,x2),115,mint,6);
+  if(x>x2)ln(x2,115,x,115,gold,6);
+  for(const [xx,s,n,col,hit] of [[x1,'基準',calc?'40':'1 倍',white,false],[x2,'開始動作',calc?'50':'1.25 倍',mint,start],[x3,'最高上限',calc?'60':'1.5 倍',gold,!start]]){
+   const center=xx===x3?304:xx===x1?68:xx;
+   if(hit)box(center-44,135,88,41,col===gold?'#49391e':'#174841',col,8,1.4);
+   circle(xx,115,5.3,col,bg);txt(s,center,72,col,16,86);txt(n,center,155,col,hit?19:16,86)
+  }
+  poly([[x-6,91],[x+6,91],[x,102]],white,1,white);
+  ln(x,111,x,127,white,2.3);
+  footer(calc?'40 ＋ 20 ＝ 60 kg/cm²':start?'開始動作界線　1.25 倍':'壓力上限　1.5 倍',active);return
+ }
+
+ function drum(x,y,w,h,grooves=true){
+  const top=y-h/2;
+  box(x,top,w,h,grad(0,top,0,h,'#46637d','#cadde4','#7f9eae','#23445d'),'#b6d1e3');
+  if(grooves)for(let i=x+6;i<x+w-3;i+=8){
+   ln(i,top+1,i-2,top+h-1,'#254359',2.8);
+   ln(i+2,top+1,i,top+h-1,'#d3e2ec',.9)
+  }
+  for(let X of [x,x+w]){
+   box(X-4,top-5,8,h+10,steel(X-4,8),ice,1);
+   box(X-9,y-5,18,10,'#577088',mute,1)
+  }
+ }
+ function wrap(x,y,h,col){
+  box(x-3,y-h/2,6,h,grad(0,y-h/2,0,h,col,white,col,'#664c2a'),col,2);
+  for(let yy=y-h/2+3;yy<y+h/2;yy+=6)ln(x-2,yy+2,x+2,yy-1,'#10283d88',1.2)
+ }
+ if(scene==='drive'){
+  splitHead('捲筒式','牽引式',k!==3165,k===3165);
+  drum(36,74,117,42);
+  for(let i=0;i<6;i++)wrap(49+8*i,74,44,gold);
+  const y=148-31*u;
+  cord(89,74,y,4,gold,-31*u);cab(89,y,55,43);txt('車廂',89,y+23,white,14);
+  const X=285,R=35;
+  wheel(X,79,R,31*u/R);
+  arc(X,79,R,PI,T,gold,3.4);
+  cord(X-R,79,y,4,gold,-31*u);cab(X-R,y,55,43);
+  txt('車廂',X-R,y+23,white,14);
+  const other=265-y;
+  cord(X+R,79,other,4,gold,31*u);
+  box(302,other,36,43,dim,ice,3);
+  for(let j=0;j<4;j++)box(306,other+4+9*j,28,7,'#64869e',mute,1);
+  txt('配重',320,other+21,white,14);footer('捲筒把索收起　槽輪讓索繞過');return
+ }
+ if(scene==='wind'){
+  const fixed=k===3147;
+  drum(48,62,274,51);
+  if(fixed){
+   const n=2+Math.floor(4.995*u);
+   box(59,40,16,19,steel(59,16),gold,2);circle(67,49,4,bg,white);
+   ln(74,49,92,49,gold,4);
+   for(let i=0;i<n;i++)wrap(91+11*i,62,54,i<2?gold:ice);
+   const tagX=91+11*(n-1);cord(tagX,89,197,5,ice,-47*u);
+   tag('固定端',55,119,66,49,gold,80);
+   for(let i=0;i<2;i++)txt(String(i+1),85+22*i,16,gold,16);
+   txt('同一條鋼索',257,132,white,18);
+   txt('保留至少 2 圈',257,166,gold,19);
+   footer('題庫目的　防止鋼索固定端脫落')
+  }else{
+   const y=153-36*u;
+   for(let j=0;j<2;j++){
+    const x=119+134*j,col=j?ice:gold;
+    for(let i=0;i<5;i++)wrap(x-32+8*i,62,52,col);
+    cord(x,65,y,6,col,-36*u);circle(x,y,6,col);
+    txt('第 '+(j+1)+' 條',x+37,111,col,16,66)
+   }
+   cab(186,y,151,44);txt('車廂',186,y+22,white,17);
+   footer('看兩個連接點　至少 2 條鋼索')
+  }return
+ }
+ if(scene==='fleet'){
+  const slot=k===3020;
+  splitHead('有槽捲筒','無槽捲筒',slot,!slot);
+  for(let j=0;j<2;j++){
+   const x=j?285:95,y=96;
+   drum(x-64,71,128,39,!j);
+   const spread=(j?15:30)*PI/180,angle=spread*(.36+.64*u);
+   dash(x,81,x,172,mint,1.6);
+   ln(x,85,x+84*S(angle),85+84*C(angle),gold,3.5);
+   arc(x,85,49,PI/2-angle,PI/2,white,2.1);
+   circle(x,85,3.2,gold);
+   txt(j?'2° 以內':'4° 以內',x,191,(j?!slot:slot)?gold:white,18)
+  }
+  footer('青色虛線是基準　夾角放大示意',mint);return
+ }
+ if(scene==='diam'){
+  const quarter=k===3138,roll=k===3086;
+  const R=66,x=99,y=120,ratio=quarter?36:roll?30:40;
+  txt(roll?'捲筒端面':quarter?'接觸弧 ≤ 1/4 圈':'槽輪與鋼索',x,22,gold,17,185);
+  txt('鋼索放大看',284,22,mint,17);
+  if(roll){
+   circle(x,y,R-4,steel(x-R,2*R),ice,2);
+   circle(x,y,43,'#27435a',mute,1.6);
+   circle(x,y,15,steel(x-15,30),mute);
+   for(let i=0;i<6;i++)circle(x+30*C(i*T/6+T*p),y+30*S(i*T/6+T*p),5,bg,ice)
+  }else wheel(x,y,R-5,T*p);
+  c.setLineDash([4,5]);circle(x,y,R,'',mute,1);c.setLineDash([]);
+  const left=roll?0:quarter?1.5*PI:PI;
+  arc(x,y,R,left,T,gold,6);
+  if(!roll){
+   ln(x+R,y,x+R,197,gold,6);
+   if(quarter){ln(x,y-R,15,y-R,gold,6);dash(x,y-R,x,y,gold);dash(x,y,x+R,y,gold)}
+   else ln(x-R,y,x-R,197,gold,6)
+  }
+  const angle=left+(T-left)*p;
+  circle(x+R*C(angle),y+R*S(angle),4,white,bg);
+  arrow(x-R,y,x+R,y,gold,true);txt('D',x,y-21,gold,20);
+  const X=288,Y=111;circle(X,Y,47,dim,ice,2);
+  for(let j=-1;j<6;j++){
+   let m=T*j/6+p*.6;const xx=X+(j<0?0:30)*C(m),yy=Y+(j<0?0:30)*S(m);
+   circle(xx,yy,14,steel(xx-14,28),bg,1);
+   for(let l=0;l<6;l++)circle(xx+8*C(l*T/6),yy+8*S(l*T/6),3,'#57748c',mute,.6)
+  }
+  arrow(X-47,Y,X+47,Y,mint,true);txt('d',X,83,mint,20);
+  txt('單條直徑',X,184,mint,16);txt('÷',198,118,white,23);
+  footer(quarter?'接觸弧符合本題條件　至少 36 倍':'本題比較 D ÷ d　'+(k===2098?'選':'至少')+' '+ratio+' 倍');return
+ }
+ if(scene==='ratios'||scene==='brake'){
+  const torque=scene==='brake';
+  const rows=torque?[[3019,'捲筒式',1.5],[3165,'牽引式',1.2]]:[[3086,'住宅梯捲筒',30],[3137,'牽引式槽輪',40],[3138,'接觸弧 ≤ 1/4',36]];
+  txt(torque?'制動轉矩倍數':'直徑比要看題目條件',190,25,white,18);
+  for(let i=0;i<rows.length;i++){
+   const [id,title,m]=rows[i],y=(torque?83:66)+i*(torque?71:52),l=141,W=m/(torque?1.5:40)*151;
+   const active=k===id,col=active?gold:ice;
+   if(active)box(7,y-22,366,44,'#47381f','#896c35',8);
+   txt(title,71,y,col,16,121);box(l,y-6,151,12,dim,'',5);
+   box(l,y-6,W,12,active?'#c49234':'#3a7599','',5);
+   circle(l+W*yProgress(),y,5,col,bg);
+   txt(m+' 倍',332,y,col,17,73);
+  }
+  function yProgress(){return .08+.92*u}
+  footer(torque?'看機型　金色列是本題':'先看用途，再看接觸長度',mint);return
+ }
+ throw Error('未定義的圖解 '+scene)
+ }
+ try{sceneDraw()}finally{c.restore()}
+}
+
 // Read the shape first, then reveal the same part in place.
 const seeInside={
  drill:['上面只剩半支鑽頭。另一截在哪裡？點「看裡面」，盯著孔口下方看。','紅色那截還卡在孔底，和上面的鑽頭原本是同一支。記住「上半截出來，孔底還有半截」。','比一比'],
@@ -2731,10 +3571,13 @@ for(const [id,label] of Object.entries(shaftFocus)){
  seeInside[id]=['想像你是左邊等電梯的人。腳下是樓板，眼前是樓層門。點「看裡面」找門後的車廂。','牆面變透明後，先找青色車廂，再找金色標出的「'+label+'」。樓板的位置固定，車廂會動。',r.model?'看 3D':'看動作']
 }
 function orientationControls(r){
+ if(r.dx)return '<div class="seeTabs dxTabs" role="group" aria-label="比較動圖">'+r.tabs.map((item,i)=>'<button type="button" data-view="'+i+'" aria-pressed="'+(!i)+'">'+esc(item[1])+'</button>').join('')+'</div>';
+
  const d=seeInside[r.code];if(!d)return '';
  return '<div class="seeTabs" role="group" aria-label="看圖順序">'+['看外觀',d[3]||'看裡面',d[2]].map((item,i)=>'<button type="button" data-view="'+i+'" aria-pressed="'+(!i)+'"><span>'+(i+1)+'</span>'+item+'</button>').join('')+'</div>'
 }
 function paintMotion(canvas,r,p,a,compare,guide=2){
+ if(r.dx)return drawStudy(canvas,r,r.tabs[guide]?.[0]||r.tabs[0][0],p,a);
  const c=canvas.getContext('2d'),k=r.code,{cos:C,sin:S,PI}=Math,T=PI*2,cl=x=>Math.max(0,Math.min(1,x)),u=.5-.5*C(T*p),v=.5-.5*C(PI*cl((p-.12)/.7)),t=T*p;
  const bg='#091929',ink='#e5f1ff',teal='#66e6d2',steel='#8daac2',gold='#ffc660',red='#ff8b77',dark='#243e57',blue='#80bfff';
  c.setTransform(canvas.width/380,0,0,canvas.height/250,0,0); c.lineCap=c.lineJoin='round';
@@ -3221,7 +4064,7 @@ if(k==='shoes'){
 }
 let stopMotion=()=>{};
 function motionView(r,inline){
- return '<section class="motionBox"><div class="mvTop"><strong>'+esc(r.title)+'</strong>'+(inline?'<button id="mvMore">放大</button>':'<span>'+(r.model?'3D':'動圖')+'</span>')+'</div>'+
+ return '<section class="motionBox'+(r.dx?' dxCard':'')+'"><div class="mvTop"><strong>'+esc(r.title)+'</strong>'+(inline?'<button id="mvMore">放大</button>':'<span>'+(r.dx&&r.model?'含 3D':r.model?'3D':'動圖')+'</span>')+'</div>'+
  orientationControls(r)+(r.code==='roller'?'<div class="mvTabs"><button data-tab="0" aria-pressed="true">認零件</button><button data-tab="1" aria-pressed="false">看打滑</button></div>':'')+
  '<canvas width="1140" height="750" aria-label="'+esc(r.title)+'" role="img"></canvas>'+
  '<div class="mvControls"><button class="mvPlay">播放</button><input aria-label="動畫進度" type="range" min="0" max="1000" value="0"><button class="mvReset">重播</button></div>'+
@@ -3233,20 +4076,21 @@ function mountMotion(el,r,initial={}){
  const yaw=r.code==='tread'||r.code==='step'?.68:r.group==='車廂與門'?.32:.46;
  let phase=initial.phase??(r.group==='車廂與門'?.39:.2),a=initial.a??yaw,compare=initial.compare||false,run=initial.run??!matchMedia('(prefers-reduced-motion: reduce)').matches,frame,last=0,seen=false,dead=false;
  const guide=seeInside[r.code],steps=el.querySelectorAll('[data-view]'),rotateBox=el.querySelector('.mvRotate'),controls=el.querySelector('.mvControls'),words=el.querySelector('p');
- let stage=initial.stage??(guide?0:2);
+ let stage=initial.stage??(guide||r.dx?0:2);
+ const rotatable=()=>r.dx?['model','explode','jack'].includes(r.tabs[stage][0]):stage===2&&!!r.model;
  function still(){
   return stage<2&&(['rope','key','fit','pipe'].includes(r.code)||stage===0&&(shaftFocus[r.code]||['bearing','tank'].includes(r.code)))
  }
  function selectView(index,reset=false){
   stage=index;
-  if(guide){
+  if(guide||r.dx){
    steps.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
-   words.textContent=stage===2?r.tip:guide[stage];words.setAttribute('aria-live','polite');
+   words.textContent=r.dx?r.tabs[stage][2]:stage===2?r.tip:guide[stage];words.setAttribute('aria-live','polite');
    canvas.setAttribute('aria-label',r.title+'。'+words.textContent);
-   if(rotateBox)rotateBox.hidden=stage!==2;
+   if(rotateBox)rotateBox.hidden=!rotatable();
    controls.hidden=!!still();
-   canvas.style.touchAction=stage===2&&r.model?'pan-y pinch-zoom':'auto';
-   canvas.style.cursor=stage===2&&r.model?'grab':'default';
+   canvas.style.touchAction=rotatable()?'pan-y pinch-zoom':'auto';
+   canvas.style.cursor=rotatable()?'grab':'default';
    if(reset&&!matchMedia('(prefers-reduced-motion: reduce)').matches)canvas.animate?.([{opacity:.6},{opacity:1}],{duration:180});
    if(inline)requestAnimationFrame(()=>{if(!dead&&el.isConnected){$('flip').hidden=!moreFit();updateFlip()}})
   }
@@ -3262,14 +4106,20 @@ function mountMotion(el,r,initial={}){
  slider.oninput=()=>{run=false;phase=+slider.value/1000;sync()};
  play.onclick=()=>{run=!run;sync()};
  el.querySelector('.mvReset').onclick=()=>{phase=0;run=true;a=yaw;sync()};
- if(inline)el.querySelector('#mvMore').onclick=()=>openLab(r,{phase,a,compare,run,stage},true);
+  if(inline)el.querySelector('#mvMore').onclick=()=>openLab(r,{phase,a,compare,run,stage,...(r.dx?{onClose:resume}: {})},true);
+ function resume(state){
+  if(dead||!el.isConnected)return;
+  phase=state.phase;a=state.a;run=state.run;selectView(state.stage);sync()
+ }
+ if(r.dx&&initial.onClose)el.dxClose=()=>initial.onClose({phase,a,run,stage});
+
  const tabs=el.querySelectorAll('[data-tab]');
  function markTabs(){tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===+compare))}
  tabs.forEach((b,i)=>b.onclick=()=>{compare=!!i;markTabs();sync()});markTabs();
  if(r.model){
  let start=null;function rotate(n){a=Math.min(1.18,Math.max(.07,n));draw()}
  canvas.style.touchAction='pan-y pinch-zoom';canvas.style.cursor='grab';
- canvas.onpointerdown=e=>{if(stage!==2)return;start=[e.clientX,a];canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointerdown=e=>{if(!rotatable())return;start=[e.clientX,a];canvas.setPointerCapture(e.pointerId)};
  canvas.onpointermove=e=>{if(start)rotate(start[1]+(e.clientX-start[0])*.009)};
  canvas.onpointercancel=canvas.onpointerup=canvas.onlostpointercapture=()=>start=null;
  el.querySelectorAll('.mvRotate button').forEach((b,i)=>b.onclick=()=>rotate(a+(i?.2:-.2)))
@@ -3279,20 +4129,21 @@ function mountMotion(el,r,initial={}){
 }
 function openLab(r=motionRows[0],initial={},single=false,filter=""){
  
- const matches=q=>{let val=q.trim().normalize('NFKC').replace(/^06400-/,'').replace(/^(\d)-(\d{1,3})$/,(_,v,n)=>v+'-'+n.padStart(3,'0')).toLowerCase();return motionRows.filter(v=>!val||[v.group,v.title,v.tip,...v.ids.map(mcNo),...v.ids.map(String)].some(str=>str.toLowerCase().includes(val)))};
+ const matches=q=>{let val=q.trim().normalize('NFKC').replace(/^06400-/,'').replace(/^(\d)-(\d{1,3})$/,(_,v,n)=>v+'-'+n.padStart(3,'0')).toLowerCase();if(val==='易混圖解')return focus39;return motionRows.filter(v=>!val||[v.group,v.title,v.tip,...(v.dx?[...v.tabs.map(z=>z[1]),studyStem(bank.find(q=>keyOf(q)===v.k))]:[]),...v.ids.map(mcNo),...v.ids.map(String)].some(str=>str.toLowerCase().includes(val)))};
  const shown=matches(filter),loc=shown.indexOf(r);
- const options=items=>items.map(v=>'<option value="'+motionRows.indexOf(v)+'" '+(v===r?'selected':'')+'>'+esc(v.group)+' · '+esc(v.title)+'</option>').join('');
- let menu=single?'':'<form class="mvSearch"><input type="search" id="mvFind" aria-label="搜尋圖解" placeholder="找零件或題號，例如 3-112" value="'+esc(filter)+'"><button>搜尋</button></form><div id="mvMsg" role="status"></div><select aria-label="切換圖解" id="mvPick">'+options(shown)+'</select>';
+ const options=items=>items.map(v=>'<option value="'+motionRows.indexOf(v)+'" '+(v===r?'selected':'')+'>'+esc(v.dx?mcNo(v.k):v.group)+' · '+esc(v.title)+'</option>').join('');
+ let menu=single?'':'<form class="mvSearch"><input type="search" id="mvFind" aria-label="搜尋圖解" placeholder="零件或題號" value="'+esc(filter)+'"><button>搜尋</button><button id="dxList" type="button">易混 39 題</button></form><div id="mvMsg" role="status"></div><select aria-label="切換圖解" id="mvPick">'+options(shown)+'</select>';
  let nav=single?'':'<div class="mvNav"><button id="mvPrev">上一張</button><span>'+(loc+1)+' / '+shown.length+'</span><button id="mvNext">下一張</button></div><div class="mvIds">相關題號　'+r.ids.map(mcNo).join('、')+'</div>';
  openPanel(single?'放大圖解':'零件與動圖',menu+motionView(r,false)+nav);
- dialogClose=mountMotion(body.querySelector('.motionBox'),r,initial);
+ const node=body.querySelector('.motionBox'),unmount=mountMotion(node,r,initial);dialogClose=()=>{unmount();node.dxClose?.()};
  if(!single){
  const find=$('mvFind'),jump=row=>openLab(row,{},false,filter);
- find.form.onsubmit=e=>{e.preventDefault();let items=matches(find.value);if(items.length)openLab(items[0],{},false,find.value);else $('mvMsg').textContent='查無符合的圖解，請換個關鍵字或清空搜尋。'};
+  if(filter==='易混圖解')find.value='';$('dxList').setAttribute('aria-pressed',filter==='易混圖解');$('dxList').onclick=()=>filter==='易混圖解'?openLab(r):openLab(focus39[0],{},false,'易混圖解');
+  find.form.onsubmit=e=>{e.preventDefault();let items=matches(find.value);if(items.length)openLab(items[0],{},false,find.value);else $('mvMsg').textContent='查無符合的圖解，請換個關鍵字或清空搜尋。'};
  find.oninput=()=>{if(!find.value&&filter)openLab(r);else $('mvMsg').textContent=''};
  $('mvPick').onchange=e=>jump(motionRows[+e.target.value]);$('mvPrev').onclick=()=>jump(shown.at(loc-1));$('mvNext').onclick=()=>jump(shown[(loc+1)%shown.length]);
  if(shown.length===1){$('mvPrev').disabled=$('mvNext').disabled=true}
- if(filter){$('mvMsg').innerHTML='<button id="mvClear">顯示全部</button>　找到 '+shown.length+' 組';$('mvClear').onclick=()=>openLab(r)}
+ if(filter&&filter!=='易混圖解'){$('mvMsg').innerHTML='<button id="mvClear">顯示全部</button>　找到 '+shown.length+' 組';$('mvClear').onclick=()=>openLab(r)}
  }
 }
 // Visual supplements stay outside the narrator, listening cues and answer strings.
@@ -3489,10 +4340,12 @@ const narrator=(()=>{
    req.onerror=req.onblocked=()=>bad(Error('storage'));
    req.onsuccess=()=>{
     db=req.result;
+    try{
     const tx=db.transaction('packs',op==='get'?'readonly':'readwrite'),store=tx.objectStore('packs');
     const r=op==='clearVoice'?store.clear():op==='get'?store.get(pack.sha):op==='put'?store.put(value,pack.sha):store.delete(pack.sha);
     tx.oncomplete=()=>{db.close();ok(r.result)};
     tx.onabort=tx.onerror=()=>{db.close();bad(Error('storage'))}
+    }catch(e){db.close();bad(e)}
    }
   })
  }
@@ -3508,6 +4361,7 @@ const narrator=(()=>{
  const noVoiceTip=new Set(["06400-1-020","06400-1-024","06400-1-046","06400-1-055","06400-1-067","06400-1-071","06400-1-081","06400-1-086","06400-1-089","06400-1-090","06400-1-109","06400-2-037","06400-2-075","06400-2-105","06400-2-113","06400-2-139","06400-3-006","06400-3-011","06400-3-021","06400-3-028","06400-3-033","06400-3-060","06400-3-110","06400-3-114","06400-3-139","06400-3-141","06400-3-166","06400-3-177","06400-3-178","06400-4-010","06400-4-056","06400-4-064","06400-4-072","06400-4-102","06400-4-141","06400-4-155","06400-4-160","90006-1-001","90006-1-002","90006-1-004","90006-1-011","90006-1-015","90006-1-019","90006-1-020","90006-1-027","90006-1-045","90006-1-053","90006-1-073","90006-1-080","90006-1-082","90006-1-084","90007-1-002","90007-1-005","90007-1-006","90007-1-010","90007-1-019","90007-1-025","90007-1-028","90007-1-029","90007-1-078","90007-1-080","90007-1-089","90008-1-063","90008-1-064","90008-1-066","90008-1-081","90009-1-059"]);
  const byQuestion=new Map();
  for(const p of packs){
+  p.minimum=p.revision||1;
   p.ids=bank.slice(p.lo-1,p.hi).map(q=>q.id);
   p.slot={sha:'voice/3/'+p.file};
   for(const id of p.ids)byQuestion.set(id,p)
@@ -3515,13 +4369,14 @@ const narrator=(()=>{
  let selected=0,pending=null,loaded=false,scanning=false,lastCheck=0,progress=null,phase='',abortJob=null;
  const local=p=>!!p.buf,byName=f=>packs.find(p=>p.file===f);
  function attach(p,data){
-  p.stale=false;p.revision=data.revision;p.buf=data.buf;p.items=data.items;p.tag=data.tag;p.temp=!!data.temp;
+  p.stale=false;p.mark=data.mark;p.revision=data.revision;p.buf=data.buf;p.items=data.items;p.tag=data.tag;p.temp=!!data.temp;
   Object.assign(index.items,p.items)
  }
  async function restore(p){
   try{
    const old=await database(p.slot,'get');
-   if(old?.content===p.content&&old.revision>=1&&old.buf?.size&&old.items&&p.ids.every(id=>old.items[id]?.ask&&old.items[id]?.solve&&(!old.items[id].hold&&old.items[id].solve.cues[0].answerEnd&&old.items[id].solve.cues.length===(noVoiceTip.has(id)?1:2)))){
+   if(old?.content===p.content&&old.revision>=p.minimum&&old.buf?.size&&old.items&&p.ids.every(id=>old.items[id]?.ask&&old.items[id]?.solve&&(!old.items[id].hold&&old.items[id].solve.cues[0].answerEnd&&old.items[id].solve.cues.length===(noVoiceTip.has(id)?1:2)))){
+    if(old.mark==null&&old.buf.slice)try{old.mark=tailInfo(await old.buf.slice(-81).arrayBuffer())?.mark}catch{}
     attach(p,old);return
    }
    p.stale=!!old?.buf?.size||!!(p.legacy&&(await database({sha:p.legacy},'get'))?.byteLength)
@@ -3530,6 +4385,174 @@ const narrator=(()=>{
  function storage(){
   return pending??=Promise.all(packs.map(restore)).then(()=>{loaded=true;status()})
  }
+ // One release record at the start of this same HTML. Never run fetched markup.
+ const updates=(()=>{
+  const here=JSON.parse($('lift-release').textContent);
+  let next=null,checking=null,fault='',forceCheck=false;
+  const reloadKey='lift-return:'+location.pathname;
+  const failedReload=new URL(location.href).searchParams.get('_liftReload');
+  const requested=Number(failedReload);
+  if(failedReload&&hosted){
+   const u=new URL(location.href);u.searchParams.delete('_liftReload');
+   try{history.replaceState(history.state,'',u)}catch{}
+  }
+  function parse(text){
+   const m=/<script type="application\/json" id="lift-release">([^<]+)<\/script>/.exec(text);
+   if(!m)return null;
+   const d=JSON.parse(m[1]);
+   if(d.app!==here.app||!Number.isSafeInteger(d.version)||d.version<1||!d.voice||
+      !Array.isArray(d.notes)||d.notes.length>8||!d.notes.every(s=>typeof s==='string'&&s.length<=130))throw Error('metadata');
+   return d
+  }
+  async function readRelease(){
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
+   const url=new URL(location.href);url.hash='';url.searchParams.set('_liftCheck',Date.now());
+   const request=headers=>fetch(url,{headers,signal:ctrl.signal,cache:'no-store',mode:'same-origin',redirect:'error'});
+   try{
+    let r=await request({Range:'bytes=0-4095'});
+    if(r.status===416||r.status===400){r.body?.cancel().catch(()=>{});r=await request({})}
+    if(!r.ok)throw Error('network');
+    if(!r.body?.getReader){
+     const meta=parse((await r.text()).slice(0,8192));if(!meta)throw Error('metadata');return meta
+    }
+    const reader=r.body.getReader(),decoder=new TextDecoder();let start='';
+    try{
+     while(start.length<8192){
+      const x=await reader.read();if(x.done)break;
+      start+=decoder.decode(x.value.subarray(0,8192),{stream:true});
+      const result=parse(start);if(result)return result
+     }
+     throw Error('metadata')
+    }finally{reader.cancel().catch(()=>{})}
+   }finally{clearTimeout(timer)}
+  }
+  function check(){
+   if(!hosted)return Promise.resolve('local');
+   if(checking)return checking;
+   checking=readRelease().then(d=>{
+    if(d.version<here.version||next&&d.version<next.version)return 'lag';
+    next=d.version>here.version?d:null;
+    if(!next&&requested>here.version)return 'lag';
+    return next?'new':'current'
+   }).catch(e=>e.message==='metadata'?'lag':'network').finally(()=>{checking=null;paint()});
+   return checking
+  }
+  const changed=p=>{
+   const v=next?.voice[p.file];
+   return stored(p)&&(p.stale||!!(v&&(v[0]!==p.content||v[1]>(p.revision||1)))||!!(local(p)&&updateFor(p)))
+  };
+  const installedChanges=()=>packs.filter(changed);
+  const canReload=()=>!hub.hidden&&shell.hidden&&!testing()&&!exam&&!busy;
+  const syncIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.2 8.2 0 0 0-14-5L3.5 8.5M3.5 3v5.5H9M4 13a8.2 8.2 0 0 0 14 5l2.5-2.5m0 5.5v-5.5H15"/></svg>';
+  function info(){
+   const ps=installedChanges(),n=ps.length;
+   const size=ps.reduce((s,p)=>s+(Number(next?.voice[p.file]?.[2])||onlineSize(p)),0);
+   const voice=n+' 個語音包可更新';
+   const title=next?(n?'題庫與語音有新版本':'題庫有新版本'):voice;
+   const subtitle=next?(n?'先更新題庫，再更新 '+n+' 包':'請重新整理以套用新版'):'約 '+mib(size)+'，可稍後下載';
+   return {n,voice,title,subtitle,size}
+  }
+  function paint(){
+   if(!hosted)return;
+   if(!hub.hidden&&page==='home'){
+    const hero=hubView.querySelector('.hero'),old=$('liftBanner');
+    if(hero){
+     const {n,title,subtitle}=info();
+     if(!next&&!n)old?.remove();
+     else{
+      const b=old||document.createElement('button');
+      if(!old){
+       b.type='button';b.id='liftBanner';b.addEventListener('click',details);
+       b.innerHTML='<span class="upIcon">'+syncIcon+'</span><span class="upText"><b></b><small></small></span><span class="upLink">查看更新'+hg('chev')+'</span>';
+       hero.before(b)
+      }
+      if(b.querySelector('b').textContent!==title)b.querySelector('b').textContent=title;
+      if(b.querySelector('small').textContent!==subtitle)b.querySelector('small').textContent=subtitle
+     }
+    }
+   }
+   const box=$('vUpgrade');
+   if(!box)return;
+   const warn=!!next||fault==='mismatch'||fault==='lag';
+   box.hidden=!warn;
+   const act=$('vReload'),safe=canReload();
+   act.hidden=!safe||busy;
+   const lag=!next&&fault==='lag';
+   act.textContent=lag?'再檢查一次':'重新整理網頁';
+   act.onclick=lag?()=>checkOnline(true):()=>reload(true);
+   $('vUpgradeTitle').textContent=next?'題庫有新版本':lag?'網站更新中，暫時無法核對版本':'語音包與題庫版本不符';
+   $('vUpgradeHelp').textContent=(lag?'請稍後再檢查。':safe?'請先重新整理網頁，再繼續下載。':testing()?'請完成模擬考，回首頁再重新整理網頁。':'請先回到首頁，再重新整理網頁。')+'已安裝的語音和練習紀錄會保留。';
+   if(!busy&&warn){
+    $('vFetch').hidden=true;$('vGetAll').hidden=true;$('vOnly').hidden=true;
+    $('vTotals').textContent=$('vTotals').textContent.split(' · ')[0]
+   }
+   if(!busy&&warn&&forceCheck&&panel.open&&!$('vPane').hidden){
+    forceCheck=false;body.scrollTop=0
+   }
+  }
+  function details(){
+   if(!canReload()||page!=='home')return;
+   const d=next,{n,voice,size}=info();if(!d&&!n)return paint();
+   const notes=d?'<div class="upBlock"><h3>題庫更新</h3><ul>'+d.notes.map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul></div>':'';
+   const packageInfo=n?'<div class="upBlock"><h3>'+voice+'</h3><p>約 '+mib(size)+'。'+(d?'請先重新整理題庫，再到「題目朗讀」更新語音。':'可只更新已安裝的語音包，其他章節可自行下載。')+'</p></div>':'';
+   openPanel('更新內容',notes+packageInfo+'<p class="upKeep">練習進度、錯題和收藏都會保留。</p><p id="upInfo" role="status"></p>',
+    d?'立即重新整理':'管理語音包',()=>d?reload(false):manage(),'upPanel');
+   $('apply').insertAdjacentHTML('beforebegin','<button type="button" id="upLater">稍後</button>');
+   $('upLater').onclick=dismiss
+  }
+  function manage(){
+   dismiss();showMore();$('voiceTab').click();
+   if(!$('vOn').checked)$('vOn').click()
+  }
+  async function reload(fromVoice){
+   if(!canReload())return;
+   const button=fromVoice?$('vReload'):$('apply'),line=fromVoice?$('vUpgradeHelp'):$('upInfo');
+   if(!button||!line||button.disabled)return;
+   button.disabled=true;line.textContent='正在核對網站版本…';
+   const result=await check();
+   if(!button.isConnected||!canReload()||!panel.open){button.disabled=false;return}
+   button.disabled=false;
+   if(result==='network'||result==='lag'||(result==='current'&&requested===here.version&&!next)){
+    line.textContent=result==='network'?'目前無法連線，請恢復網路後重試。':'網站仍在更新，請稍後再試。';return
+   }
+   const url=new URL(location.href);
+   url.searchParams.set('_liftReload',String(next?.version||here.version));
+   try{if(fromVoice)sessionStorage.setItem(reloadKey,'voice');else sessionStorage.removeItem(reloadKey)}catch{}
+   location.replace(url.href)
+  }
+  async function beforeDownload(signal){
+   const state=await check();
+   if(signal.aborted)throw Error('cancel');
+   if(state==='network')throw Error('preflight');
+   if(state==='new'||state==='lag')throw Error(state)
+  }
+  function report(kind){
+   fault=kind;forceCheck=!!kind;
+   if(kind==='mismatch')check()
+  }
+  async function auto(){
+   if(!hosted||document.hidden)return;
+   const html=check();
+   await storage();
+   if(!busy&&packs.some(stored))await scan(true);
+   await html;paint()
+  }
+  function start(){
+   if(!hosted)return;
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
+   window.addEventListener('pageshow',e=>{if(e.persisted)auto()});
+   window.addEventListener('online',auto);
+   try{
+    if(failedReload&&sessionStorage.getItem(reloadKey)==='voice'){
+     sessionStorage.removeItem(reloadKey);
+     if(requested>=here.version)fault=requested>here.version?'lag':'';
+     manage()
+    }
+   }catch{}
+  }
+  return {auto,paint,check,beforeDownload,report,start,installedChanges}
+ })();
+
  if(pref.on)storage();
  const tagOf=r=>{
   const etag=r.headers.get('etag')||'';
@@ -3541,12 +4564,47 @@ const narrator=(()=>{
   return etag||r.headers.get('last-modified')||''
  }
  const onlineSize=p=>p.remote?.size||p.length||0;
- const updateFor=p=>p.remote?.size>0&&(p.buf.size!==p.remote.size||!!(p.tag&&p.remote.tag&&p.tag!==p.remote.tag));
+ const updateFor=p=>p.remote?.size>0&&(p.buf.size!==p.remote.size||
+   (p.mark!=null&&p.remote.mark!=null?p.mark!==p.remote.mark:!!(p.tag&&p.remote.tag&&p.tag!==p.remote.tag)));
  const wanted=p=>p.buf?updateFor(p):p.remote?.size>0||(!p.remote&&!!p.sha);
  const endpoint=p=>new URL(p.file+'?v='+(p.cache||'4'),location.href);
+ // Stored ZIPs end with manifest.json as the last central-directory entry and no comment.
+ // Its checksum also changes when two versions have the exact same byte count.
+ function tailInfo(buf){
+  if(buf.byteLength<81)return null;
+  const d=new DataView(buf,buf.byteLength-81);
+  if(d.getUint32(0,true)!==0x02014b50||d.getUint32(59,true)!==0x06054b50||
+    d.getUint16(28,true)!==13||d.getUint16(10,true)!==0||
+    new TextDecoder().decode(new Uint8Array(buf,buf.byteLength-35,13))!=='manifest.json')return null;
+  return {mark:d.getUint32(16,true),offset:d.getUint32(42,true)}
+ }
+ let ranges=true,scanJob=null,scanAll=false;
+ async function readPart(p,range,signal){
+  const r=await fetch(endpoint(p),{headers:{Range:'bytes='+range},cache:'no-store',signal,mode:'same-origin'});
+  const match=/^bytes (\d+)-(\d+)\/(\d+)$/i.exec(r.headers.get('content-range')||'');
+  if(r.status!==206||!match||+match[2]-+match[1]>1024){
+   r.body?.cancel().catch(()=>{});
+   if(r.status===200||r.status===416)ranges=false;
+   return null
+  }
+  const buf=await r.arrayBuffer();
+  if(buf.byteLength!==+match[2]-+match[1]+1||+match[3]>maxSize)return null;
+  return {buf,start:+match[1],size:+match[3],tag:tagOf(r)}
+ }
+ async function tail(p,signal){
+  if(!ranges)return null;
+  const part=await readPart(p,'-81',signal);
+  if(!part||part.start!==part.size-81)return null;
+  const info=tailInfo(part.buf);
+  return info&&{...info,size:part.size,tag:part.tag}
+ }
  async function probe(p){
   const c=new AbortController(),timer=setTimeout(()=>c.abort(),5500);
   try{
+   if(local(p)&&ranges){
+    const info=await tail(p,c.signal).catch(()=>null);
+    if(info){p.remote=info;return}
+   }
    const r=await fetch(endpoint(p),{method:'HEAD',cache:'no-store',signal:c.signal,mode:'same-origin'});
    const size=Number(r.headers.get('content-length'));
    if(r.status===404||r.status===410||/text\/html/i.test(r.headers.get('content-type')||''))p.remote={size:0};
@@ -3554,20 +4612,60 @@ const narrator=(()=>{
    else p.remote=null
   }catch{p.remote=null}finally{clearTimeout(timer)}
  }
- async function checkOnline(force=false){
-  if(!hosted||busy||scanning||!$('vOn')?.checked||$('vPane')?.hidden||(!force&&Date.now()-lastCheck<60000))return;
-  scanning=true;error='';status();
+ // Check the ZIP's own manifest when only the ZIP has reached the server so far.
+ // Hosts without ranges still use the page release check and full validation before storing.
+ async function previewPack(p,signal){
+  if(!ranges)return;
+  const c=new AbortController(),stop=()=>c.abort(),timer=setTimeout(stop,5000);
+  signal.addEventListener('abort',stop,{once:true});
   try{
+   const t=await tail(p,c.signal);if(!t||t.offset+384>=t.size)return;
+   const h=await readPart(p,t.offset+'-'+(t.offset+383),c.signal);
+   if(!h||h.start!==t.offset||h.size!==t.size)return;
+   const d=new DataView(h.buf);
+   if(d.getUint32(0,true)!==0x04034b50)return;
+   const start=30+d.getUint16(26,true)+d.getUint16(28,true);
+   if(start>=h.buf.byteLength)return;
+   const text=new TextDecoder().decode(new Uint8Array(h.buf,start));
+   const content=/"content"\s*:\s*"([a-f0-9]{64})"/.exec(text);
+   const rev=/"revision"\s*:\s*(\d+)/.exec(text);
+   if(content&&content[1]!==p.content||rev&&+rev[1]<Math.max(p.revision||1,p.minimum||1))throw Error('mismatch')
+  }catch(e){
+   if(signal.aborted)throw Error('cancel');
+   if(e.message==='mismatch')throw e
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',stop)}
+ }
+ function scan(onlyInstalled){
+  if(busy||!hosted)return Promise.resolve();
+  if(scanJob){
+   if(!onlyInstalled&&!scanAll)return scanJob.then(()=>scan(false));
+   return scanJob
+  }
+  scanning=true;scanAll=!onlyInstalled;
+  scanJob=(async()=>{
    await storage();
-   const queue=[...parts(selected),...packs.filter(p=>p.group!==selected)];
+   const queue=[...parts(selected),...packs.filter(p=>p.group!==selected)].filter(p=>!onlyInstalled||local(p));
    for(const p of queue)p.checking=true;
    status();
    async function worker(){
-    while(queue.length){const p=queue.shift();await probe(p);p.checking=false;status()}
+    while(queue.length){const p=queue.shift();await probe(p);p.checking=false}
    }
-   await Promise.all(Array.from({length:4},worker));lastCheck=Date.now()
-  }finally{scanning=false;status()}
+   await Promise.all(Array.from({length:4},worker));
+   if(!onlyInstalled)lastCheck=Date.now()
+  })().finally(()=>{scanning=false;scanJob=null;status()});
+  return scanJob
  }
+ let manualScan=false;
+ async function checkOnline(force=false){
+  if(!hosted||busy||manualScan||!$('vOn')?.checked||$('vPane')?.hidden||(!force&&Date.now()-lastCheck<60000))return;
+  manualScan=true;error='';updates.report('');status();
+  try{
+   const [state]=await Promise.all([updates.check(),scan(false)]);
+   if(state==='lag')updates.report('lag');
+   if(state==='network'){bulk=true;error='目前無法核對版本，請確認網路連線後再試。';lastCheck=0}
+  }finally{manualScan=false;status()}
+ }
+
  function summary(ps){
   const present=ps.filter(local),n=total(present),all=total(ps),need=ps.filter(wanted);
   const checking=hosted&&ps.some(p=>p.checking),unknown=ps.some(p=>!p.buf&&!p.remote&&!p.sha);
@@ -3586,14 +4684,14 @@ let bulk=false;
  const stored=p=>local(p)||p.stale;
  function libraryStatus(){
   const present=packs.filter(local),n=total(present),all=total(packs);
-  const ready=loaded&&!scanning,complete=n===all&&!packs.some(wanted),temp=present.some(p=>p.temp);
+  const ready=loaded&&!scanning&&!manualScan,complete=n===all&&!packs.some(wanted),temp=present.some(p=>p.temp);
   const need=missingPacks(),updating=hasOld(packs)||need.some(local),size=need.reduce((s,p)=>s+onlineSize(p),0);
   const shown=n.toLocaleString('zh-TW')+'／'+all.toLocaleString('zh-TW')+' 題';
   const label=temp?'本次可用 ':'已安裝 ';
   const progressText=busy&&bulk?phase:'';
   const unlisted=all-n-total(need.filter(p=>!local(p)));
   const pending=hosted&&ready&&!busy&&size?' · 待下載 '+mib(size):'';
-  $('vTotals').textContent=loaded?label+shown+pending:'正在讀取安裝紀錄…';
+  $('vTotals').textContent=loaded?label+shown+(need.some(stored)&&need.some(p=>!stored(p))?pending.replace('待下載','下載其餘全部需'):pending):'正在讀取安裝紀錄…';
   $('vTotals').classList.toggle('complete',complete&&!temp);
   const info=$('vNotice');
   info.textContent=progressText||(bulk&&error)||
@@ -3609,22 +4707,25 @@ let bulk=false;
   get.hidden=busy||complete;
   get.disabled=!ready||(hosted&&!need.length);
   get.textContent=hosted?(updating?'全部更新':'全部下載'):'批次匯入 ZIP';
+  const existing=need.filter(stored);
+  $('vOnly').hidden=!hosted||busy||!ready||!existing.length||existing.length===need.length;
+  $('vOnly').textContent='只更新已安裝的 '+existing.length+' 包 · '+mib(existing.reduce((s,p)=>s+onlineSize(p),0));
   $('vClearAll').hidden=busy||!packs.some(stored);
   $('vStopAll').hidden=!bulk||!abortJob;
  }
  function status(){
-  if(!$('vState'))return;
+  if(!$('vState')){if(!busy&&!scanning)updates.paint();return}
   libraryStatus();
   const ps=parts(selected),{present,n,all,need,checking,unknown,temp}=summary(ps);
-  const dlSize=need.reduce((s,p)=>s+onlineSize(p),0),waiting=!loaded||checking;
+  const dlSize=need.reduce((s,p)=>s+onlineSize(p),0),waiting=!loaded||checking||scanning||manualScan;
   const select=$('vPack');
   select.value=String(selected);select.disabled=busy;
   for(const [i,o] of Array.from(select.options).entries()){
    const label=groups[i].title+(i===selected?'':'　'+summary(parts(i)).state);
    if(o.textContent!==label)o.textContent=label
   }
-  $('vRefresh').hidden=!hosted;$('vRefresh').disabled=scanning||busy;
-  $('vRefresh').textContent=scanning?'檢查中…':'檢查更新';
+  $('vRefresh').hidden=!hosted;$('vRefresh').disabled=scanning||manualScan||busy;
+  $('vRefresh').textContent=scanning||manualScan?'檢查中…':'檢查更新';
   $('vSize').textContent=all+' 題';
   let state=n===all?'已安裝 '+all+' 題':n?'已安裝 '+n+'／'+all+' 題':'尚未安裝';
   if(hasOld(ps))state=(n?'新版已安裝 '+n+'／'+all+' 題 · ':'')+'舊版語音待更新';
@@ -3651,7 +4752,8 @@ let bulk=false;
   help.hidden=busy||n===all&&!temp&&!need.length;
   help.textContent=hosted&&!need.length&&n<all?'網站上傳後，點「檢查更新」即可查看。':!hosted?'可一次選取多個 ZIP，不用解壓縮。':n&&n<all?'已安裝的相同版本會保留。':'只下載這個章節，存到目前的瀏覽器。';
   if($('apply')&&kind==='prefPanel')$('apply').disabled=busy;
-  $('vOn').disabled=busy
+  $('vOn').disabled=busy;
+  updates.paint()
  }
  function display(msg,pct=null){
   if(msg===phase&&progress===pct)return;
@@ -3674,7 +4776,8 @@ let bulk=false;
   const meta=bytes.subarray(manifest.start,manifest.start+manifest.size);
   requireValid(crc(meta)===manifest.crc);
   const data=JSON.parse(dec.decode(meta));
-  requireValid(data.version===4&&Number.isSafeInteger(data.revision)&&data.revision>=1&&data.revision>=(p.revision||1)&&data.voice==='v1'&&p.file===data.file&&p.content===data.content&&Object.keys(data.items).length===p.ids.length);
+  if(data.version!==4||data.voice!=='v1'||p.file!==data.file||p.content!==data.content||data.revision<Math.max(p.revision||1,p.minimum))throw Error('mismatch');
+  requireValid(Number.isSafeInteger(data.revision)&&Object.keys(data.items).length===p.ids.length);
   for(let j=0;j<p.ids.length;j++){
    const id=p.ids[j],row=data.items[id],q=bank[p.lo-1+j];
    requireValid(row&&p.holds.includes(id)===!!row.hold);
@@ -3716,17 +4819,17 @@ let bulk=false;
     }
    }
    return d
-  }catch{throw Error('pack')}
+  }catch(e){throw Error(e.message==='mismatch'?'mismatch':'pack')}
  }
  async function receive(p,file,signal,step){
   if(file){requireValid(file.size<=maxSize);const buf=await file.arrayBuffer();step(buf.byteLength);return {buf,tag:''}}
   const r=await fetch(endpoint(p),{cache:'no-store',signal,mode:'same-origin'});
-  if(!r.ok)throw Error('network');
+  if(!r.ok||/text\/html/i.test(r.headers.get('content-type')||''))throw Error(r.status===404||r.status===410?'missing':'network');
   const size=Number(r.headers.get('content-length'))||onlineSize(p);
   requireValid(size>0&&size<=maxSize);
   const tag=tagOf(r);
   if(!r.body?.getReader){
-   const buf=await r.arrayBuffer();requireValid(buf.byteLength===size);step(size);return {buf,tag}
+   const buf=await r.arrayBuffer();if(buf.byteLength!==size)throw Error("network");step(size);return {buf,tag}
   }
   const reader=r.body.getReader(),bytes=new Uint8Array(size);
   let at=0;
@@ -3737,11 +4840,12 @@ let bulk=false;
     bytes.set(value,at);at+=value.length;step(at)
    }
   }finally{reader.releaseLock()}
-  requireValid(at===size);return {buf:bytes.buffer,tag}
+  if(at!==size)throw Error("network");return {buf:bytes.buffer,tag}
  }
- async function install(files=null,allMissing=false){
+ async function install(files=null,allMissing=false,onlyExisting=false){
   if(busy||!loaded)return;
-  if(allMissing&&(!hosted||scanning))return;
+  if(!files&&(!hosted||scanning||manualScan))return;
+  updates.report('');
   bulk=allMissing||!!(files&&files.length>1);
   const updating=hasOld(packs)||packs.some(p=>local(p)&&wanted(p));
   const job=abortJob=new AbortController();
@@ -3749,13 +4853,17 @@ let bulk=false;
   let currentPart=null;
   try{
    const work=[];
+   if(!files){
+    display('正在核對題庫版本…',0);
+    await updates.beforeDownload(job.signal)
+   }
    if(files){
     for(const f of files){
      const p=byName(f.name)||packs.find(x=>x.length===f.size);
      requireValid(p&&f.size>0&&f.size<=maxSize);
      if(!work.some(x=>x.p===p))work.push({p,file:f,bytes:f.size})
     }
-   }else for(const p of (allMissing?missingPacks():parts(selected).filter(wanted)))work.push({p,bytes:onlineSize(p)});
+   }else for(const p of (allMissing?missingPacks():parts(selected).filter(wanted)))if(!onlyExisting||stored(p))work.push({p,bytes:onlineSize(p)});
    const sum=work.reduce((s,x)=>s+x.bytes,0);
    let complete=0;
    for(const {p,file,bytes} of work){
@@ -3766,14 +4874,18 @@ let bulk=false;
      display((files?'匯入中 ':allMissing?(updating?'全部更新中 ':'全部下載中 '):'下載中 ')+pct+'%',pct)
     };
     step(0);
-    const {buf,tag}=await receive(p,file,job.signal,step);
+    if(!file){
+      await previewPack(p,job.signal);
+      if(job.signal.aborted)throw Error('cancel')
+     }
+     const {buf,tag}=await receive(p,file,job.signal,step);
     display('核對語音與題號 · '+progress+'%',progress);
     const {items,revision}=await decode(p,buf);
     if(job.signal.aborted)throw Error('cancel');
-    const data={content:p.content,revision,buf:new Blob([buf],{type:'application/zip'}),items,tag};
+    const data={content:p.content,revision,mark:tailInfo(buf)?.mark,buf:new Blob([buf],{type:'application/zip'}),items,tag};
     try{await database(p.slot,'put',data)}catch{data.temp=true}
     if(p.legacy&&!data.temp)await database({sha:p.legacy},'delete').catch(()=>{});
-    if(!file)p.remote={size:buf.byteLength,tag};
+    if(!file)p.remote={size:buf.byteLength,tag,mark:data.mark};
     if(file)selected=p.group;
     flush();attach(p,data);complete+=bytes;
     if(!file&&data.temp){
@@ -3782,8 +4894,14 @@ let bulk=false;
    }
    if(!error&&sum&&complete===sum){display('完成 100%',100);await new Promise(ok=>setTimeout(ok,280))}
   }catch(e){
-   error=job.signal.aborted?'已取消，已安裝的語音仍可使用。':e.message==='pack'?'語音檔與題庫不符，原有語音已保留。':allMissing?'下載中斷，按「'+(hasOld(packs)?'全部更新':'全部下載')+'」可接續。':'下載中斷，請再按下載補齊。';
-   if(currentPart&&!files&&e.message==='pack')lastCheck=0;
+   const code=e.message;
+   if(job.signal.aborted)error='已取消，已安裝的語音仍可使用。';
+   else if(files)error=code==='mismatch'?'匯入的語音檔與題庫版本不符，請選擇相符的 ZIP。原有語音已保留。':'無法讀取這個 ZIP，請檢查檔案是否完整。原有語音已保留。';
+   else if(['new','mismatch','lag'].includes(code)){error='';lastCheck=0;updates.report(code)}
+   else if(code==='preflight')error='無法連線核對題庫版本，請確認網路後再試。尚未下載語音。';
+   else if(code==='pack')error='語音檔未通過完整性檢查，請重新下載。原有語音已保留。';
+   else if(code==='missing')error='這包語音尚未上線，請稍後再按「檢查更新」。';
+   else error='下載中斷，請檢查網路後重試。已完成的語音包會保留。';
   }finally{
    busy=false;abortJob=null;progress=null;phase='';status();
    if(!panel.open&&pref.on&&current()&&!shell.hidden&&!finish)render()
@@ -3806,7 +4924,7 @@ let bulk=false;
      await database(p.slot,'delete');
      if(p.legacy)await database({sha:p.legacy},'delete');
     }
-    p.stale=false;p.revision=0;p.buf=null;p.items=null;p.temp=false;p.tag='';
+    p.stale=false;p.revision=p.minimum;p.mark=null;p.buf=null;p.items=null;p.temp=false;p.tag='';
     for(const id of p.ids)delete index.items[id];
    }
   }catch{error='無法移除，請再試一次。'}
@@ -3824,6 +4942,7 @@ let bulk=false;
   $('vZip').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';if(files.length)install(files)};
   $('vFetch').onclick=()=>install();$('vRemove').onclick=()=>removeGroup();
   $('vClearAll').onclick=()=>removeGroup(true);
+  $('vOnly').onclick=()=>install(null,true,true);
   $('vGetAll').onclick=()=>hosted?install(null,true):$('vZip').click();
   $('vStopAll').onclick=()=>abortJob?.abort();
   $('vCancel').onclick=()=>abortJob?.abort();
@@ -3840,7 +4959,7 @@ let bulk=false;
   const check=(id,title,desc)=>'<label class="vCheck"><span>'+title+(desc?'<small>'+desc+'</small>':'')+'</span><input type="checkbox" id="v'+id+'" role="switch"></label>';
   return '<section id="vPane" hidden>'+check('On','開啟題目朗讀','開啟後，練習時才會顯示播放器。')+
    reactions.settings()+
-   '<div id="vBody" hidden><section class="vPackage" id="vLibrary" aria-label="全部語音"><div class="vHead"><strong>全部語音</strong><button id="vRefresh" type="button">檢查更新</button></div><small id="vTotals"></small><div id="vNotice" role="status" hidden></div><progress id="vAllBar" aria-label="全部下載進度" max="100" value="0" hidden></progress><div class="vAllActions"><button type="button" id="vGetAll" disabled>全部下載</button><button type="button" id="vClearAll" hidden>清除全部語音</button><button type="button" id="vStopAll" hidden>取消下載</button></div></section><div class="vPackage"><div class="vHead"><label for="vPack">章節語音</label><span id="vSize"></span></div>'+
+   '<div id="vBody" hidden><aside id="vUpgrade" hidden role="status"><strong id="vUpgradeTitle"></strong><p id="vUpgradeHelp"></p><button id="vReload" type="button">重新整理網頁</button></aside><section class="vPackage" id="vLibrary" aria-label="全部語音"><div class="vHead"><strong>全部語音</strong><button id="vRefresh" type="button">檢查更新</button></div><small id="vTotals"></small><div id="vNotice" role="status" hidden></div><progress id="vAllBar" aria-label="全部下載進度" max="100" value="0" hidden></progress><button type="button" id="vOnly" hidden>只更新已安裝的語音包</button><div class="vAllActions"><button type="button" id="vGetAll" disabled>全部下載</button><button type="button" id="vClearAll" hidden>清除全部語音</button><button type="button" id="vStopAll" hidden>取消下載</button></div></section><div class="vPackage"><div class="vHead"><label for="vPack">章節語音</label><span id="vSize"></span></div>'+
    '<select id="vPack" aria-label="章節語音">'+groups.map((g,i)=>'<option value="'+i+'">'+esc(g.title)+'</option>').join('')+'</select>'+
    '<div id="vState" role="status"></div><progress id="vProgress" aria-label="語音進度" max="100" value="0" hidden></progress>'+
    '<input type="file" id="vZip" accept=".zip,application/zip,application/x-zip-compressed" multiple hidden>'+
@@ -4083,7 +5202,7 @@ let bulk=false;
   }
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
- return {settings,bind,save,html,mount,pause,cancel,stop,checkOnline,
+ return {settings,bind,save,html,mount,pause,cancel,stop,checkOnline,updates,
   listening:{
    enabled:()=>pref.on,rate:()=>pref.rate,ready:storage,
    present:q=>!!packFor(q)?.buf, chapter:g=>{selected=g;status()},
@@ -4548,7 +5667,7 @@ function render(why=''){
 if(!reveal)card.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(+b.dataset.n));
  if(q.image){const img=card.querySelector('.ref');img.onclick=()=>showImage(q,true);const png=img.querySelector('img');if(png)png.onload=()=>{if(current()===q&&img.isConnected)fit()}}
  if(reveal){
-   reactions.wire();card.classList.add('recap');if(motionMap.has(keyOf(q))){if(picture)stopMotion=mountMotion(card.querySelector('.motionBox'),motionMap.get(keyOf(q)));$('interpret').lastChild.textContent=picture?'收起圖解':motionMap.get(keyOf(q)).model?'看 3D':'看動圖'}if($('guess'))$('guess').onclick=()=>changeConfidence(q);if(mcMedium(q)||mcForm[keyOf(q)]){card.classList.add('recap');mcHook(q)}
+   reactions.wire();card.classList.add('recap');if(motionMap.has(keyOf(q))){if(picture)stopMotion=mountMotion(card.querySelector('.motionBox'),motionMap.get(keyOf(q)));$('interpret').lastChild.textContent=picture?'收起圖解':motionMap.get(keyOf(q)).dx?'看動圖':motionMap.get(keyOf(q)).model?'看 3D':'看動圖'}if($('guess'))$('guess').onclick=()=>changeConfidence(q);if(mcMedium(q)||mcForm[keyOf(q)]){card.classList.add('recap');mcHook(q)}
    $('interpret').onclick=()=>{picture=!picture;render();if(picture)requestAnimationFrame(()=>{const el=card.querySelector('.motionBox')||$('lesson');if(el)read.scrollTop+=el.getBoundingClientRect().top-read.getBoundingClientRect().top-8})};
    if($('mathOpen'))$('mathOpen').onclick=()=>openMath(q);
    $('sourceBtn').onclick=()=>questionInfo(q);
@@ -4611,7 +5730,7 @@ function showImage(q,original){
    body.scrollLeft=v===1?0:l*v/mult-body.clientWidth/2;body.scrollTop=v===1?0:t*v/mult-body.clientHeight/2;mult=v
  }
  $('minus').onclick=()=>scale(mult-.5);$('plus').onclick=()=>scale(mult+.5);$('normal').onclick=()=>scale(1);scale(1);
- if(adv){stopEffect();const off=hookSpecial($('bigSpec'),k,true);dialogClose=()=>{if(off)off();if($('special')&&q===current())effectStop=hookSpecial($('special'),k)||(()=>{})}}
+ if(adv){if(motionMap.get(k)?.dx){effectStop();effectStop=()=>{}}else stopEffect();const off=hookSpecial($('bigSpec'),k,true);dialogClose=()=>{if(off)off();if($('special')&&q===current())effectStop=hookSpecial($('special'),k)||(()=>{})}}
 }
 function questionInfo(q){
  if(hasNote(q)){
@@ -4718,6 +5837,7 @@ function openHub(dest='home',params){
  hubCta.hidden=page!=='practice';hubCta.innerHTML='';
  if(page==='practice')configure(params||{});
  else hubView.innerHTML=page==='logs'?logsPage():page==='learn'?learningPage():homePage();
+ if(page==='home'){narrator.updates.paint();narrator.updates.auto()}
  hubView.scrollTop=0;hubView.focus({preventScroll:true})
 }
 function openScope(){
@@ -5572,6 +6692,6 @@ document.addEventListener('keydown',e=>{
 });
  return {entry,refreshEntry,enter,leave,inSettings:()=>manage}
 })();
-adaptHeight();openHub();
+adaptHeight();openHub();narrator.updates.start();
 
 </script></body></html>
